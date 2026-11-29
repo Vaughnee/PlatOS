@@ -77,8 +77,6 @@ function operatingSystemRenderer() {
             </div>
         </div>
 
-
-
         <div class="card">
             <h3>Add Process</h3>
             <div class="row">

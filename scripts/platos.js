@@ -30,23 +30,6 @@ document.querySelector('.js-button-platemate-view')
 
 // ========== OS VIEW RENDERER ==========
 function operatingSystemRenderer() {
-    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
-    /*
-    document.querySelector('.js-header').innerHTML = `
-        <button class="js-button-os-view button-os-view">
-            OS View
-        </button>
-
-        <button class="js-button-terminal-view button-terminal-view">
-            Terminal 
-        </button>
-
-        <button class="js-button-platemate-view">
-            PlateMate
-        </button>
-    `;
-    */
-
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card">
             <h3>Simulation Controls</h3>
@@ -83,8 +66,6 @@ function operatingSystemRenderer() {
             </div>
         </div>
 
-
-
         <div class="card">
             <h3>Add Process</h3>
             <div class="row">
@@ -107,8 +88,6 @@ function operatingSystemRenderer() {
                 <button id="add">Add process</button>
             </div>
         </div>
-
-
 
         <!-- <div class="card card-big"> -->
         <!-- NEW: card-table grows with the table instead of scrolling inside the card -->
@@ -136,29 +115,6 @@ function operatingSystemRenderer() {
         </div>
     `;
 
-    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
-    // (adding them here again would stack a new click listener on every render)
-    /*
-    // ===== OS LISTENER =====
-    document.querySelector('.js-button-os-view')
-      .addEventListener('click', () => {
-        operatingSystemRenderer();
-    });
-
-    // ===== TERMINAL LISTENER =====
-    document.querySelector('.js-button-terminal-view')
-      .addEventListener('click', () => {
-        terminalViewRenderer();
-    });
-
-    // ===== PLATEMATE LISTENER =====
-    document.querySelector('.js-button-platemate-view')
-      .addEventListener('click', () => {
-        platemateViewRenderer();
-    });
-    */
-
-    // NEW: connect the buttons of the OS View (must run AFTER the HTML above exists)
     operatingSystemSetup();
 };
 
@@ -437,23 +393,6 @@ function drawGantt() {
 
 // ========== TERMINAL RENDERER ==========
 function terminalViewRenderer() {
-    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
-    /*
-    document.querySelector('.js-header').innerHTML = `
-        <button class="js-button-os-view button-os-view">
-            OS View
-        </button>
-
-        <button class="js-button-terminal-view button-terminal-view">
-            Terminal 
-        </button>
-
-        <button class="js-button-platemate-view">
-            PlateMate
-        </button>
-    `;
-    */
-
     // NEW: the Terminal view prints the same text the Python files printed
     let terminal_text = "Run a simulation in the OS View first.";
 
@@ -477,49 +416,10 @@ function terminalViewRenderer() {
             <pre style="font-family:monospace; overflow-x:auto;">${terminal_text}</pre>
         </div>  
     `;
-
-    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
-    // (adding them here again would stack a new click listener on every render)
-    /*
-    // === OS LISTENER ===
-    document.querySelector('.js-button-os-view')
-      .addEventListener('click', () => {
-        operatingSystemRenderer();
-    });
-
-    // === TERMINAL LISTENER ===
-    document.querySelector('.js-button-terminal-view')
-      .addEventListener('click', () => {
-        terminalViewRenderer();
-    });
-
-    // === PLATEMATE LISTENER ===
-    document.querySelector('.js-button-platemate-view')
-      .addEventListener('click', () => {
-        platemateViewRenderer();
-    });
-    */
 }
 
 // ========== PLATEMATE RENDERER ==========
 function platemateViewRenderer() {
-    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
-    /*
-    document.querySelector('.js-header').innerHTML = `
-        <button class="js-button-os-view button-os-view">
-            OS View
-        </button>
-
-        <button class="js-button-terminal-view button-terminal-view">
-            Terminal 
-        </button>
-
-        <button class="js-button-platemate-view">
-            PlateMate
-        </button>
-    `;
-    */
-
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card card-big">
             <div class="terminal">
@@ -531,26 +431,4 @@ function platemateViewRenderer() {
             </div>
         </div>  
     `;
-
-    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
-    // (adding them here again would stack a new click listener on every render)
-    /*
-    // === OS LISTENER ===
-    document.querySelector('.js-button-os-view')
-      .addEventListener('click', () => {
-        operatingSystemRenderer();
-    });
-
-    // === TERMINAL LISTENER ===
-    document.querySelector('.js-button-terminal-view')
-      .addEventListener('click', () => {
-        terminalViewRenderer();
-    });
-
-    // === PLATEMATE LISTENER ===
-    document.querySelector('.js-button-platemate-view')
-      .addEventListener('click', () => {
-        platemateViewRenderer();
-    });
-    */
 }
