@@ -28,6 +28,24 @@ document.querySelector('.js-button-platemate-view')
     platemateViewRenderer();
   });
 
+// ===== NEW: DARK MODE =====
+const theme_button = document.querySelector('.theme-btn');
+
+function applyTheme(is_dark) {
+    document.body.classList.toggle('dark-mode', is_dark);
+    theme_button.textContent = is_dark ? 'Light Mode' : 'Dark Mode';
+}
+
+// remember the choice after a refresh
+applyTheme(localStorage.getItem('platos_theme') === 'dark');
+
+theme_button.addEventListener('click', () => {
+    const is_dark = !document.body.classList.contains('dark-mode');
+
+    applyTheme(is_dark);
+    localStorage.setItem('platos_theme', is_dark ? 'dark' : 'light');
+});
+
 // ========== OS VIEW RENDERER ==========
 function operatingSystemRenderer() {
     document.querySelector('.js-content-renderer').innerHTML = `
@@ -114,7 +132,6 @@ function operatingSystemRenderer() {
             <p id="gantt-summary"></p>
         </div>
     `;
-
     operatingSystemSetup();
 };
 
@@ -301,17 +318,6 @@ function drawProcessTable() {
         return; // OS View is not on the screen right now
     }
 
-    // OLD (marked a process Done as soon as ONE of its blocks was shown):
-    // let finished_ids = [];
-    // if (simulation_result !== null) {
-    //     finished_ids = simulation_result["gantt_chart"]
-    //         .slice(0, gantt_shown)
-    //         .map(item => item["process"]);
-    // }
-
-    // NEW: Round Robin runs a process in several slices, so we add up the time each process
-    // has already run in the Gantt blocks that are shown. Remaining = burst - time run.
-    // (FCFS, SJF and Priority give the same table as before, because each process has one block)
     const time_run = {};
     if (simulation_result !== null) {
         for (const item of simulation_result["gantt_chart"].slice(0, gantt_shown)) {

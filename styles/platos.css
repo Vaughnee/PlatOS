@@ -327,3 +327,29 @@ tbody tr:last-child td {
     background:rgba(255,255,255,0.25);
     border-radius:20px;
 }
+
+
+/* ====================== DARK MODE (NEW) =================== */
+/* The Dark Mode button adds the "dark-mode" class to <body>. Only the colors below change. */
+
+body.dark-mode{
+    color-scheme: dark; /* dark scrollbars, number arrows and dropdown lists */
+    background:
+    linear-gradient(
+        135deg,
+        #141a26 0%,
+        #1f2b2e 50%,
+        #3a2f20 100%
+    );
+}
+
+body.dark-mode input,
+body.dark-mode select{
+    background: rgba(255,255,255,0.10);
+    color: white;
+}
+
+body.dark-mode option{
+    background: #1f2633;
+    color: white;
+}
