@@ -49,8 +49,26 @@ body{
 }
 
 
-.theme-btn{
+/* NEW: the 3 view buttons stacked under the logo */
+.sidebar-nav{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* NEW: sidebar buttons fill the sidebar (the global button rule adds margin-left:10px) */
+.sidebar button{
+    margin-left:0;
+}
+
+/* NEW: Sound and Dark Mode sit together at the bottom */
+.sound-btn{
     margin-top:auto;
+}
+
+.theme-btn{
+    /* margin-top:auto; */
+    margin-top:10px;
 }
 
 /* content */
@@ -62,9 +80,10 @@ body{
     display:flex;
     flex-direction:column;
     padding:20px;
+    overflow-y:auto; /* NEW: the main content scrolls when the cards are taller than the screen */
 }
 
-/* header */
+/* header (NEW: not used anymore, the header was removed) */
 
 .header{
     flex-shrink:0;
@@ -105,12 +124,14 @@ button:hover{
 /* cards container: one column, cards stacked top to bottom */
 
 .content-renderer{
-    flex:1;
+    /* flex:1; */
+    flex:1 0 auto; /* NEW: never shrink below its cards, so .content scrolls instead of squeezing them */
     min-height:0;
     display:flex;
     flex-direction:column;
     gap:20px;
-    margin-top:20px;
+    /* margin-top:20px; */
+    margin-top:0; /* NEW: no header above anymore */
 }
 
 /* card */
@@ -190,12 +211,23 @@ input, select {
     overflow-y: auto; /* NEW: lets a long process table scroll inside the card instead of being cut off */
 }
 
+/* NEW: the Process Table card (OS View). It grows with the table and fills leftover height,
+   so the page scrolls instead of the card */
+.card-table{
+    flex:1 0 auto;
+    min-height:280px;
+}
+
 /* ====================== ADD PROCESS =================== */
 
 
 /*================== PROCESS TABLE ========== */
 .table-wrap {
     overflow-x: auto;
+    /* NEW: a darker see-through panel behind the table so the white text is easier to read */
+    background: rgba(0,0,0,0.30);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
 }
 
 table {
@@ -207,12 +239,35 @@ table {
 
 /* NEW: breathing room inside table cells, left aligned, with a thin line under the header */
 th, td {
-    padding: 10px 12px;
+    /* padding: 10px 12px; */
+    padding: 14px 18px; /* NEW: more space around each cell */
     text-align: left;
+    white-space: nowrap; /* NEW: keeps each value on one line */
 }
 
 thead th {
-    border-bottom: 1px solid rgba(255,255,255,0.25);
+    /* border-bottom: 1px solid rgba(255,255,255,0.25); */
+    border-bottom: 2px solid rgba(255,255,255,0.35); /* NEW: stronger line under the header */
+    background: rgba(0,0,0,0.25);                    /* NEW: header row stands out */
+    font-weight: 600;
+}
+
+/* NEW: thin lines between rows, light stripes on every other row, highlight on hover */
+tbody td {
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.08);
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,0.18);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
 /* Shine Effect */

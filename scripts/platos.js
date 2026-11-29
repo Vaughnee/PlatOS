@@ -8,6 +8,7 @@ let simulation_result = null;     // what fcfs_scheduling() / sjf_scheduling() r
 let simulation_algorithm = "";    // "FCFS" or "SJF" (the algorithm used for simulation_result)
 let gantt_shown = 0;              // how many Gantt blocks are visible so far
 let timer = null;                 // the setInterval used by Start
+let simulation_quantum = 2;       // NEW: the quantum used by the last Round Robin run
 
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
@@ -29,6 +30,8 @@ document.querySelector('.js-button-platemate-view')
 
 // ========== OS VIEW RENDERER ==========
 function operatingSystemRenderer() {
+    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
+    /*
     document.querySelector('.js-header').innerHTML = `
         <button class="js-button-os-view button-os-view">
             OS View
@@ -42,6 +45,7 @@ function operatingSystemRenderer() {
             PlateMate
         </button>
     `;
+    */
 
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card">
@@ -58,7 +62,9 @@ function operatingSystemRenderer() {
                 </div>
                 <div class="field" id="quantum-field" hidden>
                     <label for="quantum">RR quantum</label>
-                    <input id="quantum" type="number" min="1" step="2" value="2">
+                    <!-- <input id="quantum" type="number" min="1" step="2" value="2"> -->
+                    <!-- NEW: step="1" so the arrows go 1, 2, 3... (step="2" only allowed 1, 3, 5...) -->
+                    <input id="quantum" type="number" min="1" step="1" value="2">
                 </div>
                 <div class="field">
                     <label for="speed">Speed</label>
@@ -104,7 +110,9 @@ function operatingSystemRenderer() {
 
 
 
-        <div class="card card-big">
+        <!-- <div class="card card-big"> -->
+        <!-- NEW: card-table grows with the table instead of scrolling inside the card -->
+        <div class="card card-table">
             <h3>Process Table</h3>
             <div class="table-wrap">
                 <table>
@@ -128,6 +136,9 @@ function operatingSystemRenderer() {
         </div>
     `;
 
+    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
+    // (adding them here again would stack a new click listener on every render)
+    /*
     // ===== OS LISTENER =====
     document.querySelector('.js-button-os-view')
       .addEventListener('click', () => {
@@ -145,6 +156,7 @@ function operatingSystemRenderer() {
       .addEventListener('click', () => {
         platemateViewRenderer();
     });
+    */
 
     // NEW: connect the buttons of the OS View (must run AFTER the HTML above exists)
     operatingSystemSetup();
@@ -158,6 +170,12 @@ function operatingSystemSetup() {
         document.querySelector('#algorithm').value = simulation_algorithm;
     }
 
+    // NEW: Round Robin also needs its quantum box shown again, with the quantum that was used
+    if (simulation_algorithm === "Round Robin") {
+        document.querySelector('#quantum-field').hidden = false;
+        document.querySelector('#quantum').value = simulation_quantum;
+    }
+
     // changing the algorithm clears the old result
     document.querySelector('#algorithm')
       .addEventListener('change', () => {
@@ -166,6 +184,10 @@ function operatingSystemSetup() {
             document.querySelector('#algorithm').value !== "Round Robin";
         resetSimulation();
     });
+
+    // NEW: changing the quantum also makes the old Round Robin result outdated
+    document.querySelector('#quantum')
+      .addEventListener('change', resetSimulation);
 
     document.querySelector('#add').addEventListener('click', addProcess);
     document.querySelector('#start').addEventListener('click', startSimulation);
@@ -232,6 +254,18 @@ function runAlgorithm() {
         simulation_result = fcfs_scheduling(process_data);
     } else if (algorithm === "SJF") {
         simulation_result = sjf_scheduling(process_data);
+    } else if (algorithm === "Priority") {
+        simulation_result = priority_scheduling(process_data);
+    } else if (algorithm === "Round Robin") {
+        // NEW: rr_scheduling(processes, quantum) from rr.js
+        // It throws an Error for a bad quantum or process, so we catch it and show the message
+        try {
+            simulation_quantum = document.querySelector('#quantum').value;
+            simulation_result = rr_scheduling(process_data, simulation_quantum);
+        } catch (error) {
+            alert(error.message);
+            return false;
+        }
     } else {
         alert(`${algorithm} is not available yet.`);
         return false;
@@ -311,18 +345,29 @@ function drawProcessTable() {
         return; // OS View is not on the screen right now
     }
 
-    // processes whose Gantt block is already shown are Done
-    let finished_ids = [];
+    // OLD (marked a process Done as soon as ONE of its blocks was shown):
+    // let finished_ids = [];
+    // if (simulation_result !== null) {
+    //     finished_ids = simulation_result["gantt_chart"]
+    //         .slice(0, gantt_shown)
+    //         .map(item => item["process"]);
+    // }
+
+    // NEW: Round Robin runs a process in several slices, so we add up the time each process
+    // has already run in the Gantt blocks that are shown. Remaining = burst - time run.
+    // (FCFS, SJF and Priority give the same table as before, because each process has one block)
+    const time_run = {};
     if (simulation_result !== null) {
-        finished_ids = simulation_result["gantt_chart"]
-            .slice(0, gantt_shown)
-            .map(item => item["process"]);
+        for (const item of simulation_result["gantt_chart"].slice(0, gantt_shown)) {
+            time_run[item["process"]] = (time_run[item["process"]] || 0) + (item["end"] - item["start"]);
+        }
     }
 
     let rows = "";
 
     for (const process of process_data) {
-        const is_done = finished_ids.includes(process["process"]);
+        const remaining_time = process["burst_time"] - (time_run[process["process"]] || 0);
+        const is_done = remaining_time === 0;
 
         rows += `
             <tr>
@@ -330,11 +375,16 @@ function drawProcessTable() {
                 <td>${process["name"]}</td>
                 <td>${process["arrival_time"]}</td>
                 <td>${process["burst_time"]}</td>
-                <td>${is_done ? 0 : process["burst_time"]}</td>
+                <td>${remaining_time}</td>
                 <td>${process["priority"]}</td>
                 <td>${is_done ? "Done" : "Ready"}</td>
             </tr>
         `;
+    }
+
+    // NEW: friendly message while the table is empty
+    if (process_data.length === 0) {
+        rows = `<tr><td colspan="7">No processes yet. Add one in the Add Process card.</td></tr>`;
     }
 
     process_body.innerHTML = rows;
@@ -387,6 +437,8 @@ function drawGantt() {
 
 // ========== TERMINAL RENDERER ==========
 function terminalViewRenderer() {
+    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
+    /*
     document.querySelector('.js-header').innerHTML = `
         <button class="js-button-os-view button-os-view">
             OS View
@@ -400,6 +452,7 @@ function terminalViewRenderer() {
             PlateMate
         </button>
     `;
+    */
 
     // NEW: the Terminal view prints the same text the Python files printed
     let terminal_text = "Run a simulation in the OS View first.";
@@ -407,6 +460,11 @@ function terminalViewRenderer() {
     if (simulation_result !== null) {
         if (simulation_algorithm === "FCFS") {
             terminal_text = fcfs_get_output(simulation_result);
+        } else if (simulation_algorithm === "Priority") {
+            terminal_text = priority_get_output(simulation_result);
+        } else if (simulation_algorithm === "Round Robin") {
+            // NEW: rr_get_output(result) from rr.js
+            terminal_text = rr_get_output(simulation_result);
         } else {
             terminal_text = sjf_get_output(simulation_result);
         }
@@ -420,6 +478,9 @@ function terminalViewRenderer() {
         </div>  
     `;
 
+    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
+    // (adding them here again would stack a new click listener on every render)
+    /*
     // === OS LISTENER ===
     document.querySelector('.js-button-os-view')
       .addEventListener('click', () => {
@@ -437,10 +498,13 @@ function terminalViewRenderer() {
       .addEventListener('click', () => {
         platemateViewRenderer();
     });
+    */
 }
 
 // ========== PLATEMATE RENDERER ==========
 function platemateViewRenderer() {
+    // NEW: the 3 view buttons now live in the sidebar (platos_1.html), so the header is not rendered anymore
+    /*
     document.querySelector('.js-header').innerHTML = `
         <button class="js-button-os-view button-os-view">
             OS View
@@ -454,6 +518,7 @@ function platemateViewRenderer() {
             PlateMate
         </button>
     `;
+    */
 
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card card-big">
@@ -467,6 +532,9 @@ function platemateViewRenderer() {
         </div>  
     `;
 
+    // NEW: the sidebar buttons are never rebuilt now, so they only need the listeners at the top of the file.
+    // (adding them here again would stack a new click listener on every render)
+    /*
     // === OS LISTENER ===
     document.querySelector('.js-button-os-view')
       .addEventListener('click', () => {
@@ -484,4 +552,5 @@ function platemateViewRenderer() {
       .addEventListener('click', () => {
         platemateViewRenderer();
     });
+    */
 }
