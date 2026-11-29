@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlatOS | Mini OS</title>
+    <link rel="stylesheet" href="styles/platos.css">
+    <link rel="stylesheet" href="styles/platemate.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            PlatOS
+        </div>
+
+        <!--Bottom part-->
+        <button class="sound-btn">
+            Sound On
+        </button>
+
+        <button class="theme-btn">
+            Dark Mode
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+        <header class="js-header header">
+            <button class="js-button-os-view button-os-view">
+                OS View
+            </button>
+
+            <button class="js-button-terminal-view button-terminal-view">
+                Terminal 
+            </button>
+
+            <button class="js-button-platemate-view">
+                PlateMate
+            </button>
+        </header>
+        <section class="js-content-renderer content-renderer"></section>
+    </main>
+
+    <audio class="hover-sound" src="audio/hover.mp3"></audio>
+    <audio class="click-sound" src="audio/click.mp3"></audio>
+    <audio class="sound-on" src="audio/sound-on.mp3"></audio>
+
+    <script src="scripts/platos.js"></script>
+    <script src="scripts/audio.js"></script>
+    <script src="scripts/fcfs5.js"></script>
+    <script src="scripts/SJF1.js"></script>
+    <script src="scripts/rr.js"></script>
+    <script src="scripts/priority.js"></script>
+</body>
+</html>
