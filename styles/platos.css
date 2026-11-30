@@ -386,3 +386,54 @@ body.dark-mode option{
     border: 1px solid #2b3745;
     border-radius: 6px;
 }
+
+/* ====================== POPUP =================== */
+
+/* the dark, blurred background that covers the whole screen */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);          /* blurs everything behind the popup */
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup.show {
+    display: flex;
+    animation: popup-fade .25s ease;
+}
+
+/* the bigger box in the middle */
+.popup-box {
+    width: min(90%, 480px);
+    padding: 40px 35px;
+    border-radius: 20px;
+    background: rgba(20,26,38,0.60);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    color: white;
+    text-align: center;
+}
+
+.popup-message {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.popup-close {
+    margin-top: 25px;
+    margin-left: 0;
+    padding: 12px 45px;
+    font-size: 1rem;
+}
+
+@keyframes popup-fade {
+    from { opacity: 0; transform: scale(0.99); }
+    to   { opacity: 1; transform: scale(1); }
+}

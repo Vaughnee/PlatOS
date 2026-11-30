@@ -1,8 +1,4 @@
 // ===== MAIN MENU JS-LOGIC =====
-
-// ===== NEW: SIMULATION STATE =====
-// These live OUTSIDE the renderers, because every tab switch rebuilds the screen with innerHTML.
-// They must be declared ABOVE the first-load call below.
 let process_data = [];            // all processes added by the user (same name as the Python files)
 let simulation_result = null;     // what fcfs_scheduling() / sjf_scheduling() returned
 let simulation_algorithm = "";    // "FCFS" or "SJF" (the algorithm used for simulation_result)
@@ -28,7 +24,7 @@ document.querySelector('.js-button-platemate-view')
     platemateViewRenderer();
   });
 
-// ===== NEW: DARK MODE =====
+// ===== DARK MODE =====
 const theme_button = document.querySelector('.theme-btn');
 
 function applyTheme(is_dark) {
@@ -193,12 +189,12 @@ function addProcess() {
     new_process["priority"] = parseInt(priority, 10);
 
     if (isNaN(new_process["arrival_time"]) || isNaN(new_process["burst_time"])) {
-        alert("Please enter a number for Arrival and CPU burst.");
+        showPopup("Please enter a number for Arrival and CPU burst.");
         return;
     }
 
     if (new_process["arrival_time"] < 0 || new_process["burst_time"] < 1) {
-        alert("Arrival must be 0 or more, and CPU burst must be at least 1.");
+        showPopup("Arrival must be 0 or more, and CPU burst must be at least 1.");
         return;
     }
 
@@ -212,7 +208,7 @@ function addProcess() {
 // ===== REMOVE LAST ADDED PROCESS =====
 function removeProcess() {
     if (process_data.length === 0) {
-        alert("There are no processes to remove.");
+        showPopup("There are no processes to remove.");
         return;
     }
 
@@ -225,8 +221,7 @@ function removeProcess() {
     console.log(`${removed_process["process"]} was removed.`);
 }
 
-// ========== NEW: RUN THE ALGORITHM ==========
-// Calls the function from fcfs5.js or SJF1.js. Returns false if it can't run.
+// ========== RUN THE ALGORITHM ==========
 function runAlgorithm() {
 
     // already calculated (for example after Pause), so keep it
@@ -235,30 +230,36 @@ function runAlgorithm() {
     }
 
     if (process_data.length === 0) {
-        alert("Add at least one process first.");
+        showPopup("Add at least one process first.");
         return false;
     }
 
     const algorithm = document.querySelector('#algorithm').value;
 
+    // IF user choose FCFS
     if (algorithm === "FCFS") {
         simulation_result = fcfs_scheduling(process_data);
+
+    // IF user choose SJF
     } else if (algorithm === "SJF") {
         simulation_result = sjf_scheduling(process_data);
+
+    // IF user choose PRIORITY
     } else if (algorithm === "Priority") {
         simulation_result = priority_scheduling(process_data);
+
+    // IF user choose ROUND ROBIN
     } else if (algorithm === "Round Robin") {
-        // NEW: rr_scheduling(processes, quantum) from rr.js
-        // It throws an Error for a bad quantum or process, so we catch it and show the message
         try {
             simulation_quantum = document.querySelector('#quantum').value;
             simulation_result = rr_scheduling(process_data, simulation_quantum);
         } catch (error) {
-            alert(error.message);
+            showPopup(error.message);
             return false;
         }
+
     } else {
-        alert(`${algorithm} is not available yet.`);
+        showPopup(`${algorithm} is not available yet.`);
         return false;
     }
 
@@ -455,3 +456,14 @@ function platemateViewRenderer() {
         </div>  
     `;
 }
+
+// ========== NEW: POPUP (replaces alert) ==========
+function showPopup(message) {
+    document.querySelector('.popup-message').textContent = message;
+    document.querySelector('.popup').classList.add('show');
+}
+
+document.querySelector('.popup-close')
+  .addEventListener('click', () => {
+    document.querySelector('.popup').classList.remove('show');
+});
