@@ -130,23 +130,3 @@ function rr_scheduling(processes, quantum) {
         completion_times: completion_times
     };
 }
-
-
-// ========== ROUND ROBIN TERMINAL OUTPUT ==========
-function rr_get_output(result) {
-    let output = "ROUND ROBIN SCHEDULING\n";
-    output += "========================================\n\n";
-
-    output += "Gantt Chart:\n";
-    for (const item of result["gantt_chart"]) {
-        output +=
-            `${item["process"]} (${item["start"]} - ${item["end"]})\n`;
-    }
-
-    output += "\n";
-    output += `Average Turnaround Time: ${result["average_turnaround"].toFixed(2)}ms\n`;
-    output += `Average Waiting Time: ${result["average_waiting"].toFixed(2)}ms\n`;
-    output += `CPU Utilization: ${result["cpu_utilization"].toFixed(2)}%\n`;
-
-    return output;
-}

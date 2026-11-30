@@ -408,7 +408,6 @@ function terminalViewRenderer() {
         } else if (simulation_algorithm === "Priority") {
             terminal_text = priority_get_output(simulation_result);
         } else if (simulation_algorithm === "Round Robin") {
-            // NEW: rr_get_output(result) from rr.js
             terminal_text = rr_get_output(simulation_result);
         } else {
             terminal_text = sjf_get_output(simulation_result);

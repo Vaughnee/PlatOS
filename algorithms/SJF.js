@@ -1,14 +1,9 @@
 // SJF (Shortest Job First) Scheduling Algorithm
-// Translated from SJF1.py - same variable names, same logic, same order of steps.
-
-// ===== Input =====
-// Python used input(); in the browser the values come from the Add Process form.
-// This builds one process dictionary exactly like process_data.append({...}) did.
 function sjf_create_process(process_id, arrival_time, burst_time) {
     return {
         "process": process_id,
-        "arrival_time": parseInt(arrival_time, 10),   // int(input(...))
-        "burst_time": parseInt(burst_time, 10),       // int(input(...))
+        "arrival_time": parseInt(arrival_time, 10),
+        "burst_time": parseInt(burst_time, 10),
         "completion_time": 0,
         "turnaround_time": 0,
         "waiting_time": 0
@@ -16,12 +11,10 @@ function sjf_create_process(process_id, arrival_time, burst_time) {
 }
 
 // ===== Scheduling =====
-// process_data = the list of process dictionaries (built with sjf_create_process)
 function sjf_scheduling(process_data) {
 
     const num_processes = process_data.length;
 
-    // NEW: Python would crash on max() with no processes, so we stop early
     if (num_processes === 0) {
         return null;
     }
@@ -59,7 +52,6 @@ function sjf_scheduling(process_data) {
         }
 
         // min(available_processes, key=burst_time)
-        // strict "<" keeps the FIRST one on a tie, same as Python's min()
         const current_process = available_processes.reduce(
             (shortest, process) =>
                 process["burst_time"] < shortest["burst_time"] ? process : shortest
@@ -97,7 +89,6 @@ function sjf_scheduling(process_data) {
     const cpu_utilization = (total_burst_time / total_completion_time) * 100;
 
     // Totals and averages
-    // (in the Python these were calculated inside the display loop)
     let total_turnaround = 0;
     let total_waiting = 0;
 
@@ -119,85 +110,4 @@ function sjf_scheduling(process_data) {
         average_waiting,
         cpu_utilization
     };
-}
-
-// ===== Display Results =====
-// Mirrors the print() calls. Returns ONE string (lines joined with "\n")
-// so you can drop it in a <pre> or the terminal log. Use a monospace font.
-
-// Python's f"{text:^10}" (center in a width of 10)
-function sjf_center(text, width) {
-    text = String(text);
-    const total_padding = Math.max(0, width - text.length);
-    const left = Math.floor(total_padding / 2);
-    const right = total_padding - left;
-    return " ".repeat(left) + text + " ".repeat(right);
-}
-
-function sjf_get_output(result) {
-
-    const { process_data, gantt_chart } = result;
-    const lines = [];
-
-    lines.push("");
-    lines.push("SJF Scheduling Result");
-    lines.push("-".repeat(110));
-
-    lines.push(
-        "Process".padEnd(10) +
-        "Arrival Time".padEnd(15) +
-        "Burst Time".padEnd(15) +
-        "Completion Time".padEnd(20) +
-        "Turnaround Time".padEnd(20) +
-        "Waiting Time".padEnd(15)
-    );
-
-    lines.push("-".repeat(110));
-
-    for (const process of process_data) {
-        lines.push(
-            String(process["process"]).padEnd(10) +
-            String(process["arrival_time"]).padEnd(15) +
-            String(process["burst_time"]).padEnd(15) +
-            String(process["completion_time"]).padEnd(20) +
-            String(process["turnaround_time"]).padEnd(20) +
-            String(process["waiting_time"]).padEnd(15)
-        );
-    }
-
-    lines.push("");
-    lines.push("Gantt Chart");
-    lines.push("-".repeat(110));
-
-    // Process row
-    let border_row = "";
-    for (const item of gantt_chart) {
-        border_row += "+----------";
-    }
-    border_row += "+";
-    lines.push(border_row);
-
-    let name_row = "";
-    for (const item of gantt_chart) {
-        name_row += "|" + sjf_center(item["process"], 10);
-    }
-    name_row += "|";
-    lines.push(name_row);
-
-    lines.push(border_row);
-
-    // Time row
-    let time_row = String(gantt_chart[0]["start"]).padEnd(11);
-
-    for (const item of gantt_chart) {
-        time_row += String(item["end"]).padEnd(11);
-    }
-    lines.push(time_row);
-
-    lines.push("-".repeat(110));
-    lines.push(`Average Turnaround Time: ${result.average_turnaround.toFixed(2)}ms`);
-    lines.push(`Average Waiting Time: ${result.average_waiting.toFixed(2)}ms`);
-    lines.push(`CPU Utilization: ${result.cpu_utilization.toFixed(2)}%`);
-
-    return lines.join("\n");
 }
