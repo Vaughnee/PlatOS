@@ -16,7 +16,7 @@ document.querySelector('.js-button-os-view')
 
 document.querySelector('.js-button-terminal-view')
   .addEventListener('click', () => {
-    terminalViewRenderer();
+    storyViewRenderer();
   });
 
 document.querySelector('.js-button-platemate-view')
@@ -331,6 +331,8 @@ function showNextBlock() {
 
 // ========== NEW: DRAW THE PROCESS TABLE ==========
 function drawProcessTable() {
+    if (typeof drawStory === 'function') drawStory();
+
     const process_body = document.querySelector('#process-body');
 
     if (!process_body) {
