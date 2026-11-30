@@ -54,30 +54,25 @@ body{
     margin-right: 5px;
 }
 
-/* NEW: the 3 view buttons stacked under the logo */
 .sidebar-nav{
     display:flex;
     flex-direction:column;
     gap:10px;
 }
 
-/* NEW: sidebar buttons fill the sidebar (the global button rule adds margin-left:10px) */
 .sidebar button{
     margin-left:0;
 }
 
-/* NEW: Sound and Dark Mode sit together at the bottom */
 .sound-btn{
     margin-top:auto;
 }
 
 .theme-btn{
-    /* margin-top:auto; */
     margin-top:10px;
 }
 
 /* content */
-
 .content{
     flex:1;
     min-width:0;
@@ -87,8 +82,6 @@ body{
     padding:20px;
     overflow-y:auto; /* NEW: the main content scrolls when the cards are taller than the screen */
 }
-
-/* header (NEW: not used anymore, the header was removed) */
 
 .header{
     flex-shrink:0;
@@ -120,27 +113,29 @@ button {
     transition:all .3s ease;
 }
 
+#start,
+#pause,
+#step,
+#reset {
+    width: 150px;
+}
+
 button:hover{
     transform:translateY(-2px);
     background:rgba(255,255,255,0.22);
     box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
 
-/* cards container: one column, cards stacked top to bottom */
 
 .content-renderer{
-    /* flex:1; */
     flex:1 0 auto; /* NEW: never shrink below its cards, so .content scrolls instead of squeezing them */
     min-height:0;
     display:flex;
     flex-direction:column;
     gap:20px;
-    /* margin-top:20px; */
-    margin-top:0; /* NEW: no header above anymore */
 }
 
 /* card */
-
 .card{
     position:relative;
     flex:0 0 auto;
@@ -161,10 +156,8 @@ button:hover{
 /* ALGORITHMS SECTION */
 .row {
     display: flex;
-    /* align-items: center; */
     align-items: flex-end; /* NEW: inputs, selects and buttons now line up along their bottom edge */
     flex-wrap: wrap;
-    /* gap: 12px, 16px; */
     gap: 12px 16px; /* NEW: the comma made this line invalid, so no gap was applied. Row gap 12px, column gap 16px */
 }
 
@@ -200,10 +193,9 @@ button:hover{
 }
 
 input, select {
+    width: 170px; 
     min-height: 36px;
-    /* padding: 7px, 9px; */
-    padding: 7px 9px; /* NEW: the comma made this line invalid, so no padding was applied */
-    /* to be cont bgm and color */
+    padding: 7px 9px;
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 10px;
 }
@@ -222,9 +214,6 @@ input, select {
     flex:1 0 auto;
     min-height:280px;
 }
-
-/* ====================== ADD PROCESS =================== */
-
 
 /*================== PROCESS TABLE ========== */
 .table-wrap {
@@ -335,8 +324,6 @@ tbody tr:last-child td {
 
 
 /* ====================== DARK MODE (NEW) =================== */
-/* The Dark Mode button adds the "dark-mode" class to <body>. Only the colors below change. */
-
 body.dark-mode{
     color-scheme: dark; /* dark scrollbars, number arrows and dropdown lists */
     background:
@@ -388,14 +375,12 @@ body.dark-mode option{
 }
 
 /* ====================== POPUP =================== */
-
-/* the dark, blurred background that covers the whole screen */
 .popup {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
-    backdrop-filter: blur(8px);          /* blurs everything behind the popup */
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     justify-content: center;
     align-items: center;
@@ -407,17 +392,23 @@ body.dark-mode option{
     animation: popup-fade .25s ease;
 }
 
-/* the bigger box in the middle */
+@keyframes popup-fade {
+    from { opacity: 0; transform: scale(0.99); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* the box in the middle (LIGHT MODE: same glass look as the cards) */
 .popup-box {
     width: min(90%, 480px);
     padding: 40px 35px;
     border-radius: 20px;
-    background: rgba(20,26,38,0.60);
+    background: rgba(255,255,255,0.30);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255,255,255,0.25);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
     color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     text-align: center;
 }
 
@@ -426,6 +417,7 @@ body.dark-mode option{
     line-height: 1.6;
 }
 
+/* the OK button: colors come from the global button rule, same as the content buttons */
 .popup-close {
     margin-top: 25px;
     margin-left: 0;
@@ -433,7 +425,14 @@ body.dark-mode option{
     font-size: 1rem;
 }
 
-@keyframes popup-fade {
-    from { opacity: 0; transform: scale(0.99); }
-    to   { opacity: 1; transform: scale(1); }
+/* ===== POPUP: DARK MODE ===== */
+body.dark-mode .popup {
+    background: rgba(0,0,0,0.55);
+}
+
+body.dark-mode .popup-box {
+    background: rgba(20,26,38,0.60);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    text-shadow: none;
 }

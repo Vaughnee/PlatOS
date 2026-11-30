@@ -457,10 +457,11 @@ function platemateViewRenderer() {
     `;
 }
 
-// ========== NEW: POPUP (replaces alert) ==========
 function showPopup(message) {
     document.querySelector('.popup-message').textContent = message;
     document.querySelector('.popup').classList.add('show');
+
+    playSound(errorSound);
 }
 
 document.querySelector('.popup-close')

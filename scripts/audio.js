@@ -9,10 +9,14 @@ const soundBtn = document.querySelector('.sound-btn');
 let soundOn = false;
 
 function playSound(sound) {
-    if (soundOn) {
-        sound.currentTime = 0;
-        sound.play();
-    }
+    if (!soundOn) return;
+
+    const now = Date.now();
+    if (now - (sound.lastPlayed || 0) < 100) return;
+    sound.lastPlayed = now;
+
+    sound.currentTime = 0;
+    sound.play();
 }
 
 function hoverSoundFx() {
@@ -40,11 +44,15 @@ function clickSoundFx() {
 soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
 
+    soundBtn.textContent = soundOn ? 'Sound On' : 'Sound Off';
+
     if (soundOn) {
         toggleOnSound.currentTime = 0.2;
         toggleOnSound.play();
     }
 });
+
+soundBtn.textContent = 'Sound Off';
 
 hoverSoundFx();
 clickSoundFx();
