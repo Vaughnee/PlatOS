@@ -104,6 +104,7 @@ function operatingSystemRenderer() {
                     <input id="priority" type="number" min="1" step="1" value="2">
                 </div>
                 <button id="add">Add process</button>
+                <button id="remove">Remove process</button>
             </div>
         </div>
 
@@ -163,6 +164,7 @@ function operatingSystemSetup() {
       .addEventListener('change', resetSimulation);
 
     document.querySelector('#add').addEventListener('click', addProcess);
+    document.querySelector('#remove').addEventListener('click', removeProcess);
     document.querySelector('#start').addEventListener('click', startSimulation);
     document.querySelector('#pause').addEventListener('click', pauseSimulation);
     document.querySelector('#step').addEventListener('click', stepSimulation);
@@ -205,6 +207,22 @@ function addProcess() {
 
     process_data.push(new_process);
     drawProcessTable();
+}
+
+// ===== REMOVE LAST ADDED PROCESS =====
+function removeProcess() {
+    if (process_data.length === 0) {
+        alert("There are no processes to remove.");
+        return;
+    }
+
+    // Remove the most recently added process
+    const removed_process = process_data.pop();
+
+    // Clear the old simulation and refresh the table
+    resetSimulation();
+
+    console.log(`${removed_process["process"]} was removed.`);
 }
 
 // ========== NEW: RUN THE ALGORITHM ==========
