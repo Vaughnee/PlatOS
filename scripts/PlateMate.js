@@ -22,27 +22,27 @@ const platemate_commands = {
 
     "/History": {
         meaning: "Tells the History of PlatOS",
-        run: () => ""
+        run: () => "We always wondered how Operating Systems work. It's complex, it's hidden, it requires complicated workarounds just to understand how it works. So we came up with PlatOS, simulating Operating Systems through the demonstration of dishwashing. Until we realized something, what if we turned this into a practical innovative idea? Turning this mini operating system simulator into a functional remote dishwashing machine software?"
     },
 
     "/Techstack": {
         meaning: "What techstack we use and why?",
-        run: () => ""
+        run: () => "For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalSorage. Why LocalStorage? Because our system tracks the batches that are finished."
     },
 
     "/FCFS": {
         meaning: "Definition of FCFS",
-        run: () => ""
+        run: () => "FCFS in operating system is a queuing process in which it chooses which process should be accomplished first, primarily with the basis of it's arrival time. In our software specifically, FCFS may be compared to washing the first dish that came into the queuing section."
     },
 
     "/SJF": {
         meaning: "Definition of SJF",
-        run: () => ""
+        run: () => "SJF in operating system refers to selecting the process to be accomplished first based on the least amount of burst time. In our software, it can be compared to washing the dishes that only requires the most minimum effort. Most of the time, it's mugs."
     },
 
     "/PRIORITY": {
         meaning: "Definition of PRIORITY",
-        run: () => ""
+        run: () => "In Operating Systems, Priority Scheduling is the selection of process based on it's priority numbering, the least number has to be prioritized first, then the system will then choose which has the least burst time. In our software, Priority Scheduling is like washing the dishes that your mother urgently needs. You start washing the spatula first because your mom needs it for cooking."
     },
 
     "/ROUND_ROBIN": {
@@ -62,17 +62,17 @@ const platemate_commands = {
 
     "/arrival_time": {
         meaning: "Definiton of Arrival Time",
-        run: () => ""
+        run: () => "Arrival Time in Operating System concepts is the process' time of arrival in the queue. In simple analogy: What came the earliest among the dishes?"
     },
 
     "/burst_time": {
         meaning: "Definition of Burst Time",
-        run: () => ""
+        run: () => "Burst time is the time it takes for a process to be processed. In simple analogy: Which among the dishes are the easiest to wash?"
     },
 
     "/completion_time": {
         meaning: "Definition of Completion Time",
-        run: () => ""
+        run: () => "Completion time refers to the time a process has accomplished processing. In simple analogy: When did you complete washing a specific dish"
     },
 
     "/turnaround_time": {
@@ -82,8 +82,8 @@ const platemate_commands = {
 
     "/waiting_time": {
         meaning: "Definition of Waiting Time",
-        run: () => ""
-    },
+        run: () => "Waiting time refers to the time a process took time to wait before being processed. In simple analogy: How long did the next dish wait to be washed while the previous one is being washed."
+    }
 };
 
 const platemate_welcome_text = "Welcome to PlateMate your terminal buddy!";
