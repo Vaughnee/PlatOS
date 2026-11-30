@@ -5,6 +5,7 @@ const clickSound = document.querySelector('.click-sound');
 const toggleOnSound = document.querySelector('.sound-on');
 
 const soundBtn = document.querySelector('.sound-btn');
+const errorSound = document.querySelector('.error-sound');
 
 let soundOn = false;
 
