@@ -26,7 +26,7 @@ body{
 /* SIDEBAR */
 
 .sidebar{
-    width:180px;
+    width:250px;
     display: flex;
     flex-direction: column;
     padding:15px;
@@ -40,7 +40,7 @@ body{
 /* LOGO */
 
 .logo{
-    height:100px;
+    height:180px;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -51,8 +51,8 @@ body{
 }
 
 .logo-image {
-    width: 60px;
-    height: 60px;
+    width: 90px;
+    height: 90px;
     margin-right: 5px;
 }
 
@@ -81,7 +81,7 @@ body{
     min-height:0;
     display:flex;
     flex-direction:column;
-    padding:20px;
+    padding: 25px;
     overflow-y:auto; /* NEW: the main content scrolls when the cards are taller than the screen */
 }
 
@@ -135,9 +135,25 @@ button:hover{
     position:relative;
     flex:0 0 auto;
     width:100%;
-    min-height:90px;
+    min-height:120px;
     padding:25px;
     border-radius:15px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    color:white;
+    transition:all .3s ease;
+}
+
+.platemate_card {
+    width:100%;
+    min-height:25px;
+    padding:25px;
+    border-radius:15px;
+    margin-top: 10px;
     overflow:hidden;
     background:rgba(255,255,255,0.12);
     backdrop-filter:blur(25px);
@@ -179,6 +195,7 @@ button:hover{
     gap: 10px;
 }
 
+
 #start,
 #pause,
 #step,
@@ -205,7 +222,7 @@ input, select {
    so the page scrolls instead of the card */
 .card-table{
     flex:1 0 auto;
-    min-height:280px;
+    min-height:390px;
 }
 
 /*================== PROCESS TABLE ========== */

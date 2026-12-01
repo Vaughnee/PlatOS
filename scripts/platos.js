@@ -24,6 +24,35 @@ document.querySelector('.js-button-platemate-view')
     platemateViewRenderer();
   });
 
+// THIS IS FOR KEYBOARD SHORTCUTS
+document.body.addEventListener('keydown', (event) => {
+    // FOR OS VIEW 
+    if (event.altKey && event.key.toLowerCase() === 'a') {
+        event.preventDefault();
+        operatingSystemRenderer();
+
+    // FOR STORY VIEW
+    } else if (event.altKey && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        storyViewRenderer();
+
+    // FOR PLATEMATE
+    } else if (event.altKey && event.key.toLowerCase() === 'd') {
+        event.preventDefault();
+        platemateViewRenderer();
+
+    // SOUND ON
+    } else if (event.altKey && event.key.toLowerCase() === 'q') {
+        event.preventDefault();
+        toggleSound();
+
+    // LIGHT / DARK MODE
+    } else if (event.altKey && event.key.toLowerCase() === 'w') {
+        event.preventDefault();
+        applyTheme()
+    }
+});
+
 // DARK MODE
 const theme_button = document.querySelector('.theme-btn');
 
@@ -46,7 +75,7 @@ theme_button.addEventListener('click', () => {
 function operatingSystemRenderer() {
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card">
-            <h3>Simulation Controls</h3>
+            <h3>Dishwashing Controls</h3>
             <div class="row">
                 <div class="field">
                     <label for="algorithm">Algorithm</label>
@@ -79,7 +108,7 @@ function operatingSystemRenderer() {
         </div>
 
         <div class="card">
-            <h3>Add Process</h3>
+            <h3>Add Dishes</h3>
             <div class="row">
                 <div class="field">
                     <label for="name">Name</label>
@@ -97,8 +126,8 @@ function operatingSystemRenderer() {
                     <label for="priority">Priority (1 = highest)</label>
                     <input id="priority" type="number" min="1" step="1" value="2">
                 </div>
-                <button id="add">Add process</button>
-                <button id="remove">Remove process</button>
+                <button id="add">+ Add process</button>
+                <button id="remove">- Remove process</button>
             </div>
         </div>
 

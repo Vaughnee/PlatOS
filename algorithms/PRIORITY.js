@@ -11,7 +11,6 @@ function priority_create_process(process_id, arrival_time, burst_time, priority)
     };
 }
 
-// ===== Scheduling =====
 function priority_scheduling(process_data) {
 
     const num_processes = process_data.length;
@@ -78,7 +77,7 @@ function priority_scheduling(process_data) {
         current_time = current_process["completion_time"];
 
         completed_processes.push(current_process);
-        remaining_processes.splice(remaining_processes.indexOf(current_process), 1); // remaining_processes.remove(...)
+        remaining_processes.splice(remaining_processes.indexOf(current_process), 1);
     }
 
     let total_burst_time = 0;

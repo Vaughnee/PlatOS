@@ -10,7 +10,6 @@ function sjf_create_process(process_id, arrival_time, burst_time) {
     };
 }
 
-// ===== Scheduling =====
 function sjf_scheduling(process_data) {
 
     const num_processes = process_data.length;

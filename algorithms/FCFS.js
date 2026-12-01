@@ -10,7 +10,6 @@ function fcfs_create_process(process_id, arrival_time, burst_time) {
     };
 }
 
-// ===== Scheduling =====
 function fcfs_scheduling(process_data) {
 
     const num_processes = process_data.length;
@@ -56,7 +55,6 @@ function fcfs_scheduling(process_data) {
         current_time = process["completion_time"];
     }
 
-    // Calculate CPU Utilization
     let total_burst_time = 0;
 
     for (const process of process_data) {
@@ -69,7 +67,6 @@ function fcfs_scheduling(process_data) {
 
     const cpu_utilization = (total_burst_time / total_completion_time) * 100;
 
-    // Totals and averages
     let total_turnaround = 0;
     let total_waiting = 0;
 

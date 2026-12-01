@@ -42,16 +42,19 @@ function clickSoundFx() {
     });
 }
 
-soundBtn.addEventListener('click', () => {
+function toggleSound() {
     soundOn = !soundOn;
 
     soundBtn.textContent = soundOn ? 'Sound On' : 'Sound Off';
+    localStorage.setItem('platos_sound', soundOn ? 'on' : 'off');
 
     if (soundOn) {
         toggleOnSound.currentTime = 0.2;
-        toggleOnSound.play();
+        toggleOnSound.play().catch(() => {});
     }
-});
+}
+
+soundBtn.addEventListener('click', toggleSound);
 
 soundBtn.textContent = 'Sound Off';
 
