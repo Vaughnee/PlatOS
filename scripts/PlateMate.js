@@ -1,3 +1,18 @@
+// PLATEMATE RENDERER
+function platemateViewRenderer() {
+    document.querySelector('.js-content-renderer').innerHTML = `
+        <div class="card card-big">
+            <div class="terminal">
+                <div class="term-log" id="term-log" role="log" aria-live="polite"></div>
+                <form class="term-line" id="term-form">
+                    <label class="term-prompt" for="term-input">plat&gt;</label>
+                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
+                </form>      
+            </div>
+        </div>  
+    `;
+}
+
 // ===== PLATEMATE JS-LOGIC =====
 const platemate_commands = {
     "/clear": {

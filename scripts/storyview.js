@@ -1,17 +1,3 @@
-// =====================================================================
-//  STORY VIEW - Dishwashing Scenario
-//  (Scenario Skin + Dual View + "Why?" Explainer + Time Machine)
-//  Save as scripts/storyview.js and load it AFTER platos.js.
-//
-//  The Story View only DISPLAYS the result. You run the simulation
-//  (Start / Step / Reset, add processes) in the OS View. This file reads
-//  the same data (process_data, simulation_result, simulation_algorithm,
-//  gantt_shown, simulation_quantum), so both views always agree.
-//  The Time Machine lives here: it rewinds/replays the SAME result to any
-//  earlier time unit without touching the simulation itself.
-// =====================================================================
-
-// ---------- 1. SCENARIO (Story <-> OS term mapping) ----------
 const story_scenario = {
     title: "Dishwashing Scenario",
     subtitle: "Same scheduling result, just a simpler story!",
@@ -406,7 +392,7 @@ function drawStory() {
             <div class="sv-seg" style="flex:${b["end"] - b["start"]};">
                 <div class="sv-block" data-why="${i}" title="Click: why was this chosen?"
                      style="background:linear-gradient(90deg, ${solid} ${done_part}%, ${faded} ${done_part}%); ${picked}">
-                    ${idle ? "😴 Idle" : `<strong>${p ? p["name"] : b["process"]}</strong><br><small>(${b["process"]})</small>`}<br>
+                    ${idle ? "Idle" : `<strong>${p ? p["name"] : b["process"]}</strong><br><small>(${b["process"]})</small>`}<br>
                     <small>${b["start"]} – ${b["end"]}</small>
                 </div>
                 <div class="sv-axis"><span>${b["start"]}</span>${is_last ? `<span>${b["end"]} Time</span>` : ""}</div>
@@ -467,9 +453,9 @@ function drawStory() {
     // ----- Why? panel -----
     const why_box = document.querySelector('#story-why');
     if (story_why_index !== null && story_why_index < snap.blocks.length) {
-        why_box.innerHTML = `<h4>🤔 Why? <small>(decision ${story_why_index + 1} of ${total_blocks})</small></h4>` + storyWhy(story_why_index);
+        why_box.innerHTML = `<h4> Why? <small>(decision ${story_why_index + 1} of ${total_blocks})</small></h4>` + storyWhy(story_why_index);
     } else {
-        why_box.innerHTML = `<h4>🤔 Why?</h4><p class="sv-empty">Click any block in the timeline to see why the scheduler made that choice.</p>`;
+        why_box.innerHTML = `<h4> Why?</h4><p class="sv-empty">Click any block in the timeline to see why the scheduler made that choice.</p>`;
     }
 }
 
@@ -559,7 +545,7 @@ function storyViewRenderer() {
             <div class="card">
                 <div class="sv-head">
                     <div class="sv-head-text">
-                        <h2>Story View – ${story_scenario.title}</h2>
+                        <h2>Story View ${story_scenario.title}</h2>
                         <p>${story_scenario.subtitle}</p>
                     </div>
                     <span class="sv-badge" id="story-badge"></span>
@@ -569,26 +555,26 @@ function storyViewRenderer() {
 
             <div class="sv-grid">
                 <div class="sv-card sv-queue-card">
-                    <h3>⏳ Waiting Queue <small>(Ready queue)</small></h3>
+                    <h3> Waiting Queue <small>(Ready queue)</small></h3>
                     <div class="sv-zone" id="story-queue"></div>
                 </div>
                 <div class="sv-card sv-station-card">
-                    <h3>🧼 Washing Station <small>(CPU)</small></h3>
+                    <h3> Washing Station <small>(CPU)</small></h3>
                     <div id="story-station"></div>
                 </div>
                 <div class="sv-card sv-done-card">
-                    <h3>✅ Completed Batches <small>(Terminated)</small></h3>
+                    <h3> Completed Batches <small>(Terminated)</small></h3>
                     <div class="sv-zone" id="story-done"></div>
                 </div>
             </div>
 
             <div class="sv-card">
-                <h3>📅 Dishwashing Timeline <small>(click a block for "Why?")</small></h3>
+                <h3> Dishwashing Timeline <small>(click a block for "Why?")</small></h3>
                 <div class="sv-timeline" id="story-timeline"></div>
             </div>
 
             <div class="sv-card">
-                <h3>⏪ Time Machine <small>(rewind and replay any time unit)</small></h3>
+                <h3> Time Machine <small>(rewind and replay any time unit)</small></h3>
                 <div class="sv-tm-row">
                     <button id="story-tm-start" title="Go to time 0">⏮ Start</button>
                     <button id="story-tm-back" title="Go back 1 time unit">◀ −1</button>
@@ -609,15 +595,15 @@ function storyViewRenderer() {
 
             <div class="sv-grid">
                 <div class="sv-card sv-info-card">
-                    <h4>💡 What's Happening</h4>
+                    <h4> What's Happening</h4>
                     <p id="story-happening"></p>
                 </div>
                 <div class="sv-card sv-info-card">
-                    <h4>⭐ Key Takeaway</h4>
+                    <h4> Key Takeaway</h4>
                     <p id="story-takeaway"></p>
                 </div>
                 <div class="sv-card sv-info-card">
-                    <h4>🔄 Same Simulation</h4>
+                    <h4> Same Simulation</h4>
                     <p>Both OS View and Story View show the same results, just in a different way.</p>
                 </div>
             </div>
@@ -630,13 +616,11 @@ function storyViewRenderer() {
 }
 
 function storySetup() {
-    // Dual View button inside the Story View
     document.querySelector('#sv-switch').addEventListener('click', () => {
         storyStopReplay();
         operatingSystemRenderer();
     });
 
-    // Time Machine controls
     document.querySelector('#story-tm-start').addEventListener('click', () => {
         storyStopReplay();
         storySetTime(0);
@@ -663,8 +647,7 @@ function storySetup() {
         storySetTime(event.target.value);
         drawStory();
     });
-
-    // click a timeline block -> "Why?"
+    
     document.querySelector('#story-root').addEventListener('click', (event) => {
         const target = event.target.closest('[data-why]');
         if (!target) return;

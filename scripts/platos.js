@@ -1,10 +1,10 @@
 // ===== MAIN MENU JS-LOGIC =====
-let process_data = [];            // all processes added by the user (same name as the Python files)
-let simulation_result = null;     // what fcfs_scheduling() / sjf_scheduling() returned
-let simulation_algorithm = "";    // "FCFS" or "SJF" (the algorithm used for simulation_result)
-let gantt_shown = 0;              // how many Gantt blocks are visible so far
-let timer = null;                 // the setInterval used by Start
-let simulation_quantum = 2;       // NEW: the quantum used by the last Round Robin run
+let process_data = [];
+let simulation_result = null;
+let simulation_algorithm = "";
+let gantt_shown = 0;
+let timer = null;
+let simulation_quantum = 2;
 
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
@@ -24,7 +24,7 @@ document.querySelector('.js-button-platemate-view')
     platemateViewRenderer();
   });
 
-// ===== DARK MODE =====
+// DARK MODE
 const theme_button = document.querySelector('.theme-btn');
 
 function applyTheme(is_dark) {
@@ -32,7 +32,7 @@ function applyTheme(is_dark) {
     theme_button.textContent = is_dark ? 'Light Mode' : 'Dark Mode';
 }
 
-// remember the choice after a refresh
+// DARK MODE'S LOCALSTORAGE
 applyTheme(localStorage.getItem('platos_theme') === 'dark');
 
 theme_button.addEventListener('click', () => {
@@ -42,7 +42,7 @@ theme_button.addEventListener('click', () => {
     localStorage.setItem('platos_theme', is_dark ? 'dark' : 'light');
 });
 
-// ========== OS VIEW RENDERER ==========
+// OS VIEW RENDERER (GENERATED HTML INSIDE JAVASCRIPT)
 function operatingSystemRenderer() {
     document.querySelector('.js-content-renderer').innerHTML = `
         <div class="card">
@@ -59,8 +59,6 @@ function operatingSystemRenderer() {
                 </div>
                 <div class="field" id="quantum-field" hidden>
                     <label for="quantum">RR quantum</label>
-                    <!-- <input id="quantum" type="number" min="1" step="2" value="2"> -->
-                    <!-- NEW: step="1" so the arrows go 1, 2, 3... (step="2" only allowed 1, 3, 5...) -->
                     <input id="quantum" type="number" min="1" step="1" value="2">
                 </div>
                 <div class="field">
@@ -104,8 +102,6 @@ function operatingSystemRenderer() {
             </div>
         </div>
 
-        <!-- <div class="card card-big"> -->
-        <!-- NEW: card-table grows with the table instead of scrolling inside the card -->
         <div class="card card-table">
             <h3>Process Table</h3>
             <div class="table-wrap">
@@ -123,65 +119,87 @@ function operatingSystemRenderer() {
 
         <div class="card">
             <h3>Live Gantt Chart</h3>
-            <!-- NEW: the Gantt blocks go here -->
             <div id="gantt-chart" style="display:flex; gap:4px; overflow-x:auto;"></div>
-            <!-- NEW: averages and CPU utilization show here when the simulation finishes -->
             <p id="gantt-summary"></p>
         </div>
     `;
     operatingSystemSetup();
 };
 
-// ========== NEW: OS VIEW SETUP (buttons and listeners) ==========
+// OS VIEW BUTTONS AND EVENT LISTENERS
 function operatingSystemSetup() {
 
-    // keep the dropdown on the algorithm that was used (the screen is rebuilt on every tab switch)
     if (simulation_algorithm !== "") {
         document.querySelector('#algorithm').value = simulation_algorithm;
     }
 
-    // NEW: Round Robin also needs its quantum box shown again, with the quantum that was used
     if (simulation_algorithm === "Round Robin") {
         document.querySelector('#quantum-field').hidden = false;
         document.querySelector('#quantum').value = simulation_quantum;
     }
 
-    // changing the algorithm clears the old result
     document.querySelector('#algorithm')
       .addEventListener('change', () => {
-        // the quantum box is only needed by Round Robin
         document.querySelector('#quantum-field').hidden =
             document.querySelector('#algorithm').value !== "Round Robin";
         resetSimulation();
     });
 
-    // NEW: changing the quantum also makes the old Round Robin result outdated
+    // CHANGING QUANTUM RESETS RR
     document.querySelector('#quantum')
-      .addEventListener('change', resetSimulation);
+      .addEventListener('change', () => {
+        resetSimulation();
+      });
 
-    document.querySelector('#add').addEventListener('click', addProcess);
-    document.querySelector('#remove').addEventListener('click', removeProcess);
-    document.querySelector('#start').addEventListener('click', startSimulation);
-    document.querySelector('#pause').addEventListener('click', pauseSimulation);
-    document.querySelector('#step').addEventListener('click', stepSimulation);
-    document.querySelector('#reset').addEventListener('click', resetSimulation);
+    // ADD PROCESS
+    document.querySelector('#add')
+      .addEventListener('click', () => {
+        addProcess();
+      });
 
-    // show what is already stored (in case we came back from another tab)
+    // REMOVE PROCESS
+    document.querySelector('#remove')
+      .addEventListener('click', () => {
+        removeProcess();
+      });
+
+    // START BUTTON
+    document.querySelector('#start')
+      .addEventListener('click', () => {
+        startSimulation();
+      });
+
+    // PAUSE BUTTON
+    document.querySelector('#pause')
+      .addEventListener('click', () => {
+        pauseSimulation();
+      });
+
+    // STEP BUTTON
+    document.querySelector('#step')
+      .addEventListener('click', () => {
+        stepSimulation();
+      });
+
+    // RESET BUTTON
+    document.querySelector('#reset')
+      .addEventListener('click', () => {
+        resetSimulation();
+      })
+
     drawProcessTable();
     drawGantt();
 }
 
-// ========== NEW: ADD PROCESS ==========
+// ADD PROCESS FUNCTION
 function addProcess() {
     const name = document.querySelector('#name').value;
     const arrival_time = document.querySelector('#arrival').value;
     const burst_time = document.querySelector('#burst').value;
     const priority = document.querySelector('#priority').value;
 
-    // PID is P1, P2, P3... just like the Python files
     const process_id = `P${process_data.length + 1}`;
 
-    // same dictionary as the Python (fcfs_create_process and sjf_create_process are identical)
     const new_process = fcfs_create_process(process_id, arrival_time, burst_time);
 
     // extra info that only the website needs
@@ -198,30 +216,27 @@ function addProcess() {
         return;
     }
 
-    // a new process means the old result is outdated
     resetSimulation();
 
     process_data.push(new_process);
     drawProcessTable();
 }
 
-// ===== REMOVE LAST ADDED PROCESS =====
+// REMOVE PROCESS FUNCTION
 function removeProcess() {
     if (process_data.length === 0) {
         showPopup("There are no processes to remove.");
         return;
     }
 
-    // Remove the most recently added process
     const removed_process = process_data.pop();
 
-    // Clear the old simulation and refresh the table
     resetSimulation();
 
     console.log(`${removed_process["process"]} was removed.`);
 }
 
-// ========== RUN THE ALGORITHM ==========
+// RUN ALGORITHM FUNCTION
 function runAlgorithm() {
 
     // already calculated (for example after Pause), so keep it
@@ -253,6 +268,7 @@ function runAlgorithm() {
         try {
             simulation_quantum = document.querySelector('#quantum').value;
             simulation_result = rr_scheduling(process_data, simulation_quantum);
+            
         } catch (error) {
             showPopup(error.message);
             return false;
@@ -268,7 +284,7 @@ function runAlgorithm() {
     return true;
 }
 
-// ========== NEW: START / PAUSE / STEP / RESET ==========
+// START / PAUSE / STEP / RESET 
 function startSimulation() {
 
     // if the last run already finished, start over from the beginning
@@ -300,6 +316,7 @@ function stepSimulation() {
     showNextBlock();
 }
 
+// RESET SIMULATION FUNCTION
 function resetSimulation() {
     pauseSimulation();
     simulation_result = null;
@@ -365,7 +382,6 @@ function drawProcessTable() {
         `;
     }
 
-    // NEW: friendly message while the table is empty
     if (process_data.length === 0) {
         rows = `<tr><td colspan="7">No processes yet. Add one in the Add Process card.</td></tr>`;
     }
@@ -373,7 +389,7 @@ function drawProcessTable() {
     process_body.innerHTML = rows;
 }
 
-// ========== NEW: DRAW THE GANTT CHART ==========
+// GANTT CHART
 function drawGantt() {
     const gantt_box = document.querySelector('#gantt-chart');
     const gantt_summary = document.querySelector('#gantt-summary');
@@ -406,7 +422,6 @@ function drawGantt() {
 
     gantt_box.innerHTML = blocks;
 
-    // show the averages only when every block is shown
     if (gantt_shown >= simulation_result["gantt_chart"].length) {
         gantt_summary.innerHTML =
             `${simulation_algorithm} | ` +
@@ -418,47 +433,7 @@ function drawGantt() {
     }
 }
 
-// ========== TERMINAL RENDERER ==========
-function terminalViewRenderer() {
-    // NEW: the Terminal view prints the same text the Python files printed
-    let terminal_text = "Run a simulation in the OS View first.";
-
-    if (simulation_result !== null) {
-        if (simulation_algorithm === "FCFS") {
-            terminal_text = fcfs_get_output(simulation_result);
-        } else if (simulation_algorithm === "Priority") {
-            terminal_text = priority_get_output(simulation_result);
-        } else if (simulation_algorithm === "Round Robin") {
-            terminal_text = rr_get_output(simulation_result);
-        } else {
-            terminal_text = sjf_get_output(simulation_result);
-        }
-    }
-
-    document.querySelector('.js-content-renderer').innerHTML = `
-        <div class="card card-big">
-            <!-- <h3>NONE</h3> -->
-            <h3>Terminal Output</h3>
-            <pre style="font-family:monospace; overflow-x:auto;">${terminal_text}</pre>
-        </div>  
-    `;
-}
-
-// ========== PLATEMATE RENDERER ==========
-function platemateViewRenderer() {
-    document.querySelector('.js-content-renderer').innerHTML = `
-        <div class="card card-big">
-            <div class="terminal">
-                <div class="term-log" id="term-log" role="log" aria-live="polite"></div>
-                <form class="term-line" id="term-form">
-                    <label class="term-prompt" for="term-input">plat&gt;</label>
-                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
-                </form>      
-            </div>
-        </div>  
-    `;
-}
-
+// ERROR POP UP FUNCTION
 function showPopup(message) {
     document.querySelector('.popup-message').textContent = message;
     document.querySelector('.popup').classList.add('show');
