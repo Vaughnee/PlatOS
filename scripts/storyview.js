@@ -1,10 +1,14 @@
 // =====================================================================
 //  STORY VIEW - Dishwashing Scenario
-//  (Scenario Skin + Dual View + "Why?" Explainer)
+//  (Scenario Skin + Dual View + "Why?" Explainer + Time Machine)
 //  Save as scripts/storyview.js and load it AFTER platos.js.
-//  It never runs its own simulation: it reads the SAME data as the OS View
-//  (process_data, simulation_result, simulation_algorithm, gantt_shown,
-//  simulation_quantum), so both views always agree.
+//
+//  The Story View only DISPLAYS the result. You run the simulation
+//  (Start / Step / Reset, add processes) in the OS View. This file reads
+//  the same data (process_data, simulation_result, simulation_algorithm,
+//  gantt_shown, simulation_quantum), so both views always agree.
+//  The Time Machine lives here: it rewinds/replays the SAME result to any
+//  earlier time unit without touching the simulation itself.
 // =====================================================================
 
 // ---------- 1. SCENARIO (Story <-> OS term mapping) ----------
@@ -31,7 +35,8 @@ const story_scenario = {
         { story: "Clean and on the rack",                     os: "Terminated" },
         { story: "Time spent waiting in the queue",           os: "Waiting time" },
         { story: "Time from reaching the sink to being clean", os: "Turnaround time" },
-        { story: "% of time the dishwasher was running",      os: "CPU utilization" }
+        { story: "% of time the dishwasher was running",      os: "CPU utilization" },
+        { story: "Rewind / replay the dishwashing",           os: "Time Machine (replay of the simulation)" }
     ],
     algorithm_names: {
         "FCFS": "First Come, First Served (FCFS)",
@@ -47,7 +52,17 @@ const story_scenario = {
     }
 };
 
-let story_why_index = null;   // which timeline block the user clicked "Why?" on
+let story_why_index = null;    // which timeline block the user clicked "Why?" on
+let story_time = null;         // Time Machine: null = follow the live simulation, number = replay at that time unit
+let story_play_timer = null;   // Time Machine replay timer
+let story_pref_algorithm = "FCFS";   // last algorithm picked in the OS View (before any run)
+
+// remember the algorithm chosen in the OS View so the badge is right before Start
+document.addEventListener('change', (event) => {
+    if (event.target && event.target.id === 'algorithm') {
+        story_pref_algorithm = event.target.value;
+    }
+});
 
 // ---------- 2. HELPERS ----------
 function storyUnits(n) {
@@ -64,36 +79,52 @@ function storyHue(pid) {
 }
 
 function storyAlgorithm() {
-    if (simulation_algorithm !== "") {
-        return simulation_algorithm;
-    }
-    const select = document.querySelector('#algorithm');
-    return select ? select.value : "FCFS";
+    return simulation_algorithm !== "" ? simulation_algorithm : story_pref_algorithm;
 }
 
-// Rebuilds "what is going on at this moment" from the Gantt chart the scheduler already made
+// the last time unit the live simulation has reached so far
+function storyLiveEnd() {
+    if (simulation_result === null || gantt_shown === 0) {
+        return 0;
+    }
+    const chart = simulation_result["gantt_chart"];
+    return chart[Math.min(gantt_shown, chart.length) - 1]["end"];
+}
+
+// the time the Story View is showing right now (live time, or the Time Machine time)
+function storyTime() {
+    const live = storyLiveEnd();
+    return story_time === null ? live : Math.max(0, Math.min(story_time, live));
+}
+
+// Rebuilds "what is going on at time t" from the Gantt chart the scheduler already made
 function storySnapshot() {
     const chart = simulation_result !== null ? simulation_result["gantt_chart"] : [];
-    const blocks = chart.slice(0, gantt_shown);
-    const t = blocks.length ? blocks[blocks.length - 1]["end"] : 0;
+    const blocks = chart.slice(0, gantt_shown);   // everything the simulation has produced so far
+    const live = storyLiveEnd();
+    const t = storyTime();                        // the moment we are looking at
 
-    const run = {};        // units already washed per PID
+    const run = {};        // units already washed per PID, up to time t
     const queued_at = {};  // when a batch last joined the queue (orders the Round Robin line)
+    let last = null;       // the block the dishwasher is in at time t
     for (const b of blocks) {
+        if (b["start"] >= t) break;
+        const end = Math.min(b["end"], t);
+        last = b;
         if (b["process"] === "IDLE") continue;
-        run[b["process"]] = (run[b["process"]] || 0) + (b["end"] - b["start"]);
-        queued_at[b["process"]] = b["end"];
+        run[b["process"]] = (run[b["process"]] || 0) + (end - b["start"]);
+        queued_at[b["process"]] = end;
     }
 
-    const last = blocks.length ? blocks[blocks.length - 1] : null;
     const washer_pid = last && last["process"] !== "IDLE" ? last["process"] : null;
-
     const left = p => Number(p["burst_time"]) - (run[p["process"]] || 0);
     const arrival = p => Number(p["arrival_time"]);
 
     const coming = process_data.filter(p => arrival(p) > t);
     const done = process_data.filter(p => arrival(p) <= t && left(p) === 0);
-    const line = process_data.filter(p => arrival(p) <= t && left(p) > 0);
+    // a batch that is in the middle of its turn is inside the dishwasher, not waiting in line
+    const mid_turn = washer_pid !== null && t < last["end"] ? washer_pid : null;
+    const line = process_data.filter(p => arrival(p) <= t && left(p) > 0 && p["process"] !== mid_turn);
 
     // order the queue the way the chosen algorithm would
     const algo = storyAlgorithm();
@@ -108,7 +139,7 @@ function storySnapshot() {
         line.sort((a, b) => arrival(a) - arrival(b));
     }
 
-    return { chart, blocks, t, run, left, last, washer_pid, coming, done, line, algo };
+    return { chart, blocks, live, t, run, left, last, washer_pid, coming, done, line, algo };
 }
 
 // a little stack of dishes drawn with CSS
@@ -210,20 +241,72 @@ function storyWhy(i) {
         <p><strong>OS term:</strong> The ${algo} scheduler dispatched ${chosen["process"]} from the Ready queue to the CPU (Ready → Running).</p>`;
 }
 
-// ---------- 4. DRAWING ----------
+// ---------- 4. TIME MACHINE ----------
+function storyStopReplay() {
+    if (story_play_timer !== null) {
+        clearInterval(story_play_timer);
+        story_play_timer = null;
+    }
+}
+
+// jump to a time unit (reaching the live time means "follow live" again)
+function storySetTime(value) {
+    const live = storyLiveEnd();
+    const v = Math.max(0, Math.min(Number(value), live));
+    story_time = v >= live ? null : v;
+}
+
+function storyPlayPause() {
+    if (story_play_timer !== null) {
+        storyStopReplay();
+        drawStory();
+        return;
+    }
+    if (storyLiveEnd() === 0) {
+        return;
+    }
+    if (story_time === null) {
+        story_time = 0;   // already at the end, so replay from the beginning
+    }
+    const delay = Number(document.querySelector('#story-tm-speed').value);
+    story_play_timer = setInterval(() => {
+        if (!document.querySelector('#story-root')) {
+            storyStopReplay();
+            return;
+        }
+        const t = storyTime();
+        if (t >= storyLiveEnd()) {
+            storyStopReplay();
+            story_time = null;
+        } else {
+            storySetTime(t + 1);
+            if (story_time === null) {
+                storyStopReplay();
+            }
+        }
+        drawStory();
+    }, delay);
+    drawStory();
+}
+
+// ---------- 5. DRAWING ----------
 function drawStory() {
     const root = document.querySelector('#story-root');
     if (!root) {
         return; // Story View is not on the screen right now
     }
 
-    const snap = storySnapshot();
-    const total_blocks = snap.chart.length;
-    const finished_all = simulation_result !== null && total_blocks > 0 && gantt_shown >= total_blocks;
-
+    // a new/reset simulation clears the Time Machine and the Why? panel
     if (simulation_result === null || gantt_shown === 0) {
         story_why_index = null;
+        story_time = null;
+        storyStopReplay();
     }
+
+    const snap = storySnapshot();
+    const total_blocks = snap.chart.length;
+    const finished_all = simulation_result !== null && total_blocks > 0 &&
+        gantt_shown >= total_blocks && snap.t >= snap.live;
 
     // header badge
     document.querySelector('#story-badge').textContent =
@@ -254,9 +337,12 @@ function drawStory() {
     let running = false;
     let machine_hue = 210;
 
-    if (snap.last === null) {
+    if (simulation_result === null || gantt_shown === 0) {
         station_title = "The dishwasher is ready.";
-        time_left_html = "Press Start or Step.";
+        time_left_html = "Run the simulation in OS View (Start or Step), then come back.";
+    } else if (snap.last === null) {
+        station_title = "The dishwasher is ready.";
+        time_left_html = "Nothing has been washed yet (time 0).";
     } else if (snap.washer_pid === null) {
         station_title = "😴 Dishwasher is empty.";
         time_left_html = "Waiting for the next batch.";
@@ -305,18 +391,21 @@ function drawStory() {
     document.querySelector('#story-done').innerHTML = done_html;
 
     // ----- Dishwashing Timeline (click a block for "Why?") -----
+    // blocks after the Time Machine time are faded; the block at that time is part-filled
     let timeline = "";
     snap.blocks.forEach((b, i) => {
         const idle = b["process"] === "IDLE";
         const p = process_data.find(x => x["process"] === b["process"]);
         const hue = idle ? 0 : storyHue(b["process"]);
-        const bg = idle ? "hsl(0 0% 85%)" : `hsl(${hue} 75% 78%)`;
+        const solid = idle ? "hsl(0 0% 85%)" : `hsl(${hue} 75% 78%)`;
+        const faded = idle ? "hsl(0 0% 94%)" : `hsl(${hue} 30% 94%)`;
+        const done_part = Math.max(0, Math.min(1, (snap.t - b["start"]) / (b["end"] - b["start"]))) * 100;
         const picked = i === story_why_index ? "box-shadow:0 0 0 3px #1f2a44;" : "";
         const is_last = i === snap.blocks.length - 1;
         timeline += `
             <div class="sv-seg" style="flex:${b["end"] - b["start"]};">
                 <div class="sv-block" data-why="${i}" title="Click: why was this chosen?"
-                     style="background:${bg}; ${picked}">
+                     style="background:linear-gradient(90deg, ${solid} ${done_part}%, ${faded} ${done_part}%); ${picked}">
                     ${idle ? "😴 Idle" : `<strong>${p ? p["name"] : b["process"]}</strong><br><small>(${b["process"]})</small>`}<br>
                     <small>${b["start"]} – ${b["end"]}</small>
                 </div>
@@ -324,20 +413,38 @@ function drawStory() {
             </div>`;
     });
     document.querySelector('#story-timeline').innerHTML = timeline ||
-        `<div class="sv-empty">The timeline appears here once you press Start or Step.</div>`;
+        `<div class="sv-empty">The timeline appears here after you run the simulation in OS View.</div>`;
+
+    // ----- Time Machine controls (static elements, only their values change) -----
+    const slider = document.querySelector('#story-tm-slider');
+    slider.max = snap.live;
+    slider.value = snap.t;
+    slider.disabled = snap.live === 0;
+    document.querySelector('#story-tm-label').textContent = story_time === null
+        ? `Live · time ${snap.t}`
+        : `Replay · time ${snap.t} of ${snap.live}`;
+    document.querySelector('#story-tm-play').textContent = story_play_timer !== null ? "⏸ Pause" : "▶ Replay";
 
     // ----- bottom cards -----
     let happening = "";
-    if (snap.last === null) {
-        happening = "Add some batches, choose how they are washed, then press Start or Step.";
+    if (simulation_result === null || gantt_shown === 0) {
+        happening = "Add batches and press Start or Step in OS View. The result shows up here as a story.";
+    } else if (snap.t === 0) {
+        happening = "Time 0: nothing has been washed yet.";
     } else if (finished_all) {
         happening = "All batches are clean! The dishwasher is done for now.";
     } else if (snap.washer_pid === null) {
-        happening = "The dishwasher is empty, waiting for the next batch to reach the sink.";
+        happening = `At time ${snap.t} the dishwasher is empty, waiting for the next batch to reach the sink.`;
     } else {
         const p = process_data.find(x => x["process"] === snap.washer_pid);
-        happening = `${p["name"]} (${p["process"]}) is being washed. ` +
-            (snap.line.length ? `${snap.line.length} other batch${snap.line.length === 1 ? " is" : "es are"} waiting in line.` : "No other batch is waiting.");
+        happening = `At time ${snap.t}, ${p["name"]} (${p["process"]}) ${snap.left(p) === 0 ? "just finished washing." : "is being washed."} ` +
+            (() => {
+                const waiting = snap.line.filter(x => x["process"] !== snap.washer_pid).length;
+                return waiting ? `${waiting} other batch${waiting === 1 ? " is" : "es are"} waiting in line.` : "No other batch is waiting.";
+            })();
+    }
+    if (story_time !== null) {
+        happening += " (You are viewing the past with the Time Machine.)";
     }
     document.querySelector('#story-happening').textContent = happening;
 
@@ -362,38 +469,11 @@ function drawStory() {
     if (story_why_index !== null && story_why_index < snap.blocks.length) {
         why_box.innerHTML = `<h4>🤔 Why? <small>(decision ${story_why_index + 1} of ${total_blocks})</small></h4>` + storyWhy(story_why_index);
     } else {
-        why_box.innerHTML = `<h4>🤔 Why?</h4><p class="sv-empty">Click any block in the timeline (or any line in the story log) to see why the scheduler made that choice.</p>`;
+        why_box.innerHTML = `<h4>🤔 Why?</h4><p class="sv-empty">Click any block in the timeline to see why the scheduler made that choice.</p>`;
     }
-
-    // ----- story log -----
-    let log = "";
-    snap.blocks.forEach((b, i) => {
-        const dur = b["end"] - b["start"];
-        const prev = i > 0 ? snap.blocks[i - 1] : null;
-        let line = `<strong>${b["start"]}–${b["end"]}</strong> `;
-
-        if (b["process"] === "IDLE") {
-            line += `😴 Dishwasher is empty.`;
-        } else {
-            const p = process_data.find(x => x["process"] === b["process"]);
-            const before = Number(p["burst_time"]) - snap.chart.slice(0, i)
-                .filter(x => x["process"] === b["process"])
-                .reduce((s, x) => s + (x["end"] - x["start"]), 0);
-            const after = before - dur;
-            if (prev && prev["process"] !== "IDLE" && prev["process"] !== b["process"]) {
-                line += `🔄 Swaps batches. `;
-            }
-            line += `Washes ${p["name"]} for ${storyUnits(dur)}. `;
-            line += after === 0 ? `✅ Clean!` : `↩ Back in line (${storyUnits(after)} left).`;
-        }
-        log += `<div class="sv-log-line" data-why="${i}">${line}</div>`;
-    });
-    const log_box = document.querySelector('#story-log');
-    log_box.innerHTML = log || `<div class="sv-empty">Nothing has happened yet.</div>`;
-    log_box.scrollTop = log_box.scrollHeight;
 }
 
-// ---------- 5. RENDERER ----------
+// ---------- 6. RENDERER ----------
 function storyStyleOnce() {
     if (document.querySelector('#story-style')) return;
     const style = document.createElement('style');
@@ -452,12 +532,16 @@ function storyStyleOnce() {
         .sv-block:hover { filter:brightness(1.07); }
         .sv-axis { display:flex; justify-content:space-between; font-size:.75rem; color:#44506b; padding:3px 2px 0; }
 
-        .sv-info-card h4 { display:flex; align-items:center; gap:6px; }
+        .sv-tm-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+        .sv-tm-row button, .sv-tm-row select { padding:6px 12px; border-radius:8px; cursor:pointer;
+                    border:1px solid #8795ad; background:#eef1f8; color:#1f2a44; font-weight:bold; }
+        .sv-tm-row button:hover { background:#dde4f4; }
+        #story-tm-slider { flex:1; min-width:180px; }
+        #story-tm-label { font-weight:bold; min-width:150px; }
+
+        .sv-info-card h4 { margin:0 0 6px; }
         .sv-info-card p { margin:0; }
         .sv-why p { margin:6px 0; }
-        .sv-log { max-height:200px; overflow-y:auto; }
-        .sv-log-line { padding:5px 6px; border-bottom:1px solid #d3daea; cursor:pointer; }
-        .sv-log-line:hover { background:#e9eefc; }
         .sv-terms { width:100%; border-collapse:collapse; margin-top:8px; }
         .sv-terms th, .sv-terms td { text-align:left; padding:4px 8px; border-bottom:1px solid rgba(128,128,128,.3); }
         #js-dual-view { position:fixed; right:16px; bottom:16px; z-index:50; padding:10px 16px;
@@ -468,9 +552,6 @@ function storyStyleOnce() {
 
 function storyViewRenderer() {
     storyStyleOnce();
-
-    const terms_rows = story_scenario.terms
-        .map(t => `<tr><td>${t.story}</td><td>${t.os}</td></tr>`).join("");
 
     document.querySelector('.js-content-renderer').innerHTML = `
         <div id="story-root">
@@ -484,59 +565,6 @@ function storyViewRenderer() {
                     <span class="sv-badge" id="story-badge"></span>
                     <button class="sv-switch" id="sv-switch">Switch to OS View</button>
                 </div>
-                <details>
-                    <summary>Story ↔ OS term mapping</summary>
-                    <table class="sv-terms">
-                        <thead><tr><th>Story</th><th>OS term</th></tr></thead>
-                        <tbody>${terms_rows}</tbody>
-                    </table>
-                </details>
-            </div>
-
-            <!-- same element ids as the OS View, so the existing add/start/pause/step/reset code just works -->
-            <div class="card">
-                <div class="row">
-                    <div class="field">
-                        <label for="algorithm">How are batches chosen?</label>
-                        <select id="algorithm">
-                            <option>FCFS</option><option>SJF</option>
-                            <option>Round Robin</option><option>Priority</option>
-                        </select>
-                    </div>
-                    <div class="field" id="quantum-field" hidden>
-                        <label for="quantum">Max wash time per turn (quantum)</label>
-                        <input id="quantum" type="number" min="1" step="1" value="2">
-                    </div>
-                    <div class="field">
-                        <label for="speed">Speed</label>
-                        <select id="speed">
-                            <option value="1300">Slow (1300ms)</option>
-                            <option value="700" selected>Normal (700ms)</option>
-                            <option value="250">Fast (250ms)</option>
-                        </select>
-                    </div>
-                    <div class="buttons">
-                        <button id="start">Start</button>
-                        <button id="pause">Pause</button>
-                        <button id="step">Step</button>
-                        <button id="reset">Reset</button>
-                    </div>
-                </div>
-                <details>
-                    <summary>Add a batch of dishes</summary>
-                    <div class="row">
-                        <div class="field"><label for="name">Batch name</label>
-                            <input id="name" type="text" value="Batch 1"></div>
-                        <div class="field"><label for="arrival">Reaches the sink at</label>
-                            <input id="arrival" type="number" min="0" step="1" value="0"></div>
-                        <div class="field"><label for="burst">Washing time</label>
-                            <input id="burst" type="number" min="1" step="1" value="2"></div>
-                        <div class="field"><label for="priority">Priority (1 = urgent)</label>
-                            <input id="priority" type="number" min="1" step="1" value="2"></div>
-                        <button id="add">Add batch</button>
-                        <button id="remove">Remove last</button>
-                    </div>
-                </details>
             </div>
 
             <div class="sv-grid">
@@ -559,6 +587,26 @@ function storyViewRenderer() {
                 <div class="sv-timeline" id="story-timeline"></div>
             </div>
 
+            <div class="sv-card">
+                <h3>⏪ Time Machine <small>(rewind and replay any time unit)</small></h3>
+                <div class="sv-tm-row">
+                    <button id="story-tm-start" title="Go to time 0">⏮ Start</button>
+                    <button id="story-tm-back" title="Go back 1 time unit">◀ −1</button>
+                    <button id="story-tm-play" title="Replay from here">▶ Replay</button>
+                    <button id="story-tm-next" title="Go forward 1 time unit">+1 ▶</button>
+                    <button id="story-tm-live" title="Back to the live simulation">⏭ Live</button>
+                    <select id="story-tm-speed" title="Replay speed">
+                        <option value="1000">Slow</option>
+                        <option value="600" selected>Normal</option>
+                        <option value="250">Fast</option>
+                    </select>
+                </div>
+                <div class="sv-tm-row" style="margin-top:10px;">
+                    <input type="range" id="story-tm-slider" min="0" max="0" step="1" value="0" disabled>
+                    <span id="story-tm-label">Live · time 0</span>
+                </div>
+            </div>
+
             <div class="sv-grid">
                 <div class="sv-card sv-info-card">
                     <h4>💡 What's Happening</h4>
@@ -575,11 +623,6 @@ function storyViewRenderer() {
             </div>
 
             <div class="sv-card sv-why" id="story-why"></div>
-
-            <div class="sv-card">
-                <h4>📖 Story Log</h4>
-                <div class="sv-log" id="story-log"></div>
-            </div>
         </div>
     `;
     storySetup();
@@ -587,40 +630,41 @@ function storyViewRenderer() {
 }
 
 function storySetup() {
-    // keep the dropdown / quantum on whatever the last run used
-    if (simulation_algorithm !== "") {
-        document.querySelector('#algorithm').value = simulation_algorithm;
-    }
-    if (simulation_algorithm === "Round Robin") {
-        document.querySelector('#quantum-field').hidden = false;
-        document.querySelector('#quantum').value = simulation_quantum;
-    }
-    document.querySelector('#name').value = `Batch ${process_data.length + 1}`;
-
-    document.querySelector('#algorithm').addEventListener('change', () => {
-        document.querySelector('#quantum-field').hidden =
-            document.querySelector('#algorithm').value !== "Round Robin";
-        resetSimulation();
-    });
-    document.querySelector('#quantum').addEventListener('change', resetSimulation);
-
-    document.querySelector('#add').addEventListener('click', addProcess);
-    document.querySelector('#add').addEventListener('click', () => {
-        document.querySelector('#name').value = `Batch ${process_data.length + 1}`;
-    });
-    document.querySelector('#remove').addEventListener('click', removeProcess);
-    document.querySelector('#remove').addEventListener('click', () => {
-        document.querySelector('#name').value = `Batch ${process_data.length + 1}`;
-    });
-    document.querySelector('#start').addEventListener('click', startSimulation);
-    document.querySelector('#pause').addEventListener('click', pauseSimulation);
-    document.querySelector('#step').addEventListener('click', stepSimulation);
-    document.querySelector('#reset').addEventListener('click', resetSimulation);
-
     // Dual View button inside the Story View
-    document.querySelector('#sv-switch').addEventListener('click', operatingSystemRenderer);
+    document.querySelector('#sv-switch').addEventListener('click', () => {
+        storyStopReplay();
+        operatingSystemRenderer();
+    });
 
-    // click a timeline block or log line -> "Why?"
+    // Time Machine controls
+    document.querySelector('#story-tm-start').addEventListener('click', () => {
+        storyStopReplay();
+        storySetTime(0);
+        drawStory();
+    });
+    document.querySelector('#story-tm-back').addEventListener('click', () => {
+        storyStopReplay();
+        storySetTime(storyTime() - 1);
+        drawStory();
+    });
+    document.querySelector('#story-tm-next').addEventListener('click', () => {
+        storyStopReplay();
+        storySetTime(storyTime() + 1);
+        drawStory();
+    });
+    document.querySelector('#story-tm-live').addEventListener('click', () => {
+        storyStopReplay();
+        story_time = null;
+        drawStory();
+    });
+    document.querySelector('#story-tm-play').addEventListener('click', storyPlayPause);
+    document.querySelector('#story-tm-slider').addEventListener('input', (event) => {
+        storyStopReplay();
+        storySetTime(event.target.value);
+        drawStory();
+    });
+
+    // click a timeline block -> "Why?"
     document.querySelector('#story-root').addEventListener('click', (event) => {
         const target = event.target.closest('[data-why]');
         if (!target) return;
@@ -631,7 +675,7 @@ function storySetup() {
     drawStory();
 }
 
-// ---------- 6. DUAL VIEW BUTTON (floating, shown while in OS View) ----------
+// ---------- 7. DUAL VIEW BUTTON (floating, shown while in OS View) ----------
 const dual_view_button = document.createElement('button');
 dual_view_button.id = 'js-dual-view';
 dual_view_button.textContent = "Switch to Story View";
