@@ -108,11 +108,26 @@ function operatingSystemRenderer() {
         </div>
 
         <div class="card">
-            <h3>Add Dishes</h3>
+            <h3>Select Dishes</h3>
             <div class="row">
                 <div class="field">
-                    <label for="name">Name</label>
-                    <input id="name" type="text" value="Plates">
+                    <div class="field">
+                    <label for="name">Dish</label>
+                    <select id="name">
+                        <option value="Plates">Plates</option>
+                        <option value="Mug">Mug</option>
+                        <option value="Spoon">Spoon</option>
+                        <option value="Fork">Fork</option>
+                        <option value="Bowl">Bowl</option>
+                        <option value="FryingPan">Frying Pan</option>
+                        </option>
+                        <option value="Container">Container</option>
+                        </option>
+                        <option value ="Spatula">Spatula</option>
+                        <option value="CuttingBoard">Cutting Board</option>
+                    </select>
+                </div>
+
                 </div>
                 <div class="field">
                     <label for="arrival">Arrival</label>
@@ -186,9 +201,9 @@ function operatingSystemSetup() {
     // CHANGING QUANTUM RESETS RR
     document.querySelector('#quantum')
       .addEventListener('change', () => {
+        simulation_quantum = document.querySelector('#quantum').value;
         resetSimulation();
       });
-
     // ADD PROCESS
     document.querySelector('#add')
       .addEventListener('click', () => {
@@ -227,6 +242,33 @@ function operatingSystemSetup() {
 
     drawProcessTable();
     drawGantt();
+    
+    const dishDefaults = {
+    Plates: { burst: 4, priority: 3 },
+    Mug:    { burst: 5, priority: 1 },
+    Spoon:  { burst: 3, priority: 2 },
+    Fork:   { burst: 3, priority: 2 },
+    Bowl:   { burst: 4, priority: 4 },
+    Container:   { burst: 12, priority: 6 },
+    FryingPan: { burst: 15, priority: 8 },
+    Spatula: { burst: 10, priority: 5},
+    CuttingBoard: { burst: 9, priority: 7 }
+};
+
+const dishSelect = document.querySelector('#name');
+
+function updateDishDefaults() {
+    const defaults = dishDefaults[dishSelect.value];
+
+    document.querySelector('#burst').value = defaults.burst;
+    document.querySelector('#priority').value = defaults.priority;
+}
+
+dishSelect.addEventListener('change', updateDishDefaults);
+updateDishDefaults(); // Set the defaults for the initially selected dish
+
+    
+    
 }
 
 // ADD PROCESS FUNCTION
@@ -287,8 +329,8 @@ function runAlgorithm() {
         return false;
     }
 
-    const algorithm = document.querySelector('#algorithm').value;
-
+    const algorithmSelect = document.querySelector('#algorithm');
+    const algorithm = algorithmSelect ? algorithmSelect.value : story_pref_algorithm;
     // IF user choose FCFS
     if (algorithm === "FCFS") {
         simulation_result = fcfs_scheduling(process_data);
@@ -304,12 +346,11 @@ function runAlgorithm() {
     // IF user choose ROUND ROBIN
     } else if (algorithm === "Round Robin") {
         try {
-            simulation_quantum = document.querySelector('#quantum').value;
+            const quantumSelect = document.querySelector('#quantum');
+            simulation_quantum = quantumSelect ? quantumSelect.value : simulation_quantum;
             simulation_result = rr_scheduling(process_data, simulation_quantum);
-            
         } catch (error) {
-            showPopup(error.message);
-            return false;
+            showPopup(error.message); return false;
         }
 
     } else {
@@ -336,10 +377,10 @@ function startSimulation() {
 
     pauseSimulation(); // makes sure only one timer is running
 
-    const speed = Number(document.querySelector('#speed').value);
+    const speedSelect = document.querySelector('#speed');
+    const speed = speedSelect ? Number(speedSelect.value) : 700;
     timer = setInterval(showNextBlock, speed);
 }
-
 function pauseSimulation() {
     clearInterval(timer);
     timer = null;

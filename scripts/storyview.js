@@ -548,8 +548,8 @@ function storyViewRenderer() {
                         <h2>Story View ${story_scenario.title}</h2>
                         <p>${story_scenario.subtitle}</p>
                     </div>
+                    <button class="sv-switch" id="story-run-start" title="Start the simulation">▶ Start</button> <button class="sv-switch" id="sv-switch">Switch to OS View</button>
                     <span class="sv-badge" id="story-badge"></span>
-                    <button class="sv-switch" id="sv-switch">Switch to OS View</button>
                 </div>
             </div>
 
@@ -616,16 +616,9 @@ function storyViewRenderer() {
 }
 
 function storySetup() {
-    document.querySelector('#sv-switch').addEventListener('click', () => {
-        storyStopReplay();
-        operatingSystemRenderer();
-    });
-
-    document.querySelector('#story-tm-start').addEventListener('click', () => {
-        storyStopReplay();
-        storySetTime(0);
-        drawStory();
-    });
+    document.querySelector('#story-run-start').addEventListener('click', () => { storyStopReplay(); story_time = null; startSimulation(); });
+    document.querySelector('#sv-switch').addEventListener('click', () => { storyStopReplay(); operatingSystemRenderer(); });
+    document.querySelector('#story-tm-start').addEventListener('click', () => { storyStopReplay(); storySetTime(0); drawStory(); });
     document.querySelector('#story-tm-back').addEventListener('click', () => {
         storyStopReplay();
         storySetTime(storyTime() - 1);
