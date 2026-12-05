@@ -1,9 +1,5 @@
 /* 
    PLATOS RESPONSIVE STYLES
-   Save as: styles/responsive.css
-   This file only ADDS rules. It must be linked AFTER platos.css and
-   platemate.css so its rules win over the originals.
-
    Breakpoints (from small to large):
    - max-width 480px   : phones
    - max-width 768px   : phones + small tablets (sidebar goes on top)
