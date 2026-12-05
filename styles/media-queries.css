@@ -1,0 +1,506 @@
+/* 
+   PLATOS RESPONSIVE STYLES
+   Save as: styles/responsive.css
+   This file only ADDS rules. It must be linked AFTER platos.css and
+   platemate.css so its rules win over the originals.
+
+   Breakpoints (from small to large):
+   - max-width 480px   : phones
+   - max-width 768px   : phones + small tablets (sidebar goes on top)
+   - 769px to 1024px   : tablets / small laptops
+   - min-width 1600px  : big monitors (24")
+   - min-width 1920px  : Full HD / 27" monitors
+   - min-width 2400px  : 27" at 1440p / 4K
+   - max-height 600px  : short screens (phones in landscape)
+   - hover: none       : touch screens */
+
+/* For all small screens (768px and below) */
+@media (max-width: 768px) {
+
+    body {
+        height: 100vh;
+        height: 100dvh;
+        flex-direction: column;
+    }
+
+    /* SIDEBAR becomes a top bar */
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        flex-shrink: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .logo {
+        flex: 1 0 100%;
+        height: auto;
+        font-size: 1.05rem;
+    }
+
+    .logo-image {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* the 3 view buttons sit side by side */
+    .sidebar-nav {
+        flex: 1 0 100%;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .sidebar-nav button {
+        flex: 1 1 0;
+        padding: 10px 6px;
+        font-size: 0.85rem;
+    }
+
+    /* Sound and Theme buttons share the second row */
+    .sound-btn,
+    .theme-btn {
+        flex: 1 1 0;
+        margin-top: 0;
+        padding: 10px 6px;
+        font-size: 0.85rem;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+        padding: 14px;
+    }
+
+    /* extra space at the bottom so the floating PlateMate button never covers the last card */
+    .content-renderer {
+        gap: 14px;
+        padding-bottom: 90px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    /* FORMS: every field takes the full width and the buttons share a row */
+    .row {
+        gap: 12px;
+    }
+
+    .field {
+        flex: 1 1 100%;
+    }
+
+    input,
+    select {
+        width: 100%;
+        font-size: 16px; /* 16px stops iPhones from zooming in when typing */
+    }
+
+    .buttons {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+    }
+
+    #start,
+    #pause,
+    #step,
+    #reset {
+        flex: 1 1 calc(50% - 10px);
+        width: auto;
+    }
+
+    /* "+ Add process" and "- Remove process" share a row */
+    #add,
+    #remove {
+        flex: 1 1 calc(50% - 10px);
+    }
+
+    /* PROCESS TABLE: smaller cells, and the table still scrolls sideways inside its box */
+    .card-table {
+        min-height: 0;
+    }
+
+    th,
+    td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    /* TERMINAL (PlateMate view) */
+    .terminal {
+        height: 55vh;
+        min-height: 280px;
+        padding: 12px;
+    }
+
+    .term-log {
+        max-height: none;
+    }
+
+    .platemate_card {
+        padding: 18px;
+    }
+
+    /* FLOATING PLATEMATE BUTTON */
+    .platemate-container {
+        bottom: 14px;
+        right: 14px;
+    }
+
+    .platemate-pop-up {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    #help-text {
+        font-size: 12px;
+    }
+
+    /* POP UP */
+    .popup-box {
+        padding: 28px 20px;
+    }
+
+    .popup-message {
+        font-size: 1.05rem;
+    }
+}
+
+/* Phones (480px and below) */
+@media (max-width: 480px) {
+
+    .sidebar {
+        padding: 8px 10px;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .sidebar-nav button,
+    .sound-btn,
+    .theme-btn {
+        font-size: 0.78rem;
+        padding: 9px 4px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .card h3 {
+        font-size: 1rem;
+    }
+
+    /* buttons go one per row so the text is easy to tap */
+    #start,
+    #pause,
+    #step,
+    #reset,
+    #add,
+    #remove {
+        flex: 1 1 100%;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+    }
+
+    /* the gantt blocks can be a little smaller */
+    #gantt-chart > div {
+        min-width: 58px !important; /* !important is needed because platos.js writes min-width inline */
+        padding: 6px !important;
+        font-size: 0.85rem;
+    }
+
+    .terminal {
+        height: 50vh;
+    }
+
+    /* the small "Click to get help" text is hidden to save space */
+    #help-text {
+        display: none;
+    }
+
+    .popup-box {
+        padding: 22px 16px;
+    }
+}
+
+/* tablets and small laptops (729px to 1023px) */
+/* The sidebar stays on the left but gets narrower. */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .sidebar {
+        width: 200px;
+        padding: 12px;
+    }
+
+    .logo {
+        height: 130px;
+        font-size: 1.05rem;
+    }
+
+    .logo-image {
+        width: 60px;
+        height: 60px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    /* inputs fill their column a little better */
+    input,
+    select {
+        width: 150px;
+    }
+
+    #start,
+    #pause,
+    #step,
+    #reset {
+        width: 110px;
+    }
+
+    .platemate-container {
+        right: 24px;
+    }
+}
+
+/* Short screes (height 600px or mas mababa pa) */
+@media (max-height: 600px) and (min-width: 769px) {
+
+    .sidebar {
+        overflow-y: auto;
+    }
+
+    .logo {
+        height: 90px;
+    }
+
+    .logo-image {
+        width: 50px;
+        height: 50px;
+    }
+
+    .sidebar-nav {
+        gap: 6px;
+    }
+
+    .theme-btn {
+        margin-top: 6px;
+    }
+}
+
+@media (max-height: 500px) and (max-width: 768px) {
+
+    /* on a phone turned sideways, only show the logo image and keep the bar short */
+    .logo {
+        flex: 0 0 auto;
+    }
+
+    .sidebar-nav {
+        flex: 1 1 auto;
+    }
+
+    .terminal {
+        height: 70vh;
+    }
+}
+
+
+/* Touch screen phones will disable the hover effects EHEHEHE */
+@media (hover: none) {
+
+    button:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .platemate-pop-up:hover {
+        transform: none;
+    }
+
+    .card:hover::before {
+        left: -150%;
+    }
+}
+
+/* 1600px and UP */
+@media (min-width: 1600px) {
+
+    html {
+        font-size: 17px;
+    }
+
+    .sidebar {
+        width: 280px;
+        padding: 20px;
+    }
+
+    .logo {
+        height: 210px;
+    }
+
+    .logo-image {
+        width: 110px;
+        height: 110px;
+    }
+
+    /* buttons, inputs and selects do not inherit font-size by default, so we set it */
+    button,
+    input,
+    select {
+        font-size: 1rem;
+    }
+
+    .content {
+        padding: 35px;
+    }
+
+    .content-renderer {
+        gap: 26px;
+    }
+
+    .card {
+        padding: 32px;
+    }
+
+    input,
+    select {
+        width: 210px;
+        min-height: 46px;
+    }
+
+    #start,
+    #pause,
+    #step,
+    #reset {
+        width: 170px;
+    }
+
+    th,
+    td {
+        padding: 16px 22px;
+    }
+
+    .terminal {
+        height: clamp(400px, 50vh, 700px);
+    }
+}
+
+/* 1920px and UP */
+@media (min-width: 1920px) {
+
+    html {
+        font-size: 19px;
+    }
+
+    .sidebar {
+        width: 320px;
+    }
+
+    .logo {
+        height: 240px;
+    }
+
+    .logo-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .content {
+        padding: 45px;
+    }
+
+    .content-renderer {
+        width: 100%;
+        max-width: 1700px;
+        margin-inline: auto;
+        gap: 30px;
+    }
+
+    .card {
+        padding: 36px;
+        border-radius: 20px;
+    }
+
+    .platemate_card {
+        border-radius: 20px;
+    }
+
+    input,
+    select {
+        width: 240px;
+        min-height: 50px;
+    }
+
+    #start,
+    #pause,
+    #step,
+    #reset {
+        width: 190px;
+    }
+
+    .platemate-container {
+        bottom: 45px;
+        right: 60px;
+    }
+
+    .platemate-pop-up {
+        padding: 16px 32px;
+        font-size: 1rem;
+    }
+
+    #help-text {
+        font-size: 0.8rem;
+    }
+
+    .popup-box {
+        width: min(90%, 600px);
+    }
+}
+
+/* 2400PX and UP  */
+@media (min-width: 2400px) {
+
+    html {
+        font-size: 22px;
+    }
+
+    .sidebar {
+        width: 360px;
+    }
+
+    .content-renderer {
+        max-width: 2000px;
+    }
+
+    input,
+    select {
+        width: 270px;
+    }
+
+    #start,
+    #pause,
+    #step,
+    #reset {
+        width: 210px;
+    }
+}

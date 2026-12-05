@@ -198,3 +198,53 @@ function printLine(text) {
     // keep the newest line in view
     term_log.scrollTop = term_log.scrollHeight;
 }
+
+const plateMateBtn = document.querySelector('.platemate-pop-up');
+const helpText = document.getElementById('help-text');
+
+const TEXT = "Click to get help";
+
+let typingInterval;
+let hoverInterval;
+
+function typeText() {
+    clearInterval(typingInterval);
+
+    let index = 0;
+    helpText.textContent = "";
+
+    typingInterval = setInterval(() => {
+
+        if (index >= TEXT.length) {
+            clearInterval(typingInterval);
+            return;
+        }
+
+        helpText.textContent += TEXT.charAt(index);
+        index++;
+
+    }, 80);
+}
+
+// Play once on load
+typeText();
+
+plateMateBtn.addEventListener("mouseenter", () => {
+
+    clearInterval(hoverInterval);
+    clearInterval(typingInterval);
+
+    typeText();
+
+    hoverInterval = setInterval(() => {
+        typeText();
+    }, 2000);
+
+});
+
+plateMateBtn.addEventListener("mouseleave", () => {
+
+    clearInterval(hoverInterval);
+    clearInterval(typingInterval);
+
+});

@@ -99,10 +99,10 @@ function operatingSystemRenderer() {
                     </select>
                 </div>
                 <div class="buttons">
-                    <button id="start">Start</button>
-                    <button id="pause">Pause</button>
-                    <button id="step">Step</button>
-                    <button id="reset">Reset</button>
+                    <button title="Start washing until finish" id="start">Start</button>
+                    <button title="Pause washing" id="pause">Pause</button>
+                    <button title="Wash dishes by dishes" id="step">Step</button>
+                    <button title="Reset washing" id="reset">Reset</button>
                 </div>
             </div>
         </div>
@@ -126,8 +126,8 @@ function operatingSystemRenderer() {
                     <label for="priority">Priority (1 = highest)</label>
                     <input id="priority" type="number" min="1" step="1" value="2">
                 </div>
-                <button id="add">+ Add process</button>
-                <button id="remove">- Remove process</button>
+                <button title="Add dishes" id="add">+ Add process</button>
+                <button title="Remove dishes" id="remove">- Remove process</button>
             </div>
         </div>
 
@@ -151,7 +151,16 @@ function operatingSystemRenderer() {
             <div id="gantt-chart" style="display:flex; gap:4px; overflow-x:auto;"></div>
             <p id="gantt-summary"></p>
         </div>
+        
+        <div class="platemate-container">
+            <button class="platemate-pop-up">
+                PlateMate
+            </button>
+
+            <p id="help-text"></p>
+        </div>
     `;
+
     operatingSystemSetup();
 };
 
