@@ -138,6 +138,7 @@ function operatingSystemRenderer() {
                     <thead>
                         <tr>
                             <th>PID</th><th>Process</th><th>Arrival</th><th>Burst</th>
+                            <th>Completion Time</th><th>Turnaround Time</th><th>Waiting Time</th>
                             <th>Remaining</th><th>Priority</th><th>State</th>
                         </tr>
                     </thead>
@@ -395,9 +396,11 @@ function drawProcessTable() {
     }
 
     const time_run = {};
+    const last_end = {};
     if (simulation_result !== null) {
         for (const item of simulation_result["gantt_chart"].slice(0, gantt_shown)) {
             time_run[item["process"]] = (time_run[item["process"]] || 0) + (item["end"] - item["start"]);
+            last_end[item["process"]] = item["end"];
         }
     }
 
@@ -407,12 +410,25 @@ function drawProcessTable() {
         const remaining_time = process["burst_time"] - (time_run[process["process"]] || 0);
         const is_done = remaining_time === 0;
 
+        let completion_time = "-";
+        let turnaround_time = "-";
+        let waiting_time = "-";
+
+        if (is_done) {
+            completion_time = last_end[process["process"]];
+            turnaround_time = completion_time - process["arrival_time"];
+            waiting_time = turnaround_time - process["burst_time"];
+        }
+
         rows += `
             <tr>
                 <td>${process["process"]}</td>
                 <td>${process["name"]}</td>
                 <td>${process["arrival_time"]}</td>
                 <td>${process["burst_time"]}</td>
+                <td>${completion_time}</td>
+                <td>${turnaround_time}</td>
+                <td>${waiting_time}</td>
                 <td>${remaining_time}</td>
                 <td>${process["priority"]}</td>
                 <td>${is_done ? "Done" : "Ready"}</td>
