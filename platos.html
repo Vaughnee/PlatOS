@@ -33,12 +33,8 @@
         </nav>
 
         <!--Bottom part-->
-        <button title="Turn on sound effects" class="sound-btn">
-            Sound On
-        </button>
-
-        <button title="Switch to Light Mode" class="theme-btn">
-            Dark Mode
+        <button title="For configurations" class="settings-btn">
+            Settings
         </button>
     </aside>
 
@@ -47,11 +43,34 @@
         <section class="js-content-renderer content-renderer"></section>
     </main>
 
-    <!-- Popup -->
+    <!-- Error Popup -->
     <div class="popup" id="popup">
         <div class="popup-box">
             <p class="popup-message"></p>
             <button class="popup-close">OK</button>
+        </div>
+    </div>
+
+    <!-- Settings Popup (same structure as the error popup) -->
+    <div class="settings-popup" id="settings-popup">
+        <div class="settings-box">
+            <p class="settings-title">Settings</p>
+
+            <div class="settings-options">
+                <button title="Turn on sound effects" class="sound-btn">
+                    Sound On
+                </button>
+
+                <button title="Switch to Light Mode" class="theme-btn">
+                    Dark Mode
+                </button>
+
+                <button>
+                    Animations On/Off (In development)
+                </button>
+            </div>
+
+            <button class="settings-close">Exit</button>
         </div>
     </div>
 

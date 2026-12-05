@@ -60,10 +60,9 @@
         font-size: 0.85rem;
     }
 
-    /* Sound and Theme buttons share the second row */
-    .sound-btn,
-    .theme-btn {
-        flex: 1 1 0;
+    /* the Settings button gets its own full-width row */
+    .settings-btn {
+        flex: 1 0 100%;
         margin-top: 0;
         padding: 10px 6px;
         font-size: 0.85rem;
@@ -160,11 +159,13 @@
     }
 
     /* POP UP */
-    .popup-box {
+    .popup-box,
+    .settings-box {
         padding: 28px 20px;
     }
 
-    .popup-message {
+    .popup-message,
+    .settings-title {
         font-size: 1.05rem;
     }
 }
@@ -181,8 +182,7 @@
     }
 
     .sidebar-nav button,
-    .sound-btn,
-    .theme-btn {
+    .settings-btn {
         font-size: 0.78rem;
         padding: 9px 4px;
     }
@@ -232,7 +232,8 @@
         display: none;
     }
 
-    .popup-box {
+    .popup-box,
+    .settings-box {
         padding: 22px 16px;
     }
 }
@@ -301,10 +302,6 @@
 
     .sidebar-nav {
         gap: 6px;
-    }
-
-    .theme-btn {
-        margin-top: 6px;
     }
 }
 
@@ -472,7 +469,8 @@
         font-size: 0.8rem;
     }
 
-    .popup-box {
+    .popup-box,
+    .settings-box {
         width: min(90%, 600px);
     }
 }

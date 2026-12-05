@@ -483,3 +483,25 @@ document.querySelector('.popup-close')
   .addEventListener('click', () => {
     document.querySelector('.popup').classList.remove('show');
 });
+
+
+// Settings Pop-up
+const settings_popup = document.querySelector('.settings-popup');
+
+// OPEN
+document.querySelector('.settings-btn')
+  .addEventListener('click', () => {
+    settings_popup.classList.add('show');
+});
+
+// CLOSE
+document.querySelector('.settings-close')
+  .addEventListener('click', () => {
+    settings_popup.classList.remove('show');
+});
+
+settings_popup.addEventListener('click', (event) => {
+    if (event.target === settings_popup) {
+        settings_popup.classList.remove('show');
+    }
+});
