@@ -19,10 +19,6 @@
         flex-direction: column;
     }
 
-    .sidebar-footer {
-        display: none;
-    }
-
     /* SIDEBAR becomes a top bar */
     .sidebar {
         width: 100%;
@@ -173,9 +169,9 @@
         padding: 28px 20px;
     }
 
-    .popup-message,
-    .settings-title {
-        font-size: 1.05rem;
+    /* the footer is hidden on phones to keep the top bar short */
+    .sidebar-footer {
+        display: none;
     }
 }
 
@@ -210,7 +206,7 @@
         border-radius: 12px;
     }
 
-    .card h3 {
+    h1, h2, h3, h4, h5, h6 {
         font-size: 1rem;
     }
 

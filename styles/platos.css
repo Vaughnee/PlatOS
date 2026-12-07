@@ -1,10 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap");
+
 /* TARGET ALL ELEMENT */
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:"Segoe UI",sans-serif;
+    font-family:"DM Sans","Segoe UI",sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6{
+    font-size:1.1rem;
+    font-weight:600;
+}
+
+p{
+    font-size:0.95rem;
 }
 
 /* BODY PART */
@@ -44,7 +55,7 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    color:#E6E8EB;
+    color:#F1EDE6;
     font-size:1.2rem;
     font-weight:bold;
     text-align:center;
@@ -79,9 +90,8 @@ body{
     margin-top:auto;
     padding:0 5px 12px;
     text-align:center;
-    font-size:0.75rem;
     line-height:1.5;
-    color:rgba(230,232,235,0.70);
+    color:#F1EDE6;
 }
 
 .settings-btn{
@@ -105,7 +115,7 @@ body{
     display:flex;
     align-items:center;
     padding:0 25px;
-    color:#E6E8EB;
+    color:#F1EDE6;
     font-size:1.1rem;
     font-weight:600;
     border-radius: 15px;
@@ -121,7 +131,7 @@ button {
     border:none;
     border-radius:12px;
     background:rgba(255,255,255,0.15);
-    color:#E6E8EB;
+    color:#F1EDE6;
     cursor:pointer;
     backdrop-filter:blur(20px);
     border:1px solid rgba(255,255,255,0.15);
@@ -158,7 +168,7 @@ button:hover{
     -webkit-backdrop-filter:blur(25px);
     border:1px solid rgba(255,255,255,0.18);
     box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    color:#E6E8EB;
+    color:#F1EDE6;
     transition:all .3s ease;
 }
 
@@ -174,7 +184,7 @@ button:hover{
     -webkit-backdrop-filter:blur(25px);
     border:1px solid rgba(255,255,255,0.18);
     box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    color:#E6E8EB;
+    color:#F1EDE6;
     transition:all .3s ease;
 }
 
@@ -241,7 +251,7 @@ button:hover{
 }
 
 input, select {
-    width: 170px; 
+    width: 160px; 
     min-height: 40px;
     padding: 10px;
     border: 1px solid rgba(255,255,255,0.18);
@@ -366,14 +376,13 @@ tbody tr:last-child td {
 /* card text */
 
 .card h3{
-    color:#E6E8EB;
-    font-size:1.1rem;
+    color:#F1EDE6;
     font-weight:600;
 }
 
 .card p{
     margin-top:10px;
-    color:rgba(230,232,235,0.80);
+    color:#F1EDE6;
     line-height:1.6;
 }
 
@@ -409,12 +418,12 @@ body.dark-mode{
 body.dark-mode input,
 body.dark-mode select{
     background: #262A31;
-    color: #E6E8EB;
+    color: #F1EDE6;
 }
 
 body.dark-mode option{
     background: #262A31;
-    color: #E6E8EB;
+    color: #F1EDE6;
 }
 
 /* ====================== POPUP =================== */
@@ -450,13 +459,12 @@ body.dark-mode option{
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255,255,255,0.45);
     box-shadow: 0 20px 60px rgba(0,0,0,0.12);
-    color: #E6E8EB;
+    color: #F1EDE6;
     text-shadow: 0 2px 4px rgba(0,0,0,0.25);
     text-align: center;
 }
 
 .popup-message {
-    font-size: 1.2rem;
     line-height: 1.6;
 }
 
@@ -483,7 +491,7 @@ body.dark-mode .popup-box {
 #help-text {
     margin: 0;
     font-size: 13px;
-    color: #A8A6AE;
+    color: #F1EDE6;
     font-weight: 500;
 }
 
@@ -516,13 +524,14 @@ body.dark-mode .popup-box {
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255,255,255,0.45);
     box-shadow: 0 20px 60px rgba(0,0,0,0.12);
-    color: #E6E8EB;
+    color: #F1EDE6;
     text-shadow: 0 2px 4px rgba(0,0,0,0.25);
     text-align: center;
 }
 
 .settings-title {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
     line-height: 1.6;
 }
 

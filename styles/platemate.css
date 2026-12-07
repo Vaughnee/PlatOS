@@ -11,7 +11,7 @@
     -webkit-backdrop-filter: blur(20px);
     border-right: 1px solid rgba(255,255,255,0.2);
     box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    color: #E6E8EB;
+    color: #F1EDE6;
 }
 
 .terminal {
@@ -97,11 +97,7 @@
 
 .keybinds h4 {
     margin-bottom: 12px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #A8A6AE;
+    color: #F1EDE6;
 }
 
 .keybind-list {
@@ -114,8 +110,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.9rem;
-    color: rgba(230,232,235,0.8);
+    font-size: 0.95rem;
+    color: #F1EDE6;
 }
 
 kbd {
@@ -125,5 +121,5 @@ kbd {
     border: 1px solid rgba(255,255,255,0.15);
     background: rgba(255,255,255,0.08);
     font-size: 0.8rem;
-    color: #FFFFFF;
+    color: #F1EDE6;
 }
