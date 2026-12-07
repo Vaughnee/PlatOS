@@ -65,18 +65,27 @@ body{
 .sidebar button{
     margin-left:0;
     display:flex;
-    align-items:center;       /* icon and text on the same vertical center */
-    justify-content:center;   /* icon + text sit centered in the button */
-    gap:10px;                 /* space between icon and text */
+    align-items:center;  
+    justify-content:center;  
+    gap:10px;    
 }
 
 .sidebar .icons{
-    flex-shrink:0;            /* icon never gets squished */
+    flex-shrink:0; 
 }
 
-/* the Settings button sits at the bottom of the sidebar */
-.settings-btn{
+/* footer info sits at the bottom of the sidebar, right above Settings */
+.sidebar-footer{
     margin-top:auto;
+    padding:0 5px 12px;
+    text-align:center;
+    font-size:0.75rem;
+    line-height:1.5;
+    color:rgba(230,232,235,0.70);
+}
+
+.settings-btn{
+    margin-top:0;
 }
 
 /* content */
@@ -237,6 +246,29 @@ input, select {
     padding: 10px;
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 10px;
+}
+
+/* ====================== INPUTS AND DROPDOWNS: LIGHT MODE (COLOR ONLY) ====================== */
+body:not(.dark-mode) .field input,
+body:not(.dark-mode) .field select {
+    background-color: #F7F5F0;                 /* soft warm white */
+    color: #2F3640;                            /* soft dark slate text */
+    border-color: rgba(111,127,150,0.35);
+}
+
+body:not(.dark-mode) .field input::placeholder {
+    color: #8A8F98;
+}
+
+/* readonly (the CPU burst of a mode) is a little calmer than the editable fields */
+body:not(.dark-mode) .field input[readonly] {
+    background-color: #EAE7E0;
+    color: #5A606B;
+}
+
+body:not(.dark-mode) .field option {
+    background: #F7F5F0;
+    color: #2F3640;
 }
 
 /* the big container takes all the leftover height */

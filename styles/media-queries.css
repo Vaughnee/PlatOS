@@ -19,6 +19,10 @@
         flex-direction: column;
     }
 
+    .sidebar-footer {
+        display: none;
+    }
+
     /* SIDEBAR becomes a top bar */
     .sidebar {
         width: 100%;
