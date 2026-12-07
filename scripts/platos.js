@@ -96,10 +96,10 @@ function operatingSystemRenderer() {
                 <div class="field">
                     <label for="algorithm">Algorithm</label>
                     <select id="algorithm">
-                        <option>FCFS</option>
-                        <option>SJF</option>
-                        <option>Round Robin</option>
-                        <option>Priority</option>
+                        <option>First Come First Serve (FCFS)</option>
+                        <option>Shortest Job First (SJF)</option>
+                        <option>Round Robin (RR)</option>
+                        <option>Priority (PR)</option>
                     </select>
                 </div>
                 <div class="field" id="quantum-field" hidden>
