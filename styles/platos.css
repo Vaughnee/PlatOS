@@ -189,7 +189,7 @@ button:hover{
 
 .buttons {
     display: flex;
-    gap: 10px;
+    gap: 8px;
 }
 
 
@@ -197,7 +197,7 @@ button:hover{
 #pause,
 #step,
 #reset {
-    width: 150px;
+    width: 100px;
 }
 
 input, select {

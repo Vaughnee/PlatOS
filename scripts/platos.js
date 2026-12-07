@@ -1,15 +1,26 @@
 // ===== MAIN MENU JS-LOGIC =====
+const saved_sim = JSON.parse(localStorage.getItem('platos_simulation')) || {};
+
 let process_data = JSON.parse(localStorage.getItem('platos_processes')) || [];
-let simulation_result = null;
-let simulation_algorithm = "";
-let gantt_shown = 0;
+let simulation_result = saved_sim.result || null;
+let simulation_algorithm = saved_sim.algorithm || "";
+let gantt_shown = saved_sim.shown || 0;
 let timer = null;
-let simulation_quantum = 2;
+let simulation_quantum = saved_sim.quantum || 2;
 
 // SAVE PROCESSES IN LOCALSTORAGE
 function saveProcesses() {
     localStorage.setItem('platos_processes', JSON.stringify(process_data));
 };
+
+function saveSimulation() {
+    localStorage.setItem('platos_simulation', JSON.stringify({
+        result: simulation_result,
+        algorithm: simulation_algorithm,
+        shown: gantt_shown,
+        quantum: simulation_quantum
+    }));
+}
 
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
@@ -180,6 +191,12 @@ function operatingSystemRenderer() {
 // OS VIEW BUTTONS AND EVENT LISTENERS
 function operatingSystemSetup() {
 
+    const speedSelect = document.querySelector('#speed');
+    speedSelect.value = localStorage.getItem('platos_speed') || "700";
+    speedSelect.addEventListener('change', () => {
+        localStorage.setItem('platos_speed', speedSelect.value);
+    });
+
     if (simulation_algorithm !== "") {
         document.querySelector('#algorithm').value = simulation_algorithm;
     }
@@ -264,9 +281,6 @@ function updateDishDefaults() {
 
 dishSelect.addEventListener('change', updateDishDefaults);
 updateDishDefaults(); // Set the defaults for the initially selected dish
-
-    
-    
 }
 
 // ADD PROCESS FUNCTION
@@ -323,7 +337,6 @@ function removeProcess() {
 
 // RUN ALGORITHM FUNCTION
 function runAlgorithm() {
-
     // already calculated (for example after Pause), so keep it
     if (simulation_result !== null) {
         return true;
@@ -365,6 +378,7 @@ function runAlgorithm() {
 
     simulation_algorithm = algorithm;
     gantt_shown = 0;
+    saveSimulation();
     return true;
 }
 
@@ -406,6 +420,7 @@ function resetSimulation() {
     simulation_result = null;
     simulation_algorithm = "";
     gantt_shown = 0;
+    saveSimulation();
 
     drawProcessTable();
     drawGantt();
@@ -421,6 +436,7 @@ function showNextBlock() {
         gantt_shown++;
     }
 
+    saveSimulation();
     drawProcessTable();
     drawGantt();
 
