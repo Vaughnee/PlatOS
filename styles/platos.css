@@ -64,6 +64,14 @@ body{
 
 .sidebar button{
     margin-left:0;
+    display:flex;
+    align-items:center;       /* icon and text on the same vertical center */
+    justify-content:center;   /* icon + text sit centered in the button */
+    gap:10px;                 /* space between icon and text */
+}
+
+.sidebar .icons{
+    flex-shrink:0;            /* icon never gets squished */
 }
 
 /* the Settings button sits at the bottom of the sidebar */
@@ -518,7 +526,9 @@ body.dark-mode .settings-box {
     text-shadow: none;
 }
 
-.icons {
-    width: 20px;
-    height: 20px;
+.icons{
+    width:20px;
+    height:20px;
+    display:block;
+    object-fit:contain;
 }

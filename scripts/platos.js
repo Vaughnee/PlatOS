@@ -240,6 +240,11 @@ function operatingSystemSetup() {
     // PAUSE BUTTON
     document.querySelector('#pause')
       .addEventListener('click', () => {
+        if (process_data.length === 0) {
+            showPopup("The table is empty.");
+            return;
+        }
+        
         pauseSimulation();
       });
 
@@ -252,6 +257,11 @@ function operatingSystemSetup() {
     // RESET BUTTON
     document.querySelector('#reset')
       .addEventListener('click', () => {
+        if (process_data.length === 0) {
+            showPopup("The table is empty.");
+            return;
+        }
+        
         resetSimulation();
       })
 
@@ -294,8 +304,21 @@ function operatingSystemSetup() {
         priorityInput.value = dishPriorities[dishSelect.value];
     };
 
-    modeSelect.addEventListener('change', updateBurst);
-    dishSelect.addEventListener('change', updatePriority);
+    // LOAD THE SAVED MODE AND DISH (first time: Rinse and Plates)
+    modeSelect.value = localStorage.getItem('platos_mode') || "mode1";
+    dishSelect.value = localStorage.getItem('platos_dish') || "Plates";
+
+    // SAVE THEM WHEN THE USER CHANGES THEM
+    modeSelect.addEventListener('change', () => {
+        localStorage.setItem('platos_mode', modeSelect.value);
+        updateBurst();
+    });
+
+    dishSelect.addEventListener('change', () => {
+        localStorage.setItem('platos_dish', dishSelect.value);
+        updatePriority();
+    });
+
     updateBurst();
     updatePriority();
 

@@ -1,23 +1,38 @@
+// ===== KEYBOARD SHORTCUTS (shown under the terminal) =====
+const platemate_shortcuts = [
+    { key: "A", action: "OS View" },
+    { key: "S", action: "Story View" },
+    { key: "D", action: "PlateMate" },
+    { key: "Q", action: "Sound" },
+    { key: "W", action: "Theme" }
+];
+
+function shortcutsHTML() {
+    return platemate_shortcuts.map((shortcut) => `
+        <div class="keybind">
+            <span><kbd>ALT</kbd><kbd>${shortcut.key}</kbd></span>
+            ${shortcut.action}
+        </div>
+    `).join("");
+}
+
 // PLATEMATE RENDERER
 function platemateViewRenderer() {
     document.querySelector('.js-content-renderer').innerHTML = `
-        <div class="card card-big">
+        <div class="platemate_card">
             <div class="terminal">
                 <div class="term-log" id="term-log" role="log" aria-live="polite"></div>
                 <form class="term-line" id="term-form">
                     <label class="term-prompt" for="term-input">plat&gt;</label>
                     <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
-                </form>      
+                </form>
+            </div>
+
+            <div class="keybinds">
+                <h4>Keyboard Shortcuts</h4>
+                <div class="keybind-list">${shortcutsHTML()}</div>
             </div>
         </div>
-        <div class="platemate_card">
-            <h4>Keyboard Shortcuts</h4>
-            <p>ALT + A = OS View</p>
-            <p>ALT + S = Story View</p>
-            <p>ALT + D = PlateMate</p>
-            <p>ALT + Q = Sound</p>
-            <p>ALT + W = Theme</p>
-        </div>  
     `;
 }
 
@@ -129,7 +144,7 @@ function platemateSetup() {
 
     // the welcome <p> sits above the log, so /clear does not remove it
     const welcome_p = document.createElement('p');
-    welcome_p.style.minHeight = "1.6em"; // so the page does not jump while typing
+    welcome_p.className = "term-welcome";
     term_log.parentNode.insertBefore(welcome_p, term_log);
     startWelcomeTyping(welcome_p);
 
@@ -171,8 +186,7 @@ function startWelcomeTyping(welcome_p) {
 
 // ========== RUN A COMMAND ==========
 function runCommand(typed_text) {
-    // show what the user typed
-    printLine(`User> ${typed_text}`);
+    printLine(`User> ${typed_text}`, "term-user");
 
     const command = typed_text.toLowerCase();
 
@@ -180,18 +194,20 @@ function runCommand(typed_text) {
         const output = platemate_commands[command]["run"]();
 
         if (output) {
-            printLine(output);
+            printLine(output, "term-bot");
         }
     } else {
-        printLine(`PlateMate: Unknown command: ${typed_text}. Type /help to see all commands.`);
+        printLine(`PlateMate: Unknown command: ${typed_text}. Type /help to see all commands.`, "term-bot");
     }
 }
 
 // ========== PRINT ONE LINE IN THE TERMINAL ==========
-function printLine(text) {
+// type is "term-user" (white) or "term-bot" (yellow)
+function printLine(text, type) {
     const term_log = document.querySelector('#term-log');
     const line = document.createElement('div');
 
+    line.className = `term-msg ${type}`;
     line.textContent = text; // textContent is safe, typed "<" can't break the page
     term_log.appendChild(line);
 
