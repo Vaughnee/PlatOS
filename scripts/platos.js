@@ -113,10 +113,22 @@ function operatingSystemRenderer() {
         </div>
 
         <div class="card">
-            <h3>Select Dishes</h3>
+            <h3>Select Mode and Dish</h3>
             <div class="row">
                 <div class="field">
-                    <div class="field">
+                    <label for="mode">Mode</label>
+                    <select id="mode">
+                        <option value="mode1">Rinse</option>
+                        <option value="mode2">Express</option>
+                        <option value="mode3">Glass/Delicate</option>
+                        <option value="mode4">Normal</option>
+                        <option value="mode5">Heavy Wash</option>
+                        <option value="mode6">Eco</option>
+                        <option value="mode7">Auto</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="field">
                     <label for="name">What to wash?</label>
                     <select id="name">
                         <option value="Plates">Plates</option>
@@ -125,22 +137,18 @@ function operatingSystemRenderer() {
                         <option value="Fork">Fork</option>
                         <option value="Bowl">Bowl</option>
                         <option value="FryingPan">Frying Pan</option>
-                        </option>
                         <option value="Container">Container</option>
-                        </option>
-                        <option value ="Spatula">Spatula</option>
+                        <option value="Spatula">Spatula</option>
                         <option value="CuttingBoard">Cutting Board</option>
                     </select>
-                </div>
-
                 </div>
                 <div class="field">
                     <label for="arrival">Arrival (0 = starting value)</label>
                     <input id="arrival" type="number" min="0" step="1" value="0">
                 </div>
                 <div class="field">
-                    <label for="burst">CPU burst (1 = starting value)</label>
-                    <input id="burst" type="number" min="0" step="1" value="2">
+                    <label for="burst">CPU burst (mode default)</label>
+                    <input id="burst" type="number" min="1" step="1" value="2" readonly>
                 </div>
                 <div class="field">
                     <label for="priority">Priority (1 = highest)</label>
@@ -149,15 +157,7 @@ function operatingSystemRenderer() {
                 <button title="Add dishes" id="add">+ Add process</button>
                 <button title="Remove dishes" id="remove">- Remove process</button>
             </div>
-        </div>
-
-        <div class="card card-table">
-            <h3>Dishwasher</h3>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>PID</th><th>Process</th><th>Arrival</th><th>Burst</th>
+        </div><div class="card card-table"><h3>Dishwasher</h3><div class="table-wrap"><table><thead><tr><th>PID</th><th>Process</th><th>Arrival</th><th>Burst</th>
                             <th>Completion Time</th><th>Turnaround Time</th><th>Waiting Time</th>
                             <th>Remaining</th><th>Priority</th><th>State</th>
                         </tr>
@@ -241,34 +241,42 @@ function operatingSystemSetup() {
     drawProcessTable();
     drawGantt();
     
-    const dishDefaults = {
-    Plates: { burst: 4, priority: 3 },
-    Mug:    { burst: 5, priority: 1 },
-    Spoon:  { burst: 3, priority: 2 },
-    Fork:   { burst: 3, priority: 2 },
-    Bowl:   { burst: 4, priority: 4 },
-    Container:   { burst: 12, priority: 6 },
-    FryingPan: { burst: 15, priority: 8 },
-    Spatula: { burst: 10, priority: 5},
-    CuttingBoard: { burst: 9, priority: 7 }
-};
-
-const dishSelect = document.querySelector('#name');
-
-function updateDishDefaults() {
-    const defaults = dishDefaults[dishSelect.value];
-
-    document.querySelector('#burst').value = defaults.burst;
-    document.querySelector('#priority').value = defaults.priority;
+    const modeBurstDefaults = {
+        mode1: 13,
+        mode2: 30,
+        mode3: 80,
+        mode4: 100,
+        mode5: 125,
+        mode6: 130,
+        mode7: 205
+    };
+    const dishPriorities = {
+        Plates: 3, Mug: 1, Spoon: 2, Fork: 2, Bowl: 4,
+        Container: 6, FryingPan: 8, Spatula: 5, CuttingBoard: 7
+    };
+    const modeSelect = document.querySelector('#mode');
+    const dishSelect = document.querySelector('#name');
+    const burstInput = document.querySelector('#burst');
+    const priorityInput = document.querySelector('#priority');
+    const burstLabel = document.querySelector('label[for="burst"]');
+    const updateBurst = () => {
+        if (modeSelect.value === 'custom') {
+            burstInput.readOnly = false;
+            burstLabel.textContent = 'CPU burst (custom)';
+            return;
+        }
+        burstInput.value = modeBurstDefaults[modeSelect.value];
+        burstInput.readOnly = true;
+        burstLabel.textContent = 'CPU burst (mode default)';
+    };
+    const updatePriority = () => {
+        priorityInput.value = dishPriorities[dishSelect.value];
+    };
+    modeSelect.addEventListener('change', updateBurst);
+    dishSelect.addEventListener('change', updatePriority);
+    updateBurst();
+    updatePriority();
 }
-
-dishSelect.addEventListener('change', updateDishDefaults);
-updateDishDefaults(); // Set the defaults for the initially selected dish
-
-    
-    
-}
-
 // ADD PROCESS FUNCTION
 function addProcess() {
     const name = document.querySelector('#name').value;
@@ -277,30 +285,28 @@ function addProcess() {
     const priority = document.querySelector('#priority').value;
 
     const process_id = `P${process_data.length + 1}`;
-
     const new_process = fcfs_create_process(process_id, arrival_time, burst_time);
 
-    // extra info that only the website needs
-    new_process["name"] = name.replace(/</g, "&lt;"); // replace "<" so it can't break the table
-    new_process["priority"] = parseInt(priority, 10);
+    // Extra information used by the website.
+    new_process['name'] = name.replace(/</g, '&lt;');
+    new_process['priority'] = parseInt(priority, 10);
 
-    if (isNaN(new_process["arrival_time"]) || isNaN(new_process["burst_time"])) {
-        showPopup("Please enter a number for Arrival and CPU burst.");
+    if (isNaN(new_process['arrival_time']) || isNaN(new_process['burst_time'])) {
+        showPopup('Please enter a number for Arrival and CPU burst.');
         return;
     }
 
-    if (new_process["arrival_time"] < 0 || new_process["burst_time"] < 1) {
-        showPopup("Arrival must be 0 or more, and CPU burst must be at least 1.");
+    if (new_process['arrival_time'] < 0 || new_process['burst_time'] < 1) {
+        showPopup('Arrival must be 0 or more, and CPU burst must be at least 1.');
         return;
     }
 
-    if (isNaN(new_process["priority"]) || new_process["priority"] < 1) {
-        showPopup("Priority should be greater than 1.")
+    if (isNaN(new_process['priority']) || new_process['priority'] < 1) {
+        showPopup('Priority should be at least 1.');
         return;
     }
 
     resetSimulation();
-
     process_data.push(new_process);
     saveProcesses();
     drawProcessTable();
