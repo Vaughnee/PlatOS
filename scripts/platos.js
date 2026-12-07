@@ -201,7 +201,7 @@ function operatingSystemSetup() {
         document.querySelector('#algorithm').value = simulation_algorithm;
     }
 
-    if (simulation_algorithm === "Round Robin") {
+    if (simulation_algorithm === "Round Robin (RR)") {
         document.querySelector('#quantum-field').hidden = false;
         document.querySelector('#quantum').value = simulation_quantum;
     }
@@ -209,7 +209,7 @@ function operatingSystemSetup() {
     document.querySelector('#algorithm')
       .addEventListener('change', () => {
         document.querySelector('#quantum-field').hidden =
-            document.querySelector('#algorithm').value !== "Round Robin";
+            document.querySelector('#algorithm').value !== "Round Robin (RR)";
         resetSimulation();
     });
 
