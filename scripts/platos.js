@@ -259,14 +259,14 @@ function operatingSystemSetup() {
     drawGantt();
     
     const dishDefaults = {
-    Plates: { burst: 4, priority: 3 },
-    Mug:    { burst: 5, priority: 1 },
-    Spoon:  { burst: 3, priority: 2 },
-    Fork:   { burst: 3, priority: 2 },
-    Bowl:   { burst: 4, priority: 4 },
-    Container:   { burst: 12, priority: 6 },
-    FryingPan: { burst: 15, priority: 8 },
-    Spatula: { burst: 10, priority: 5},
+    Plates:       { burst: 4, priority: 3 },
+    Mug:          { burst: 5, priority: 1 },
+    Spoon:        { burst: 3, priority: 2 },
+    Fork:         { burst: 3, priority: 2 },
+    Bowl:         { burst: 4, priority: 4 },
+    Container:    { burst: 12, priority: 6 },
+    FryingPan:    { burst: 15, priority: 8 },
+    Spatula:      { burst: 10, priority: 5},
     CuttingBoard: { burst: 9, priority: 7 }
 };
 
