@@ -258,7 +258,7 @@ function operatingSystemSetup() {
     drawProcessTable();
     drawGantt();
     
-    const : = {
+    const modeBurstDefaults = {
         mode1: 13,
         mode2: 30,
         mode3: 80,
@@ -293,6 +293,7 @@ function operatingSystemSetup() {
     dishSelect.addEventListener('change', updatePriority);
     updateBurst();
     updatePriority();
+
 }
 // ADD PROCESS FUNCTION
 function addProcess() {
