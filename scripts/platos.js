@@ -112,7 +112,7 @@ function operatingSystemRenderer() {
             <div class="row">
                 <div class="field">
                     <div class="field">
-                    <label for="name">Dish</label>
+                    <label for="name">What to wash?</label>
                     <select id="name">
                         <option value="Plates">Plates</option>
                         <option value="Mug">Mug</option>
@@ -130,11 +130,11 @@ function operatingSystemRenderer() {
 
                 </div>
                 <div class="field">
-                    <label for="arrival">Arrival</label>
+                    <label for="arrival">Arrival (0 = starting value)</label>
                     <input id="arrival" type="number" min="0" step="1" value="0">
                 </div>
                 <div class="field">
-                    <label for="burst">CPU burst</label>
+                    <label for="burst">CPU burst (1 = starting value)</label>
                     <input id="burst" type="number" min="0" step="1" value="2">
                 </div>
                 <div class="field">
@@ -147,7 +147,7 @@ function operatingSystemRenderer() {
         </div>
 
         <div class="card card-table">
-            <h3>Process Table</h3>
+            <h3>Dishwasher</h3>
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -166,14 +166,6 @@ function operatingSystemRenderer() {
             <h3>Live Gantt Chart</h3>
             <div id="gantt-chart" style="display:flex; gap:4px; overflow-x:auto;"></div>
             <p id="gantt-summary"></p>
-        </div>
-        
-        <div class="platemate-container">
-            <button class="platemate-pop-up">
-                PlateMate
-            </button>
-
-            <p id="help-text"></p>
         </div>
     `;
 
@@ -294,6 +286,11 @@ function addProcess() {
 
     if (new_process["arrival_time"] < 0 || new_process["burst_time"] < 1) {
         showPopup("Arrival must be 0 or more, and CPU burst must be at least 1.");
+        return;
+    }
+
+    if (isNaN(new_process["priority"]) || new_process["priority"] < 1) {
+        showPopup("Priority should be greater than 1.")
         return;
     }
 
@@ -539,7 +536,7 @@ function showPopup(message) {
 document.querySelector('.popup-close')
   .addEventListener('click', () => {
     document.querySelector('.popup').classList.remove('show');
-});
+  });
 
 
 // Settings Pop-up
@@ -549,13 +546,13 @@ const settings_popup = document.querySelector('.settings-popup');
 document.querySelector('.settings-btn')
   .addEventListener('click', () => {
     settings_popup.classList.add('show');
-});
+  });
 
 // CLOSE
 document.querySelector('.settings-close')
   .addEventListener('click', () => {
     settings_popup.classList.remove('show');
-});
+  });
 
 settings_popup.addEventListener('click', (event) => {
     if (event.target === settings_popup) {

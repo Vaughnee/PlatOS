@@ -1,3 +1,79 @@
+// STORYVIEW JAVASCRIPT LOGIC
+// REVERSED ENGINEERED BY VOHN
+
+// WHEN CLICKED, IT WILL RENDER STORYVIEW
+document.querySelector('.js-button-terminal-view')
+  .addEventListener('click', () => {
+    storyViewRenderer();
+  });
+
+function storyViewRenderer() {
+    document.querySelector('.js-content-renderer').innerHTML = `
+        <div class="main-container" id="story-root">
+            <div class="card">
+                <div class="story-view-header">
+                    <div class="story-view-header-text">
+                        <h2>Story View ${story_scenario.title}</h2>
+                        <p>${story_scenario.subtitle}</p>
+                    </div>
+                    <button class="sv-switch" id="sv-switch">
+                        Switch to OS View
+                    </button>
+                    <span class="sv-badge" id="story-badge"></span>
+                </div>
+            </div>
+
+            <div class="sv-grid">
+                <div class="card sv-queue-card">
+                    <h3> Waiting Queue <small>(Ready queue)</small></h3>
+                    <div class="sv-zone" id="story-queue"></div>
+                </div>
+                <div class="card sv-station-card">
+                    <h3> Washing Station <small>(CPU)</small></h3>
+                    <div id="story-station"></div>
+                </div>
+                <div class="card sv-done-card">
+                    <h3> Completed Batches <small>(Terminated)</small></h3>
+                    <div class="sv-zone" id="story-done"></div>
+                </div>
+            </div>
+
+            <div class="card sv-why" id="story-why"></div>
+
+            <div class="card">
+                <h3> Dishwashing Timeline click a block for "Why?"</h3>
+                <div class="sv-timeline" id="story-timeline"></div>
+            </div>
+
+            <div class="card">
+                <h3> Time Machine <small>(rewind and replay any time unit)</small></h3>
+                <div class="sv-tm-row">
+                    <button id="story-tm-start" title="Go to time 0">⏮ Start</button>
+                    <button id="story-tm-back" title="Go back 1 time unit">◀ −1</button>
+                    <button id="story-tm-play" title="Replay from here">▶ Replay</button>
+                    <button id="story-tm-next" title="Go forward 1 time unit">+1 ▶</button>
+                    <button id="story-tm-live" title="Back to the live simulation">⏭ Live</button>
+                </div>
+                <div class="sv-tm-row" style="margin-top:10px;">
+                    <input type="range" id="story-tm-slider" min="0" max="0" step="1" value="0" disabled>
+                    <span id="story-tm-label">Live · time 0</span>
+                </div>
+            </div>
+
+            <div class="card sv-info-card">
+                <h4> What's Happening</h4>
+                <p id="story-happening"></p>
+            </div>
+            <div class="card sv-info-card">
+                <h4> Key Takeaway</h4>
+                <p id="story-takeaway"></p>
+            </div>
+        </div>
+    `;
+    storySetup();
+    updateDualViewButton();
+}
+
 const story_scenario = {
     title: "Dishwashing Scenario",
     subtitle: "Same scheduling result, just a simpler story!",
@@ -38,10 +114,10 @@ const story_scenario = {
     }
 };
 
-let story_why_index = null;    // which timeline block the user clicked "Why?" on
-let story_time = null;         // Time Machine: null = follow the live simulation, number = replay at that time unit
-let story_play_timer = null;   // Time Machine replay timer
-let story_pref_algorithm = "FCFS";   // last algorithm picked in the OS View (before any run)
+let story_why_index = null;
+let story_time = null;    
+let story_play_timer = null;
+let story_pref_algorithm = "FCFS";
 
 // remember the algorithm chosen in the OS View so the badge is right before Start
 document.addEventListener('change', (event) => {
@@ -114,13 +190,17 @@ function storySnapshot() {
 
     // order the queue the way the chosen algorithm would
     const algo = storyAlgorithm();
+
     if (algo === "SJF") {
         line.sort((a, b) => left(a) - left(b) || arrival(a) - arrival(b));
+
     } else if (algo === "Priority") {
         line.sort((a, b) => a["priority"] - b["priority"] || arrival(a) - arrival(b));
+
     } else if (algo === "Round Robin") {
         const key = p => (queued_at[p["process"]] !== undefined ? queued_at[p["process"]] : arrival(p));
         line.sort((a, b) => key(a) - key(b) || arrival(a) - arrival(b));
+
     } else {
         line.sort((a, b) => arrival(a) - arrival(b));
     }
@@ -326,12 +406,15 @@ function drawStory() {
     if (simulation_result === null || gantt_shown === 0) {
         station_title = "The dishwasher is ready.";
         time_left_html = "Run the simulation in OS View (Start or Step), then come back.";
+
     } else if (snap.last === null) {
         station_title = "The dishwasher is ready.";
         time_left_html = "Nothing has been washed yet (time 0).";
+
     } else if (snap.washer_pid === null) {
-        station_title = "😴 Dishwasher is empty.";
+        station_title = "Dishwasher is empty.";
         time_left_html = "Waiting for the next batch.";
+
     } else {
         const p = process_data.find(x => x["process"] === snap.washer_pid);
         const burst = Number(p["burst_time"]);
@@ -340,7 +423,7 @@ function drawStory() {
         machine_hue = storyHue(p["process"]);
         running = left > 0;
         station_title = (left === 0 ? "Just finished: " : "Currently washing: ") + storyLabel(p);
-        time_left_html = left === 0 ? "✅ Clean! Moving to the rack." : `Time Left: ${storyUnits(left)}`;
+        time_left_html = left === 0 ? "Clean! Moving to the rack." : `Time Left: ${storyUnits(left)}`;
     }
 
     const station_html = `
@@ -413,14 +496,19 @@ function drawStory() {
 
     // ----- bottom cards -----
     let happening = "";
+
     if (simulation_result === null || gantt_shown === 0) {
         happening = "Add batches and press Start or Step in OS View. The result shows up here as a story.";
+
     } else if (snap.t === 0) {
         happening = "Time 0: nothing has been washed yet.";
+
     } else if (finished_all) {
         happening = "All batches are clean! The dishwasher is done for now.";
+
     } else if (snap.washer_pid === null) {
         happening = `At time ${snap.t} the dishwasher is empty, waiting for the next batch to reach the sink.`;
+
     } else {
         const p = process_data.find(x => x["process"] === snap.washer_pid);
         happening = `At time ${snap.t}, ${p["name"]} (${p["process"]}) ${snap.left(p) === 0 ? "just finished washing." : "is being washed."} ` +
@@ -429,6 +517,7 @@ function drawStory() {
                 return waiting ? `${waiting} other batch${waiting === 1 ? " is" : "es are"} waiting in line.` : "No other batch is waiting.";
             })();
     }
+
     if (story_time !== null) {
         happening += " (You are viewing the past with the Time Machine.)";
     }
@@ -452,221 +541,76 @@ function drawStory() {
 
     // ----- Why? panel -----
     const why_box = document.querySelector('#story-why');
+
     if (story_why_index !== null && story_why_index < snap.blocks.length) {
         why_box.innerHTML = `<h4> Why? <small>(decision ${story_why_index + 1} of ${total_blocks})</small></h4>` + storyWhy(story_why_index);
+        
     } else {
         why_box.innerHTML = `<h4> Why?</h4><p class="sv-empty">Click any block in the timeline to see why the scheduler made that choice.</p>`;
     }
 }
 
-// ---------- 6. RENDERER ----------
-function storyStyleOnce() {
-    if (document.querySelector('#story-style')) return;
-    const style = document.createElement('style');
-    style.id = 'story-style';
-    style.textContent = `
-        #story-root { display:flex; flex-direction:column; gap:16px; }
-        .sv-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-        .sv-head h2 { margin:0; font-size:1.4rem; }
-        .sv-head p { margin:2px 0 0; opacity:.85; }
-        .sv-head-text { flex:1; min-width:220px; }
-        .sv-badge { background:rgba(150,120,255,.35); border:1px solid rgba(180,160,255,.8);
-                    border-radius:999px; padding:6px 14px; font-weight:bold; }
-        .sv-switch { border-radius:999px; padding:8px 14px; cursor:pointer; font-weight:bold; }
-
-        .sv-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-        .sv-card { background:rgba(255,255,255,.92); color:#1f2a44; border-radius:16px;
-                   padding:14px 16px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
-        .sv-card h3, .sv-card h4 { margin:0 0 10px; color:#1f2a44; }
-        .sv-card small { color:#44506b; }
-        .sv-queue-card  { background:linear-gradient(#eef3ff,#dfe8ff); }
-        .sv-station-card{ background:linear-gradient(#eaf7ff,#d4ecfb); }
-        .sv-done-card   { background:linear-gradient(#effaf0,#d9f3dd); }
-        .sv-zone { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; min-height:150px; align-items:flex-end; }
-        .sv-item { display:flex; flex-direction:column; align-items:center; gap:6px; max-width:120px; text-align:center; }
-        .sv-pill { background:#fff; border:1px solid #b8c4e6; border-radius:10px; padding:3px 10px; font-size:.85rem; font-weight:bold; }
-        .sv-sub { color:#44506b; text-align:center; margin:4px 0 0; }
-        .sv-empty { color:#6a7592; font-style:italic; align-self:center; }
-        .sv-coming { width:100%; text-align:center; font-size:.8rem; color:#6a7592; margin-top:6px; }
-
-        .sv-stack { position:relative; width:72px; height:62px; }
-        .sv-plate { position:absolute; left:4px; width:64px; height:18px; border-radius:50%; border:2px solid; }
-        .sv-rack-stack { position:relative; width:80px; height:62px; border-bottom:4px solid #4a5a7a; }
-        .sv-plate-standing { position:absolute; bottom:4px; width:12px; height:52px; border-radius:50%; border:2px solid; }
-
-        .sv-washer { width:170px; margin:0 auto; background:linear-gradient(#cfd8e6,#aab6c8); border-radius:14px;
-                     padding:8px 10px 12px; box-shadow:inset 0 0 0 3px #8795ad; }
-        .sv-washer-top { display:flex; gap:6px; margin-bottom:6px; }
-        .sv-washer-top span { width:10px; height:10px; border-radius:50%; background:#6b7a96; }
-        .sv-washer-door { background:#e4eaf3; border-radius:50%; padding:10px; width:130px; height:130px; margin:0 auto;
-                          box-shadow:inset 0 0 0 4px #8795ad; }
-        .sv-washer-glass { position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden;
-                           background:radial-gradient(circle at 35% 30%,#bfe4ff,#5aa7e8);
-                           display:flex; align-items:flex-end; justify-content:center; padding-bottom:18px; }
-        .sv-bubble { position:absolute; bottom:-10px; width:14px; height:14px; border-radius:50%;
-                     background:rgba(255,255,255,.7); animation:sv-rise 2.1s infinite ease-in; }
-        @keyframes sv-rise { to { transform:translateY(-130px); opacity:0; } }
-        .sv-station-title { text-align:center; margin:10px 0 6px; font-weight:bold; }
-        .sv-progress { position:relative; height:16px; background:#cfd8e6; border-radius:999px; overflow:hidden; margin:0 6px; }
-        .sv-progress-fill { height:100%; background:linear-gradient(90deg,#27ae60,#6fdc8c); transition:width .4s; }
-        .sv-progress span { position:absolute; right:8px; top:-1px; font-size:.75rem; font-weight:bold; color:#1f2a44; }
-
-        .sv-timeline { display:flex; overflow-x:auto; padding-bottom:4px; }
-        .sv-seg { min-width:84px; display:flex; flex-direction:column; }
-        .sv-block { padding:10px 6px; text-align:center; border:1px solid rgba(31,42,68,.35);
-                    cursor:pointer; color:#1f2a44; }
-        .sv-block:hover { filter:brightness(1.07); }
-        .sv-axis { display:flex; justify-content:space-between; font-size:.75rem; color:#44506b; padding:3px 2px 0; }
-
-        .sv-tm-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-        .sv-tm-row button, .sv-tm-row select { padding:6px 12px; border-radius:8px; cursor:pointer;
-                    border:1px solid #8795ad; background:#eef1f8; color:#1f2a44; font-weight:bold; }
-        .sv-tm-row button:hover { background:#dde4f4; }
-        #story-tm-slider { flex:1; min-width:180px; }
-        #story-tm-label { font-weight:bold; min-width:150px; }
-
-        .sv-info-card h4 { margin:0 0 6px; }
-        .sv-info-card p { margin:0; }
-        .sv-why p { margin:6px 0; }
-        .sv-terms { width:100%; border-collapse:collapse; margin-top:8px; }
-        .sv-terms th, .sv-terms td { text-align:left; padding:4px 8px; border-bottom:1px solid rgba(128,128,128,.3); }
-        #js-dual-view { position:fixed; right:16px; bottom:16px; z-index:50; padding:10px 16px;
-                        border-radius:999px; cursor:pointer; font-weight:bold; }
-    `;
-    document.head.appendChild(style);
-}
-
-function storyViewRenderer() {
-    storyStyleOnce();
-
-    document.querySelector('.js-content-renderer').innerHTML = `
-        <div id="story-root">
-
-            <div class="card">
-                <div class="sv-head">
-                    <div class="sv-head-text">
-                        <h2>Story View ${story_scenario.title}</h2>
-                        <p>${story_scenario.subtitle}</p>
-                    </div>
-                    <button class="sv-switch" id="story-run-start" title="Start the simulation">▶ Start</button> <button class="sv-switch" id="sv-switch">Switch to OS View</button>
-                    <span class="sv-badge" id="story-badge"></span>
-                </div>
-            </div>
-
-            <div class="sv-grid">
-                <div class="sv-card sv-queue-card">
-                    <h3> Waiting Queue <small>(Ready queue)</small></h3>
-                    <div class="sv-zone" id="story-queue"></div>
-                </div>
-                <div class="sv-card sv-station-card">
-                    <h3> Washing Station <small>(CPU)</small></h3>
-                    <div id="story-station"></div>
-                </div>
-                <div class="sv-card sv-done-card">
-                    <h3> Completed Batches <small>(Terminated)</small></h3>
-                    <div class="sv-zone" id="story-done"></div>
-                </div>
-            </div>
-
-            <div class="sv-card">
-                <h3> Dishwashing Timeline <small>(click a block for "Why?")</small></h3>
-                <div class="sv-timeline" id="story-timeline"></div>
-            </div>
-
-            <div class="sv-card">
-                <h3> Time Machine <small>(rewind and replay any time unit)</small></h3>
-                <div class="sv-tm-row">
-                    <button id="story-tm-start" title="Go to time 0">⏮ Start</button>
-                    <button id="story-tm-back" title="Go back 1 time unit">◀ −1</button>
-                    <button id="story-tm-play" title="Replay from here">▶ Replay</button>
-                    <button id="story-tm-next" title="Go forward 1 time unit">+1 ▶</button>
-                    <button id="story-tm-live" title="Back to the live simulation">⏭ Live</button>
-                    <select id="story-tm-speed" title="Replay speed">
-                        <option value="1000">Slow</option>
-                        <option value="600" selected>Normal</option>
-                        <option value="250">Fast</option>
-                    </select>
-                </div>
-                <div class="sv-tm-row" style="margin-top:10px;">
-                    <input type="range" id="story-tm-slider" min="0" max="0" step="1" value="0" disabled>
-                    <span id="story-tm-label">Live · time 0</span>
-                </div>
-            </div>
-
-            <div class="sv-grid">
-                <div class="sv-card sv-info-card">
-                    <h4> What's Happening</h4>
-                    <p id="story-happening"></p>
-                </div>
-                <div class="sv-card sv-info-card">
-                    <h4> Key Takeaway</h4>
-                    <p id="story-takeaway"></p>
-                </div>
-                <div class="sv-card sv-info-card">
-                    <h4> Same Simulation</h4>
-                    <p>Both OS View and Story View show the same results, just in a different way.</p>
-                </div>
-            </div>
-
-            <div class="sv-card sv-why" id="story-why"></div>
-        </div>
-    `;
-    storySetup();
-    updateDualViewButton();
-}
-
 function storySetup() {
-    document.querySelector('#story-run-start').addEventListener('click', () => { storyStopReplay(); story_time = null; startSimulation(); });
-    document.querySelector('#sv-switch').addEventListener('click', () => { storyStopReplay(); operatingSystemRenderer(); });
-    document.querySelector('#story-tm-start').addEventListener('click', () => { storyStopReplay(); storySetTime(0); drawStory(); });
-    document.querySelector('#story-tm-back').addEventListener('click', () => {
+    // BUTTON FOR SWITCH IN HEADER
+    document.querySelector('#sv-switch')
+      .addEventListener('click', () => {
+        storyStopReplay();
+        operatingSystemRenderer();
+      });
+
+    // START BUTTON IN TIME MACHINE
+    document.querySelector('#story-tm-start')
+      .addEventListener('click', () => {
+        storyStopReplay();
+        storySetTime(0);
+        drawStory();
+      });
+
+    // BACK BY 1 BUTTON IN TIME MACHINE
+    document.querySelector('#story-tm-back')
+      .addEventListener('click', () => {
         storyStopReplay();
         storySetTime(storyTime() - 1);
         drawStory();
-    });
-    document.querySelector('#story-tm-next').addEventListener('click', () => {
+      });
+
+    // BUTTON REPLAY
+    document.querySelector('#story-tm-play')
+      .addEventListener('click', () => {
+        storyPlayPause();
+      });
+
+    // FORWARD BY 1 BUTTON IN TIME MACHINE
+    document.querySelector('#story-tm-next')
+      .addEventListener('click', () => {
         storyStopReplay();
         storySetTime(storyTime() + 1);
         drawStory();
-    });
-    document.querySelector('#story-tm-live').addEventListener('click', () => {
+      });
+
+    // LIVE BUTTON
+    document.querySelector('#story-tm-live')
+      .addEventListener('click', () => {
         storyStopReplay();
         story_time = null;
         drawStory();
-    });
-    document.querySelector('#story-tm-play').addEventListener('click', storyPlayPause);
-    document.querySelector('#story-tm-slider').addEventListener('input', (event) => {
+      });
+    
+
+    document.querySelector('#story-tm-slider')
+      .addEventListener('input', (event) => {
         storyStopReplay();
         storySetTime(event.target.value);
         drawStory();
-    });
+      });
     
-    document.querySelector('#story-root').addEventListener('click', (event) => {
+    document.querySelector('#story-root')
+      .addEventListener('click', (event) => {
         const target = event.target.closest('[data-why]');
         if (!target) return;
         story_why_index = Number(target.dataset.why);
         drawStory();
-    });
+      });
 
     drawStory();
 }
-
-// ---------- 7. DUAL VIEW BUTTON (floating, shown while in OS View) ----------
-const dual_view_button = document.createElement('button');
-dual_view_button.id = 'js-dual-view';
-dual_view_button.textContent = "Switch to Story View";
-
-function updateDualViewButton() {
-    const in_story = document.querySelector('#story-root') !== null;
-    dual_view_button.style.display = in_story ? "none" : "block";
-}
-
-dual_view_button.addEventListener('click', storyViewRenderer);
-
-document.body.appendChild(dual_view_button);
-storyStyleOnce();
-updateDualViewButton();
-
-// keep the floating button right even when the user uses the sidebar buttons
-new MutationObserver(updateDualViewButton)
-    .observe(document.querySelector('.js-content-renderer'), { childList: true });

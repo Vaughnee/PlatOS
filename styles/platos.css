@@ -15,9 +15,9 @@ body{
     background:
     linear-gradient(
         135deg,
-        #667386 0%,
-        #B7C6B2 50%,
-        #D8A96F 100%
+        #6F7F96 0%,
+        #9DB3A0 50%,
+        #CFA574 100%
     );
 
     overflow:hidden;
@@ -44,7 +44,7 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    color:white;
+    color:#E6E8EB;
     font-size:1.2rem;
     font-weight:bold;
     text-align:center;
@@ -88,7 +88,7 @@ body{
     display:flex;
     align-items:center;
     padding:0 25px;
-    color:white;
+    color:#E6E8EB;
     font-size:1.1rem;
     font-weight:600;
     border-radius: 15px;
@@ -104,7 +104,7 @@ button {
     border:none;
     border-radius:12px;
     background:rgba(255,255,255,0.15);
-    color:white;
+    color:#E6E8EB;
     cursor:pointer;
     backdrop-filter:blur(20px);
     border:1px solid rgba(255,255,255,0.15);
@@ -141,7 +141,7 @@ button:hover{
     -webkit-backdrop-filter:blur(25px);
     border:1px solid rgba(255,255,255,0.18);
     box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    color:white;
+    color:#E6E8EB;
     transition:all .3s ease;
 }
 
@@ -157,7 +157,7 @@ button:hover{
     -webkit-backdrop-filter:blur(25px);
     border:1px solid rgba(255,255,255,0.18);
     box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    color:white;
+    color:#E6E8EB;
     transition:all .3s ease;
 }
 
@@ -226,7 +226,7 @@ input, select {
 .table-wrap {
     overflow-x: auto;
     /* NEW: a darker see-through panel behind the table so the white text is easier to read */
-    background: rgba(0,0,0,0.30);
+    background: rgba(28,31,36,0.35);
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 12px;
 }
@@ -249,7 +249,7 @@ th, td {
 thead th {
     /* border-bottom: 1px solid rgba(255,255,255,0.25); */
     border-bottom: 2px solid rgba(255,255,255,0.35); /* NEW: stronger line under the header */
-    background: rgba(0,0,0,0.25);                    /* NEW: header row stands out */
+    background: rgba(28,31,36,0.30);                 /* NEW: header row stands out */
     font-weight: 600;
 }
 
@@ -303,14 +303,14 @@ tbody tr:last-child td {
 /* card text */
 
 .card h3{
-    color:white;
+    color:#E6E8EB;
     font-size:1.1rem;
     font-weight:600;
 }
 
 .card p{
     margin-top:10px;
-    color:rgba(255,255,255,0.85);
+    color:rgba(230,232,235,0.80);
     line-height:1.6;
 }
 
@@ -333,24 +333,25 @@ tbody tr:last-child td {
 /* ====================== DARK MODE (NEW) =================== */
 body.dark-mode{
     color-scheme: dark; /* dark scrollbars, number arrows and dropdown lists */
-    background:
+    /* background:
     linear-gradient(
         135deg,
         #141a26 0%,
         #1f2b2e 50%,
         #3a2f20 100%
-    );
+    ); */
+    background: #121417;
 }
 
 body.dark-mode input,
 body.dark-mode select{
-    background: rgba(255,255,255,0.10);
-    color: white;
+    background: #262A31;
+    color: #E6E8EB;
 }
 
 body.dark-mode option{
-    background: #1f2633;
-    color: white;
+    background: #262A31;
+    color: #E6E8EB;
 }
 
 .terminal {
@@ -359,8 +360,8 @@ body.dark-mode option{
     height: 400px;
     border-radius: 15px;
     padding: 16px;
-    background: #0c1117;
-    color: white;
+    background: #1C1F24;
+    color: #E6E8EB;
     overflow: hidden;
 }
 
@@ -380,7 +381,7 @@ body.dark-mode option{
     gap: 8px;
     margin-top: 10px;
     padding: 6px 10px;
-    border: 1px solid #2b3745;
+    border: 1px solid #262A31;
     border-radius: 6px;
 }
 
@@ -389,7 +390,7 @@ body.dark-mode option{
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(255,255,255,0.15);
+    background: rgba(183,198,178,0.25);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     justify-content: center;
@@ -412,13 +413,13 @@ body.dark-mode option{
     width: min(90%, 480px);
     padding: 40px 35px;
     border-radius: 20px;
-    background: rgba(255,255,255,0.30);
+    background: rgba(100,100,100,0.18);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255,255,255,0.45);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
-    color: white;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    color: #E6E8EB;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
     text-align: center;
 }
 
@@ -437,12 +438,12 @@ body.dark-mode option{
 
 /* ===== POPUP: DARK MODE ===== */
 body.dark-mode .popup {
-    background: rgba(0,0,0,0.55);
+    background: rgba(18,20,23,0.65);
 }
 
 body.dark-mode .popup-box {
-    background: rgba(20,26,38,0.60);
-    border: 1px solid rgba(255,255,255,0.25);
+    background: #1C1F24;
+    border: 1px solid rgba(230,232,235,0.15);
     box-shadow: 0 20px 60px rgba(0,0,0,0.45);
     text-shadow: none;
 }
@@ -454,8 +455,8 @@ body.dark-mode .popup-box {
     border: none;
     border-radius: 999px;
 
-    background: #4f46e5;
-    color: white;
+    background: #7C86B8;
+    color: #E6E8EB;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
@@ -467,7 +468,7 @@ body.dark-mode .popup-box {
 }
 
 .platemate-pop-up:hover {
-    background: #4338ca;
+    background: #6B75A6;
     transform: translateY(-2px);
 }
 
@@ -486,7 +487,7 @@ body.dark-mode .popup-box {
 #help-text {
     margin: 0;
     font-size: 13px;
-    color: #666;
+    color: #A8A6AE;
     font-weight: 500;
 }
 
@@ -496,7 +497,7 @@ body.dark-mode .popup-box {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(255,255,255,0.15);
+    background: rgba(100,100,70,0.18);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     justify-content: center;
@@ -514,13 +515,13 @@ body.dark-mode .popup-box {
     width: min(90%, 480px);
     padding: 40px 35px;
     border-radius: 20px;
-    background: rgba(255,255,255,0.30);
+    background: rgba(100,100,100,0.18);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255,255,255,0.45);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
-    color: white;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    color: #E6E8EB;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
     text-align: center;
 }
 
@@ -551,12 +552,12 @@ body.dark-mode .popup-box {
 
 /* ===== SETTINGS POPUP: DARK MODE ===== */
 body.dark-mode .settings-popup {
-    background: rgba(0,0,0,0.55);
+    background: rgba(18,20,23,0.65);
 }
 
 body.dark-mode .settings-box {
-    background: rgba(20,26,38,0.60);
-    border: 1px solid rgba(255,255,255,0.25);
+    background: #1C1F24;
+    border: 1px solid rgba(230,232,235,0.15);
     box-shadow: 0 20px 60px rgba(0,0,0,0.45);
     text-shadow: none;
 }

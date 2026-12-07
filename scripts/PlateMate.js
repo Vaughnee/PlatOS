@@ -9,14 +9,14 @@ function platemateViewRenderer() {
                     <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
                 </form>      
             </div>
-            <div class="platemate_card">
-                <h4>Keyboard Shortcuts</h4>
-                <p>ALT + A = OS View</p>
-                <p>ALT + S = Story View</p>
-                <p>ALT + D = PlateMate</p>
-                <p>ALT + Q = Sound</p>
-                <p>ALT + W = Theme</p>
-            </div>
+        </div>
+        <div class="platemate_card">
+            <h4>Keyboard Shortcuts</h4>
+            <p>ALT + A = OS View</p>
+            <p>ALT + S = Story View</p>
+            <p>ALT + D = PlateMate</p>
+            <p>ALT + Q = Sound</p>
+            <p>ALT + W = Theme</p>
         </div>  
     `;
 }
