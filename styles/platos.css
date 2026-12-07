@@ -145,6 +145,22 @@ button:hover{
     transition:all .3s ease;
 }
 
+.platemate_card {
+    width:100%;
+    min-height:25px;
+    padding:25px;
+    border-radius:15px;
+    margin-top: 10px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    color:#E6E8EB;
+    transition:all .3s ease;
+}
+
 /* ALGORITHMS SECTION */
 .row {
     display: flex;
@@ -343,7 +359,7 @@ body.dark-mode option{
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(183,198,178,0.25);
+    background: rgba(100,100,80,0.18);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     justify-content: center;
@@ -366,7 +382,7 @@ body.dark-mode option{
     width: min(90%, 480px);
     padding: 40px 35px;
     border-radius: 20px;
-    background: rgba(100,100,100,0.18);
+    background: rgba(100,100,150,0.18);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255,255,255,0.45);
@@ -414,7 +430,7 @@ body.dark-mode .popup-box {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(100,100,70,0.18);
+    background: rgba(100,100,100,0.18);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     justify-content: center;

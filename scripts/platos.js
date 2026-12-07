@@ -9,7 +9,7 @@ let simulation_quantum = 2;
 // SAVE PROCESSES IN LOCALSTORAGE
 function saveProcesses() {
     localStorage.setItem('platos_processes', JSON.stringify(process_data));
-}
+};
 
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
