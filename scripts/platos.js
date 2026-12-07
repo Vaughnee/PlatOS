@@ -1,10 +1,15 @@
 // ===== MAIN MENU JS-LOGIC =====
-let process_data = [];
+let process_data = JSON.parse(localStorage.getItem('platos_processes')) || [];
 let simulation_result = null;
 let simulation_algorithm = "";
 let gantt_shown = 0;
 let timer = null;
 let simulation_quantum = 2;
+
+// SAVE PROCESSES IN LOCALSTORAGE
+function saveProcesses() {
+    localStorage.setItem('platos_processes', JSON.stringify(process_data));
+}
 
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
@@ -297,6 +302,7 @@ function addProcess() {
     resetSimulation();
 
     process_data.push(new_process);
+    saveProcesses();
     drawProcessTable();
 }
 
@@ -308,6 +314,7 @@ function removeProcess() {
     }
 
     const removed_process = process_data.pop();
+    saveProcesses();
 
     resetSimulation();
 

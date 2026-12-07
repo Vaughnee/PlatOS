@@ -7,7 +7,8 @@ const toggleOnSound = document.querySelector('.sound-on');
 const soundBtn = document.querySelector('.sound-btn');
 const errorSound = document.querySelector('.error-sound');
 
-let soundOn = false;
+// LOAD SAVED SOUND SETTING
+let soundOn = localStorage.getItem('platos_sound') === 'on';
 
 function playSound(sound) {
     if (!soundOn) return;
@@ -17,7 +18,7 @@ function playSound(sound) {
     sound.lastPlayed = now;
 
     sound.currentTime = 0;
-    sound.play();
+    sound.play().catch(() => {});
 }
 
 function hoverSoundFx() {
@@ -56,7 +57,8 @@ function toggleSound() {
 
 soundBtn.addEventListener('click', toggleSound);
 
-soundBtn.textContent = 'Sound Off';
+// SHOW SAVED SOUND SETTING ON LOAD
+soundBtn.textContent = soundOn ? 'Sound On' : 'Sound Off';
 
 hoverSoundFx();
 clickSoundFx();

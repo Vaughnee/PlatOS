@@ -71,35 +71,11 @@ function storyViewRenderer() {
         </div>
     `;
     storySetup();
-    updateDualViewButton();
 }
 
 const story_scenario = {
     title: "Dishwashing Scenario",
     subtitle: "Same scheduling result, just a simpler story!",
-    terms: [
-        { story: "Batch of dirty dishes",                     os: "Process (PCB)" },
-        { story: "Batch number (Batch 1 = P1)",               os: "PID" },
-        { story: "The dishwasher",                            os: "CPU" },
-        { story: "Person deciding which batch goes in next",  os: "Scheduler / dispatcher" },
-        { story: "Dishes waiting to be washed",               os: "Ready queue" },
-        { story: "Time the batch reaches the sink",           os: "Arrival time" },
-        { story: "Washing time needed",                       os: "CPU burst time" },
-        { story: "Washing time left",                         os: "Remaining time" },
-        { story: "Urgent batch (1 = wash first)",             os: "Priority" },
-        { story: "Max washing time per turn",                 os: "Time quantum (Round Robin)" },
-        { story: "Unload one batch, load another",            os: "Context switch" },
-        { story: "Dishwasher is empty and waiting",           os: "CPU idle" },
-        { story: "Batch has not reached the sink yet",        os: "New" },
-        { story: "Batch is waiting in the queue",             os: "Ready" },
-        { story: "Batch is inside the dishwasher",            os: "Running" },
-        { story: "Batch is soaking / waiting for hot water",  os: "Waiting (I/O)" },
-        { story: "Clean and on the rack",                     os: "Terminated" },
-        { story: "Time spent waiting in the queue",           os: "Waiting time" },
-        { story: "Time from reaching the sink to being clean", os: "Turnaround time" },
-        { story: "% of time the dishwasher was running",      os: "CPU utilization" },
-        { story: "Rewind / replay the dishwashing",           os: "Time Machine (replay of the simulation)" }
-    ],
     algorithm_names: {
         "FCFS": "First Come, First Served (FCFS)",
         "SJF": "Shortest Job First (SJF)",
@@ -119,14 +95,14 @@ let story_time = null;
 let story_play_timer = null;
 let story_pref_algorithm = "FCFS";
 
-// remember the algorithm chosen in the OS View so the badge is right before Start
+// remember the algorithm chosen in the OS View
 document.addEventListener('change', (event) => {
     if (event.target && event.target.id === 'algorithm') {
         story_pref_algorithm = event.target.value;
     }
 });
 
-// ---------- 2. HELPERS ----------
+// HELPERS
 function storyUnits(n) {
     return `${n} unit${n === 1 ? "" : "s"}`;
 }
