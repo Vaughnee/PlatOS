@@ -165,8 +165,8 @@ function operatingSystemRenderer() {
                     <label for="priority">Priority (1 = highest)</label>
                     <input id="priority" type="number" min="1" step="1" value="2">
                 </div>
-                <button title="Add dishes" id="add">+ Add process</button>
-                <button title="Remove dishes" id="remove">- Remove process</button>
+                <button title="Add dishes" id="add">Add process</button>
+                <button title="Remove dishes" id="remove">Remove process</button>
             </div>
         </div><div class="card card-table"><h3>Dishwasher</h3><div class="table-wrap"><table><thead><tr><th>PID</th><th>Process</th><th>Arrival</th><th>Burst</th>
                             <th>Completion Time</th><th>Turnaround Time</th><th>Waiting Time</th>
@@ -267,15 +267,18 @@ function operatingSystemSetup() {
         mode6: 130,
         mode7: 205
     };
+
     const dishPriorities = {
         Plates: 3, Mug: 1, Spoon: 2, Fork: 2, Bowl: 4,
         Container: 6, FryingPan: 8, Spatula: 5, CuttingBoard: 7
     };
+
     const modeSelect = document.querySelector('#mode');
     const dishSelect = document.querySelector('#name');
     const burstInput = document.querySelector('#burst');
     const priorityInput = document.querySelector('#priority');
     const burstLabel = document.querySelector('label[for="burst"]');
+
     const updateBurst = () => {
         if (modeSelect.value === 'custom') {
             burstInput.readOnly = false;
@@ -286,9 +289,11 @@ function operatingSystemSetup() {
         burstInput.readOnly = true;
         burstLabel.textContent = 'CPU burst (mode default)';
     };
+
     const updatePriority = () => {
         priorityInput.value = dishPriorities[dishSelect.value];
     };
+
     modeSelect.addEventListener('change', updateBurst);
     dishSelect.addEventListener('change', updatePriority);
     updateBurst();
@@ -360,19 +365,19 @@ function runAlgorithm() {
     const algorithmSelect = document.querySelector('#algorithm');
     const algorithm = algorithmSelect ? algorithmSelect.value : story_pref_algorithm;
     // IF user choose FCFS
-    if (algorithm === "FCFS") {
+    if (algorithm === "First Come First Serve (FCFS)") {
         simulation_result = fcfs_scheduling(process_data);
 
     // IF user choose SJF
-    } else if (algorithm === "SJF") {
+    } else if (algorithm === "Shortest Job First (SJF)") {
         simulation_result = sjf_scheduling(process_data);
 
     // IF user choose PRIORITY
-    } else if (algorithm === "Priority") {
+    } else if (algorithm === "Priority (PR)") {
         simulation_result = priority_scheduling(process_data);
 
     // IF user choose ROUND ROBIN
-    } else if (algorithm === "Round Robin") {
+    } else if (algorithm === "Round Robin (RR)") {
         try {
             const quantumSelect = document.querySelector('#quantum');
             simulation_quantum = quantumSelect ? quantumSelect.value : simulation_quantum;
