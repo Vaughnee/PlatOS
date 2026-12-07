@@ -124,7 +124,7 @@ function operatingSystemRenderer() {
         </div>
 
         <div class="card">
-            <h3>Select Mode and Dish</h3>
+            <h3>Select Mode and What to Wash</h3>
             <div class="row">
                 <div class="field">
                     <label for="mode">Mode</label>

@@ -517,3 +517,8 @@ body.dark-mode .settings-box {
     box-shadow: 0 20px 60px rgba(0,0,0,0.45);
     text-shadow: none;
 }
+
+.icons {
+    width: 20px;
+    height: 20px;
+}
