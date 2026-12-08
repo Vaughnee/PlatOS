@@ -41,10 +41,14 @@ function platemateViewRenderer() {
 // PLATEMATE CONVERSATION (LOCALSTORAGE)
 let platemate_chat = JSON.parse(localStorage.getItem('platos_platemate_chat')) || [];
 
+// FIRST MESSAGE: always the first line, it is not saved so /clear can't remove it
+const platemate_first_message = "PlateMate> Hello i'm your PlateMate! im here to help you understand PlatOS by typing /help";
+
 function clearChat() {
     platemate_chat = [];
     localStorage.removeItem('platos_platemate_chat');
     document.querySelector('#term-log').innerHTML = "";
+    printLine(platemate_first_message, "term-bot", false);
 }
 
 // PLATEMATE JS COMMAND LOGICS
@@ -142,7 +146,9 @@ function platemateSetup() {
     term_log.parentNode.insertBefore(welcome_p, term_log);
     startWelcomeTyping(welcome_p);
 
-    // show the saved conversation
+    // the first message always comes first, then the saved conversation
+    printLine(platemate_first_message, "term-bot", false);
+
     for (const line of platemate_chat) {
         printLine(line.text, line.type, false);
     }
