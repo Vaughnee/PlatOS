@@ -51,7 +51,8 @@
 }
 
 .term-bot {
-    color: #1C1F24;
+    color: #4E535B;
+    font-weight: 500;
 }
 
 body.dark-mode .term-bot {
