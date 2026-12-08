@@ -86,17 +86,17 @@ const platemate_commands = {
 
     "/ROUND_ROBIN": {
         meaning: "Definition of ROUND ROBIN",
-        run: () => "Round Robin in Operating Systems gives every process a fixed time slice called the quantum. A process runs for one quantum, then goes to the back of the queue so the next one can run. In our software, it's like washing each dish for a short time, moving to the next dish, then coming back until every dish is clean."
+        run: () => ""
     },
 
     "/Non-preemptive": {
-        meaning: "Definition of Non-Preemptive",
-        run: () => "Non-preemptive scheduling means that once a process starts, it keeps running until it finishes and cannot be interrupted. In simple analogy: once you start washing a dish, you finish it before touching the next one, like in FCFS and SJF."
+        meaning: "Definiton of Non-Preemptive",
+        run: () => ""
     },
 
     "/Preemptive": {
-        meaning: "Definition of Preemptive",
-        run: () => "Preemptive scheduling lets the system pause a running process so another one can run, then continue it later. In simple analogy: you stop washing a dish halfway, wash the next dish, then come back to it, like in Round Robin."
+        meaning: "Definiton of Preemptive",
+        run: () => ""
     },
 
     "/arrival_time": {
@@ -106,7 +106,7 @@ const platemate_commands = {
 
     "/burst_time": {
         meaning: "Definition of Burst Time",
-        run: () => "Burst time is the time it takes for a process to be processed. In simple analogy: Which among the dishes are the easiest to wash?"
+        run: () => "Burst time is the time it takes for a process to be processed. In simple analogy: Which mode makes dishwashing the fastest?"
     },
 
     "/completion_time": {
@@ -116,7 +116,7 @@ const platemate_commands = {
 
     "/turnaround_time": {
         meaning: "Definition of Turnaround Time",
-        run: () => "Turnaround time is the total time from a process' arrival until it is completed (Completion Time - Arrival Time). In simple analogy: how long did a dish stay in the sink from the moment it arrived until it was fully washed?"
+        run: () => ""
     },
 
     "/waiting_time": {
