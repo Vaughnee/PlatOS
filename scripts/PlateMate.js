@@ -1,4 +1,4 @@
-// ===== KEYBOARD SHORTCUTS (shown under the terminal) =====
+// KEYBOARD SHORTCUTS 
 const platemate_shortcuts = [
     { key: "A", action: "OS View" },
     { key: "S", action: "Story View" },
@@ -34,28 +34,20 @@ function platemateViewRenderer() {
             </div>
         </div>
     `;
+
+    platemateSetup();
 }
 
-// ===== PLATEMATE JS-LOGIC =====
+// PLATEMATE JS COMMAND LOGICS
 const platemate_commands = {
     "/clear": {
         meaning: "Clears the terminal.",
-        run: () => {
-            document.querySelector('#term-log').innerHTML = "";
-        }
+        run: () => document.querySelector('#term-log').innerHTML = ""
     },
 
     "/help": {
         meaning: "Shows all the commands.",
-        run: () => {
-            let help_text = "Available commands:";
-
-            for (const command in platemate_commands) {
-                help_text += `\n${command} - ${platemate_commands[command]["meaning"]}`;
-            }
-
-            return help_text;
-        }
+        run: () => "Available commands:" + Object.keys(platemate_commands).map((command) => `\n${command} - ${platemate_commands[command]["meaning"]}`).join("")
     },
 
     "/History": {
@@ -65,7 +57,7 @@ const platemate_commands = {
 
     "/Techstack": {
         meaning: "What techstack we use and why?",
-        run: () => "For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalSorage. Why LocalStorage? Because our system tracks the batches that are finished."
+        run: () => "For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalStorage. Why LocalStorage? Because our system tracks the batches that are finished."
     },
 
     "/FCFS": {
@@ -85,21 +77,21 @@ const platemate_commands = {
 
     "/ROUND_ROBIN": {
         meaning: "Definition of ROUND ROBIN",
-        run: () => ""
+        run: () => "Round Robin in Operating Systems gives every process a fixed time slice called the quantum. A process runs for one quantum, then goes to the back of the queue so the next one can run. In our software, it's like washing each dish for a short time, moving to the next dish, then coming back until every dish is clean."
     },
 
     "/Non-preemptive": {
-        meaning: "Definiton of Non-Preemptive",
-        run: () => ""
+        meaning: "Definition of Non-Preemptive",
+        run: () => "Non-preemptive scheduling means that once a process starts, it keeps running until it finishes and cannot be interrupted. In simple analogy: once you start washing a dish, you finish it before touching the next one, like in FCFS and SJF."
     },
 
     "/Preemptive": {
-        meaning: "Definiton of Preemptive",
-        run: () => ""
+        meaning: "Definition of Preemptive",
+        run: () => "Preemptive scheduling lets the system pause a running process so another one can run, then continue it later. In simple analogy: you stop washing a dish halfway, wash the next dish, then come back to it, like in Round Robin."
     },
 
     "/arrival_time": {
-        meaning: "Definiton of Arrival Time",
+        meaning: "Definition of Arrival Time",
         run: () => "Arrival Time in Operating System concepts is the process' time of arrival in the queue. In simple analogy: What came the earliest among the dishes?"
     },
 
@@ -115,7 +107,7 @@ const platemate_commands = {
 
     "/turnaround_time": {
         meaning: "Definition of Turnaround Time",
-        run: () => ""
+        run: () => "Turnaround time is the total time from a process' arrival until it is completed (Completion Time - Arrival Time). In simple analogy: how long did a dish stay in the sink from the moment it arrived until it was fully washed?"
     },
 
     "/waiting_time": {
@@ -126,13 +118,7 @@ const platemate_commands = {
 
 const platemate_welcome_text = "Welcome to PlateMate your terminal buddy!";
 
-
-document.querySelector('.js-button-platemate-view')
-  .addEventListener('click', () => {
-    platemateSetup();
-  });
-
-// ========== PLATEMATE SETUP ==========
+// PLATEMATE SET UP
 function platemateSetup() {
     const term_log = document.querySelector('#term-log');
     const term_form = document.querySelector('#term-form');
@@ -142,7 +128,6 @@ function platemateSetup() {
         return; // the PlateMate view is not on the screen
     }
 
-    // the welcome <p> sits above the log, so /clear does not remove it
     const welcome_p = document.createElement('p');
     welcome_p.className = "term-welcome";
     term_log.parentNode.insertBefore(welcome_p, term_log);
@@ -163,12 +148,12 @@ function platemateSetup() {
     term_input.focus();
 }
 
-// ========== WELCOME TEXT: TYPES LETTER BY LETTER (ONLY ONCE) ==========
+// WELCOME TEXT
 function startWelcomeTyping(welcome_p) {
     let letters_shown = 0;
 
     function typeNextLetter() {
-        // stop if the user left the PlateMate view
+
         if (!document.body.contains(welcome_p)) {
             return;
         }
@@ -183,14 +168,15 @@ function startWelcomeTyping(welcome_p) {
 
     typeNextLetter();
 }
-
-// ========== RUN A COMMAND ==========
+// RUN COMMAND
 function runCommand(typed_text) {
     printLine(`User> ${typed_text}`, "term-user");
 
-    const command = typed_text.toLowerCase();
+    // finds the command no matter how it is typed (/fcfs, /FCFS, /History, /history)
+    const command = Object.keys(platemate_commands)
+        .find((key) => key.toLowerCase() === typed_text.toLowerCase());
 
-    if (platemate_commands[command]) {
+    if (command) {
         const output = platemate_commands[command]["run"]();
 
         if (output) {

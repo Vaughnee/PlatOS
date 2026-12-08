@@ -197,17 +197,20 @@ function operatingSystemSetup() {
         localStorage.setItem('platos_speed', speedSelect.value);
     });
 
-    if (simulation_algorithm !== "") {
-        document.querySelector('#algorithm').value = simulation_algorithm;
-    }
+    // LOAD THE SAVED ALGORITHM (first time: the first one in the list)
+    const algorithmSelect = document.querySelector('#algorithm');
+    algorithmSelect.value = localStorage.getItem('platos_algorithm') || algorithmSelect.value;
 
-    if (simulation_algorithm === "Round Robin (RR)") {
+    // LOAD THE SAVED QUANTUM (first time: 2)
+    document.querySelector('#quantum').value = localStorage.getItem('platos_quantum') || simulation_quantum;
+
+    if (algorithmSelect.value === "Round Robin (RR)") {
         document.querySelector('#quantum-field').hidden = false;
-        document.querySelector('#quantum').value = simulation_quantum;
     }
 
     document.querySelector('#algorithm')
       .addEventListener('change', () => {
+        localStorage.setItem('platos_algorithm', algorithmSelect.value);
         document.querySelector('#quantum-field').hidden =
             document.querySelector('#algorithm').value !== "Round Robin (RR)";
         resetSimulation();
@@ -217,6 +220,7 @@ function operatingSystemSetup() {
     document.querySelector('#quantum')
       .addEventListener('change', () => {
         simulation_quantum = document.querySelector('#quantum').value;
+        localStorage.setItem('platos_quantum', simulation_quantum);
         resetSimulation();
       });
     // ADD PROCESS
