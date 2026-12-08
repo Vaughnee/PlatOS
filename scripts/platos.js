@@ -119,7 +119,7 @@ function operatingSystemRenderer() {
                     <button title="Pause washing" id="pause">Pause</button>
                     <button title="Wash dishes by dishes" id="step">Step</button>
                     <button title="Reset washing" id="reset">Reset</button>
-                    <div id="non-preemptive">Non-preemptive Only!</div>
+                    <div id="non-preemptive">Non-preemptive</div>
                 </div>
             </div>
         </div>
@@ -202,6 +202,11 @@ function operatingSystemSetup() {
     const algorithmSelect = document.querySelector('#algorithm');
     algorithmSelect.value = localStorage.getItem('platos_algorithm') || algorithmSelect.value;
 
+    // THE BOX SAYS "Preemptive" ONLY FOR ROUND ROBIN
+    const typeBox = document.querySelector('#non-preemptive');
+    const showType = () => typeBox.textContent = algorithmSelect.value === "Round Robin (RR)" ? "Preemptive Scheduling" : "Non-preemptive Scheduling";
+    showType();
+
     // LOAD THE SAVED QUANTUM (first time: 2)
     document.querySelector('#quantum').value = localStorage.getItem('platos_quantum') || simulation_quantum;
 
@@ -212,6 +217,7 @@ function operatingSystemSetup() {
     document.querySelector('#algorithm')
       .addEventListener('change', () => {
         localStorage.setItem('platos_algorithm', algorithmSelect.value);
+        showType();
         document.querySelector('#quantum-field').hidden =
             document.querySelector('#algorithm').value !== "Round Robin (RR)";
         resetSimulation();
