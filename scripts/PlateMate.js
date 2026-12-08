@@ -23,7 +23,7 @@ function platemateViewRenderer() {
             <div class="terminal">
                 <div class="term-log" id="term-log" role="log" aria-live="polite"></div>
                 <form class="term-line" id="term-form">
-                    <label class="term-prompt" for="term-input">plat&gt;</label>
+                    <label class="term-prompt" for="term-input">You&gt;</label>
                     <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
                 </form>
             </div>
@@ -56,72 +56,72 @@ const platemate_commands = {
 
     "/help": {
         meaning: "Shows all the commands.",
-        run: () => "Available commands:" + Object.keys(platemate_commands).map((command) => `\n${command} - ${platemate_commands[command]["meaning"]}`).join("")
+        run: () => "PlateMate> Here is the available commands:" + Object.keys(platemate_commands).map((command) => `\n${command} - ${platemate_commands[command]["meaning"]}`).join("")
     },
 
     "/History": {
         meaning: "Tells the History of PlatOS",
-        run: () => "We always wondered how Operating Systems work. It's complex, it's hidden, it requires complicated workarounds just to understand how it works. So we came up with PlatOS, simulating Operating Systems through the demonstration of dishwashing. Until we realized something, what if we turned this into a practical innovative idea? Turning this mini operating system simulator into a functional remote dishwashing machine software?"
+        run: () => "PlateMate> We always wondered how Operating Systems work. It's complex, it's hidden, it requires complicated workarounds just to understand how it works. So we came up with PlatOS, simulating Operating Systems through the demonstration of dishwashing. Until we realized something, what if we turned this into a practical innovative idea? Turning this mini operating system simulator into a functional remote dishwashing machine software?"
     },
 
     "/Techstack": {
         meaning: "What techstack we use and why?",
-        run: () => "For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalStorage. Why LocalStorage? Because our system tracks the batches that are finished."
+        run: () => "PlateMate> For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalStorage. Why LocalStorage? Because our system tracks the batches that are finished."
     },
 
     "/FCFS": {
         meaning: "Definition of FCFS",
-        run: () => "FCFS in operating system is a queuing process in which it chooses which process should be accomplished first, primarily with the basis of it's arrival time. In our software specifically, FCFS may be compared to washing the first dish that came into the queuing section."
+        run: () => "PlateMate> FCFS in operating system is a queuing process in which it chooses which process should be accomplished first, primarily with the basis of it's arrival time. In our software specifically, FCFS may be compared to washing the first dish that came into the queuing section."
     },
 
     "/SJF": {
         meaning: "Definition of SJF",
-        run: () => "SJF in operating system refers to selecting the process to be accomplished first based on the least amount of burst time. In our software, it can be compared to washing the dishes that only requires the most minimum effort. Most of the time, it's mugs."
+        run: () => "PlateMate> SJF in operating system refers to selecting the process to be accomplished first based on the least amount of burst time. In our software, it can be compared to washing the dishes that only requires the most minimum effort. Most of the time, it's mugs."
     },
 
     "/PRIORITY": {
         meaning: "Definition of PRIORITY",
-        run: () => "In Operating Systems, Priority Scheduling is the selection of process based on it's priority numbering, the least number has to be prioritized first, then the system will then choose which has the least burst time. In our software, Priority Scheduling is like washing the dishes that your mother urgently needs. You start washing the spatula first because your mom needs it for cooking."
+        run: () => "PlateMate> In Operating Systems, Priority Scheduling is the selection of process based on it's priority numbering, the least number has to be prioritized first, then the system will then choose which has the least burst time. In our software, Priority Scheduling is like washing the dishes that your mother urgently needs. You start washing the spatula first because your mom needs it for cooking."
     },
 
     "/ROUND_ROBIN": {
         meaning: "Definition of ROUND ROBIN",
-        run: () => "Round Robin in our system refers to the fixed amount of time each processes should be accomodated, it repeats back to the first process until all processes are at 0. In our dishwashing analogy: Each batches of dishes, say for example we have a quantum time of 3, will get 3 max amount of time, and then the next batch will be washed with the same amount of time. And it repeats until all the dishes from each batches are clean"
+        run: () => "PlateMate> Round Robin in our system refers to the fixed amount of time each processes should be accomodated, it repeats back to the first process until all processes are at 0. In our dishwashing analogy: Each batches of dishes, say for example we have a quantum time of 3, will get 3 max amount of time, and then the next batch will be washed with the same amount of time. And it repeats until all the dishes from each batches are clean"
     },
 
     "/Non-preemptive": {
         meaning: "Definiton of Non-Preemptive",
-        run: () => "Nonpreemptive is basically allowing the first process to be completed until the next one can be accomodated. In dishwashing analogy, it's allowing the first batch to be washed clean first before the next dish's turn"
+        run: () => "PlateMate> Nonpreemptive is basically allowing the first process to be completed until the next one can be accomodated. In dishwashing analogy, it's allowing the first batch to be washed clean first before the next dish's turn"
     },
 
     "/Preemptive": {
         meaning: "Definiton of Preemptive",
-        run: () => "Preemptive is allowing another process with the shortest time and higher priority even while the first process is active. The first process pauses to give way to that next process, after that, the first process can comtinue. In dishwashing analogy, it's allowing a spoon to be processed first even though the large spatula is being processed"
+        run: () => "PlateMate> Preemptive is allowing another process with the shortest time and higher priority even while the first process is active. The first process pauses to give way to that next process, after that, the first process can comtinue. In dishwashing analogy, it's allowing a spoon to be processed first even though the large spatula is being processed"
     },
 
     "/arrival_time": {
         meaning: "Definition of Arrival Time",
-        run: () => "Arrival Time in Operating System concepts is the process' time of arrival in the queue. In simple analogy: What came the earliest among the dishes?"
+        run: () => "PlateMate> Arrival Time in Operating System concepts is the process' time of arrival in the queue. In simple analogy: What came the earliest among the dishes?"
     },
 
     "/burst_time": {
         meaning: "Definition of Burst Time",
-        run: () => "Burst time is the time it takes for a process to be processed. In simple analogy: Which mode makes dishwashing the fastest?"
+        run: () => "PlateMate> Burst time is the time it takes for a process to be processed. In simple analogy: Which mode makes dishwashing the fastest?"
     },
 
     "/completion_time": {
         meaning: "Definition of Completion Time",
-        run: () => "Completion time refers to the time a process has accomplished processing. In simple analogy: When did you complete washing a specific dish"
+        run: () => "PlateMate> Completion time refers to the time a process has accomplished processing. In simple analogy: When did you complete washing a specific dish"
     },
 
     "/turnaround_time": {
         meaning: "Definition of Turnaround Time",
-        run: () => "Turnaround time refers to the total amount time a process has spent time in the system. In dishwashing analogy, it refers to how much time a particular kitchenware spent time in the dishwashing machine"
+        run: () => "PlateMate> Turnaround time refers to the total amount time a process has spent time in the system. In dishwashing analogy, it refers to how much time a particular kitchenware spent time in the dishwashing machine"
     },
 
     "/waiting_time": {
         meaning: "Definition of Waiting Time",
-        run: () => "Waiting time refers to the time a process took time to wait before being processed. In simple analogy: How long did the next dish wait to be washed while the previous one is being washed."
+        run: () => "PlateMate> Waiting time refers to the time a process took time to wait before being processed. In simple analogy: How long did the next dish wait to be washed while the previous one is being washed."
     }
 };
 
@@ -184,7 +184,7 @@ function startWelcomeTyping(welcome_p) {
 }
 // RUN COMMAND
 function runCommand(typed_text) {
-    printLine(`User> ${typed_text}`, "term-user");
+    printLine(`You> ${typed_text}`, "term-user");
 
     // finds the command no matter how it is typed (/fcfs, /FCFS, /History, /history)
     const command = Object.keys(platemate_commands)
@@ -197,7 +197,7 @@ function runCommand(typed_text) {
             printLine(output, "term-bot");
         }
     } else {
-        printLine(`PlateMate: Unknown command: ${typed_text}. Type /help to see all commands.`, "term-bot");
+        printLine(`PlateMate> Unknown command: ${typed_text}. Type /help to see all commands.`, "term-bot");
     }
 }
 
@@ -220,53 +220,3 @@ function printLine(text, type, save = true) {
         localStorage.setItem('platos_platemate_chat', JSON.stringify(platemate_chat));
     }
 }
-
-const plateMateBtn = document.querySelector('.platemate-pop-up');
-const helpText = document.getElementById('help-text');
-
-const TEXT = "Click to get help";
-
-let typingInterval;
-let hoverInterval;
-
-function typeText() {
-    clearInterval(typingInterval);
-
-    let index = 0;
-    helpText.textContent = "";
-
-    typingInterval = setInterval(() => {
-
-        if (index >= TEXT.length) {
-            clearInterval(typingInterval);
-            return;
-        }
-
-        helpText.textContent += TEXT.charAt(index);
-        index++;
-
-    }, 80);
-}
-
-// Play once on load
-typeText();
-
-plateMateBtn.addEventListener("mouseenter", () => {
-
-    clearInterval(hoverInterval);
-    clearInterval(typingInterval);
-
-    typeText();
-
-    hoverInterval = setInterval(() => {
-        typeText();
-    }, 2000);
-
-});
-
-plateMateBtn.addEventListener("mouseleave", () => {
-
-    clearInterval(hoverInterval);
-    clearInterval(typingInterval);
-
-});
