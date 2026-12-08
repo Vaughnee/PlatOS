@@ -216,6 +216,7 @@ button:hover{
 
 .buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -241,6 +242,23 @@ button:hover{
     background: rgba(214, 102, 102, 0.55);
     border-color: rgba(235, 135, 135, 0.70);
     box-shadow: 0 10px 30px rgba(194, 88, 88, 0.35);
+}
+
+/* NON-PREEMPTIVE BOX: same look as the buttons, soft orange, no hover (same in light and dark mode) */
+#non-preemptive{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    white-space:nowrap; /* single line */
+    padding:12px;
+    border-radius:12px;
+    background: rgba(224, 140, 72, 0.42);
+    border: 1px solid rgba(240, 170, 105, 0.55);
+    color: #F1EDE6;
+    font-size: 13.3333px; /* same size as the buttons */
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
 }
 
 #start,

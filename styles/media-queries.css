@@ -113,6 +113,11 @@
         width: auto;
     }
 
+    /* the Non-preemptive box takes the whole row */
+    #non-preemptive {
+        flex: 1 1 100%;
+    }
+
     /* PROCESS TABLE: smaller cells, still scrolls sideways inside its box */
     .card-table {
         min-height: 0;
@@ -218,6 +223,11 @@
     #add,
     #remove {
         flex: 1 1 100%;
+    }
+
+    /* very small phones: the text may wrap */
+    #non-preemptive {
+        white-space: normal;
     }
 
     th,
@@ -375,7 +385,8 @@
     /* buttons, inputs and selects do not inherit font-size by default, so we set it */
     button,
     input,
-    select {
+    select,
+    #non-preemptive {
         font-size: 1rem;
     }
 

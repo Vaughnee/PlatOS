@@ -119,6 +119,7 @@ function operatingSystemRenderer() {
                     <button title="Pause washing" id="pause">Pause</button>
                     <button title="Wash dishes by dishes" id="step">Step</button>
                     <button title="Reset washing" id="reset">Reset</button>
+                    <div id="non-preemptive">Non-preemptive Only!</div>
                 </div>
             </div>
         </div>
