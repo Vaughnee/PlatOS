@@ -86,17 +86,17 @@ const platemate_commands = {
 
     "/ROUND_ROBIN": {
         meaning: "Definition of ROUND ROBIN",
-        run: () => ""
+        run: () => "Round Robin in our system refers to the fixed amount of time each processes should be accomodated, it repeats back to the first process until all processes are at 0. In our dishwashing analogy: Each batches of dishes, say for example we have a quantum time of 3, will get 3 max amount of time, and then the next batch will be washed with the same amount of time. And it repeats until all the dishes from each batches are clean"
     },
 
     "/Non-preemptive": {
         meaning: "Definiton of Non-Preemptive",
-        run: () => ""
+        run: () => "Nonpreemptive is basically allowing the first process to be completed until the next one can be accomodated. In dishwashing analogy, it's allowing the first batch to be washed clean first before the next dish's turn"
     },
 
     "/Preemptive": {
         meaning: "Definiton of Preemptive",
-        run: () => ""
+        run: () => "Preemptive is allowing another process with the shortest time and higher priority even while the first process is active. The first process pauses to give way to that next process, after that, the first process can comtinue. In dishwashing analogy, it's allowing a spoon to be processed first even though the large spatula is being processed"
     },
 
     "/arrival_time": {
@@ -116,7 +116,7 @@ const platemate_commands = {
 
     "/turnaround_time": {
         meaning: "Definition of Turnaround Time",
-        run: () => ""
+        run: () => "Turnaround time refers to the total amount time a process has spent time in the system. In dishwashing analogy, it refers to how much time a particular kitchenware spent time in the dishwashing machine"
     },
 
     "/waiting_time": {
