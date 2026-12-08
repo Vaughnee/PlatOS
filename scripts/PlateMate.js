@@ -38,11 +38,20 @@ function platemateViewRenderer() {
     platemateSetup();
 }
 
+// PLATEMATE CONVERSATION (LOCALSTORAGE)
+let platemate_chat = JSON.parse(localStorage.getItem('platos_platemate_chat')) || [];
+
+function clearChat() {
+    platemate_chat = [];
+    localStorage.removeItem('platos_platemate_chat');
+    document.querySelector('#term-log').innerHTML = "";
+}
+
 // PLATEMATE JS COMMAND LOGICS
 const platemate_commands = {
     "/clear": {
         meaning: "Clears the terminal.",
-        run: () => document.querySelector('#term-log').innerHTML = ""
+        run: () => clearChat()
     },
 
     "/help": {
@@ -133,6 +142,11 @@ function platemateSetup() {
     term_log.parentNode.insertBefore(welcome_p, term_log);
     startWelcomeTyping(welcome_p);
 
+    // show the saved conversation
+    for (const line of platemate_chat) {
+        printLine(line.text, line.type, false);
+    }
+
     // pressing Enter runs the command
     term_form.addEventListener('submit', (event) => {
         event.preventDefault(); // stops the page from reloading
@@ -189,7 +203,7 @@ function runCommand(typed_text) {
 
 // ========== PRINT ONE LINE IN THE TERMINAL ==========
 // type is "term-user" (white) or "term-bot" (yellow)
-function printLine(text, type) {
+function printLine(text, type, save = true) {
     const term_log = document.querySelector('#term-log');
     const line = document.createElement('div');
 
@@ -199,6 +213,12 @@ function printLine(text, type) {
 
     // keep the newest line in view
     term_log.scrollTop = term_log.scrollHeight;
+
+    // save every new line (the restored ones are not saved again)
+    if (save) {
+        platemate_chat.push({ text, type });
+        localStorage.setItem('platos_platemate_chat', JSON.stringify(platemate_chat));
+    }
 }
 
 const plateMateBtn = document.querySelector('.platemate-pop-up');
