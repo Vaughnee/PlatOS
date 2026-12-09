@@ -126,6 +126,42 @@ const platemate_commands = {
     "/waiting_time": {
         meaning: "Defines Waiting Time.",
         run: () => "PlateMate> Waiting Time is the total time a process spends waiting in the ready queue. In PlatOS, it represents how long a batch waits before receiving CPU processing time."
+    },
+
+    "/specification_requirement": {
+        meaning: "Shows the hardware.",
+        run: () => "PlateMate> Hardware Requirements"
+            + "\n\nMINIMUM REQUIREMENTS:"
+            + "\nProcessor: Dual-core processor, 1.0 GHz"
+            + "\nRAM: 2 GB"
+            + "\nStorage: 500 MB available storage"
+            + "\nDisplay: 1366 × 768 resolution"
+            + "\nOthers: Keyboard, mouse, and web browser"
+            + "\n\nRECOMMENDED REQUIREMENTS:"
+            + "\nProcessor: Quad-core processor, 2.0 GHz or higher"
+            + "\nRAM: 4 GB or Higher"
+            + "\nStorage: 1 GB or more available storage"
+            + "\nDisplay: 1920 × 1080 resolution"
+            + "\nOthers: Keyboard, mouse, and stable internet connection"
+            + "\n\nReference:"
+            + "\nMicrosoft Support. (n.d.). Windows 10 system requirements. Microsoft. https://support.microsoft.com/en-us/windows/experience/windows-10-system-requirements"
+    },
+
+    "/priority_presets": {
+        meaning: "Explains the priority preset values and why each dish has its priority.",
+        run: () => "PlateMate> PlatOS gives each dish a preset priority, and a lower priority number means a higher priority. The presets are:"
+            + "\nMug: 1"
+            + "\nSpoon: 2"
+            + "\nFork: 2"
+            + "\nPlates: 3"
+            + "\nBowl: 4"
+            + "\nSpatula: 5"
+            + "\nContainer: 6"
+            + "\nCutting Board: 7"
+            + "\nFrying Pan: 8"
+            + "\n\nThe priority presets were determined by our group based on the dish categories and dishwasher cycle recommendations discussed in the Bosch reference"
+            + "\n\nReference:"
+            + "\nJohnson, P. (2025, October 4). Bosch dishwasher cycles explained. Dishwasher USA. https://dishwasherusa.com/bosch-dishwasher-cycles-explained/"
     }
 };
 
