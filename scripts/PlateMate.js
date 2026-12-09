@@ -129,7 +129,7 @@ const platemate_commands = {
     },
 
     "/specification_requirement": {
-        meaning: "Shows the hardware.",
+        meaning: "Shows the Hardware Requirements.",
         run: () => "PlateMate> Hardware Requirements"
             + "\n\nMINIMUM REQUIREMENTS:"
             + "\nProcessor: Dual-core processor, 1.0 GHz"
