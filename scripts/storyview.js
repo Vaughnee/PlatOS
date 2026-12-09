@@ -100,11 +100,39 @@ let story_why_index = null;          // the timeline block explained in the "Why
 let story_time = null;               // the Time Machine time (null = follow the live simulation)
 let story_play_timer = null;         // the Replay timer
 let story_pref_algorithm = "FCFS";   // the algorithm chosen in the OS View
+let story_speed = "700";
+
+const story_storage_key = "story_view_state";
+
+function storySave() {
+    try {
+        localStorage.setItem(story_storage_key, JSON.stringify({
+            why: story_why_index,
+            time: story_time,
+            algorithm: story_pref_algorithm,
+            speed: story_speed
+        }));
+    } catch (error) {}
+}
+
+function storyLoad() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(story_storage_key));
+        if (!saved) return;
+        story_why_index = saved.why;
+        story_time = saved.time;
+        story_pref_algorithm = saved.algorithm || story_pref_algorithm;
+        story_speed = saved.speed || story_speed;
+    } catch (error) {}
+}
+
+storyLoad();
 
 // REMEMBER THE ALGORITHM CHOSEN IN THE OS VIEW
 document.addEventListener('change', (event) => {
     if (event.target && event.target.id === 'algorithm') {
         story_pref_algorithm = event.target.value;
+        storySave();
     }
 });
 
@@ -679,6 +707,7 @@ function drawStory() {
     drawStoryHappening(snap, finished_all);
     drawStoryTakeaway(snap, finished_all);
     drawStoryWhy(snap);
+    storySave();
 }
 
 function storySetup() {
@@ -734,6 +763,13 @@ function storySetup() {
         story_why_index = Number(target.dataset.why);
         drawStory();
       });
+
+    const speed_select = document.querySelector('#story-tm-speed');
+    speed_select.value = story_speed;
+    speed_select.addEventListener('change', () => {
+        story_speed = speed_select.value;
+        storySave();
+    });
 
     drawStory();
 }
