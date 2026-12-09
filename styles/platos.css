@@ -85,7 +85,6 @@ body{
     flex-shrink:0; 
 }
 
-/* footer info sits at the bottom of the sidebar, right above Settings */
 .sidebar-footer{
     margin-top:auto;
     padding:0 5px 12px;
@@ -106,7 +105,7 @@ body{
     display:flex;
     flex-direction:column;
     padding: 25px;
-    overflow-y:auto; /* NEW: the main content scrolls when the cards are taller than the screen */
+    overflow-y:auto;
 }
 
 .header{
@@ -244,7 +243,6 @@ button:hover{
     box-shadow: 0 10px 30px rgba(194, 88, 88, 0.35);
 }
 
-/* NON-PREEMPTIVE BOX: same look as the buttons, soft orange, no hover (same in light and dark mode) */
 #non-preemptive{
     display:flex;
     align-items:center;
@@ -276,11 +274,10 @@ input, select {
     border-radius: 10px;
 }
 
-/* ====================== INPUTS AND DROPDOWNS: LIGHT MODE (COLOR ONLY) ====================== */
 body:not(.dark-mode) .field input,
 body:not(.dark-mode) .field select {
-    background-color: #F7F5F0;                 /* soft warm white */
-    color: #2F3640;                            /* soft dark slate text */
+    background-color: #F7F5F0;
+    color: #2F3640;
     border-color: rgba(111,127,150,0.35);
 }
 
@@ -288,7 +285,6 @@ body:not(.dark-mode) .field input::placeholder {
     color: #8A8F98;
 }
 
-/* readonly (the CPU burst of a mode) is a little calmer than the editable fields */
 body:not(.dark-mode) .field input[readonly] {
     background-color: #EAE7E0;
     color: #5A606B;
@@ -299,52 +295,42 @@ body:not(.dark-mode) .field option {
     color: #2F3640;
 }
 
-/* the big container takes all the leftover height */
 .card-big{
     flex:1 1 0;
     min-height:150px;
     overflow-y: auto;
 }
 
-/* NEW: the Process Table card (OS View). It grows with the table and fills leftover height,
-   so the page scrolls instead of the card */
 .card-table{
     flex:1 0 auto;
     min-height:390px;
 }
 
-/*================== PROCESS TABLE ========== */
 .table-wrap {
     overflow-x: auto;
-    /* NEW: a darker see-through panel behind the table so the white text is easier to read */
     background: rgba(28,31,36,0.35);
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 12px;
 }
 
 table {
-    /* width: 100%;; */
-    width: 100%; /* NEW: removed the extra semicolon */
+    width: 100%;
     min-width: 560px;
     border-collapse: collapse;
 }
 
-/* NEW: breathing room inside table cells, left aligned, with a thin line under the header */
 th, td {
-    /* padding: 10px 12px; */
-    padding: 14px 18px; /* NEW: more space around each cell */
+    padding: 14px 18px;
     text-align: left;
-    white-space: nowrap; /* NEW: keeps each value on one line */
+    white-space: nowrap;
 }
 
 thead th {
-    /* border-bottom: 1px solid rgba(255,255,255,0.25); */
-    border-bottom: 2px solid rgba(255,255,255,0.35); /* NEW: stronger line under the header */
-    background: rgba(28,31,36,0.30);                 /* NEW: header row stands out */
+    border-bottom: 2px solid rgba(255,255,255,0.35);
+    background: rgba(28,31,36,0.30);
     font-weight: 600;
 }
 
-/* NEW: thin lines between rows, light stripes on every other row, highlight on hover */
 tbody td {
     border-bottom: 1px solid rgba(255,255,255,0.15);
     text-shadow: 0 1px 2px rgba(0,0,0,0.35);
@@ -420,16 +406,8 @@ tbody tr:last-child td {
 }
 
 
-/* ====================== DARK MODE (NEW) =================== */
 body.dark-mode{
-    color-scheme: dark; /* dark scrollbars, number arrows and dropdown lists */
-    /* background:
-    linear-gradient(
-        135deg,
-        #141a26 0%,
-        #1f2b2e 50%,
-        #3a2f20 100%
-    ); */
+    color-scheme: dark;
     background: #121417;
 }
 
@@ -467,7 +445,6 @@ body.dark-mode option{
     to   { opacity: 1; transform: scale(1); }
 }
 
-/* the box in the middle (LIGHT MODE: same glass look as the cards) */
 .popup-box {
     width: min(90%, 480px);
     padding: 40px 35px;
@@ -486,7 +463,6 @@ body.dark-mode option{
     line-height: 1.6;
 }
 
-/* the OK button: colors come from the global button rule, same as the content buttons */
 .popup-close {
     margin-top: 25px;
     margin-left: 0;
@@ -513,8 +489,6 @@ body.dark-mode .popup-box {
     font-weight: 500;
 }
 
-
-/* ====================== SETTINGS POPUP (copy of the error popup) =================== */
 .settings-popup {
     display: none;
     position: fixed;
@@ -532,7 +506,6 @@ body.dark-mode .popup-box {
     animation: popup-fade .25s ease;
 }
 
-/* the box in the middle (LIGHT MODE: same glass look as the cards) */
 .settings-box {
     width: min(90%, 480px);
     padding: 40px 35px;
@@ -553,7 +526,6 @@ body.dark-mode .popup-box {
     line-height: 1.6;
 }
 
-/* Sound and Theme buttons inside the popup (the original buttons, just moved here) */
 .settings-options {
     display: flex;
     flex-direction: column;
@@ -573,7 +545,6 @@ body.dark-mode .popup-box {
     font-size: 1rem;
 }
 
-/* ===== SETTINGS POPUP: DARK MODE ===== */
 body.dark-mode .settings-popup {
     background: rgba(18,20,23,0.65);
 }

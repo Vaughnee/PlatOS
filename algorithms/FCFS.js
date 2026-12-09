@@ -14,7 +14,6 @@ function fcfs_scheduling(process_data) {
 
     const num_processes = process_data.length;
 
-    // NEW: Python would crash on max() with no processes, so we stop early
     if (num_processes === 0) {
         return null;
     }

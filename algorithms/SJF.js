@@ -87,7 +87,6 @@ function sjf_scheduling(process_data) {
 
     const cpu_utilization = (total_burst_time / total_completion_time) * 100;
 
-    // Totals and averages
     let total_turnaround = 0;
     let total_waiting = 0;
 

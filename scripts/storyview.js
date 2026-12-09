@@ -1,5 +1,4 @@
 // STORYVIEW JAVASCRIPT LOGIC
-// REVERSED ENGINEERED BY VOHN
 
 // WHEN CLICKED, IT WILL RENDER STORYVIEW
 document.querySelector('.js-button-terminal-view')

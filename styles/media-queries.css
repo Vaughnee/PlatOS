@@ -43,7 +43,6 @@
         height: 36px;
     }
 
-    /* the 3 view buttons sit side by side */
     .sidebar-nav {
         flex: 1 0 100%;
         flex-direction: row;
@@ -56,7 +55,6 @@
         font-size: 0.85rem;
     }
 
-    /* the Settings button gets its own full-width row */
     .settings-btn {
         flex: 1 0 100%;
         margin-top: 0;
@@ -64,12 +62,10 @@
         font-size: 0.85rem;
     }
 
-    /* icon and text get a smaller gap in the narrow buttons */
     .sidebar button {
         gap: 6px;
     }
 
-    /* MAIN CONTENT (extra bottom space so the floating buttons never cover the last card) */
     .content {
         padding: 14px;
     }
@@ -83,7 +79,6 @@
         padding: 18px;
     }
 
-    /* FORMS: every field takes the full width and the buttons share a row */
     .row {
         gap: 12px;
     }
@@ -95,7 +90,7 @@
     input,
     select {
         width: 100%;
-        font-size: 16px; /* 16px stops iPhones from zooming in when typing */
+        font-size: 16px;
     }
 
     .buttons {
@@ -113,12 +108,10 @@
         width: auto;
     }
 
-    /* the Non-preemptive box takes the whole row */
     #non-preemptive {
         flex: 1 1 100%;
     }
 
-    /* PROCESS TABLE: smaller cells, still scrolls sideways inside its box */
     .card-table {
         min-height: 0;
     }
@@ -129,7 +122,6 @@
         font-size: 0.9rem;
     }
 
-    /* STORY VIEW: cards stack, time controls wrap, Story button moves left of PlateMate button */
     .sv-grid {
         flex-direction: column;
     }
@@ -148,7 +140,6 @@
         bottom: 14px;
     }
 
-    /* the algorithm badge takes its own row under the title */
     .sv-badge {
         flex: 1 1 100%;
         margin-left: 0;
@@ -161,7 +152,6 @@
         padding: 16px;
     }
 
-    /* FLOATING PLATEMATE BUTTON */
     .platemate-container {
         bottom: 14px;
         right: 14px;
@@ -176,13 +166,11 @@
         font-size: 12px;
     }
 
-    /* POP UPS (error + settings) */
     .popup-box,
     .settings-box {
         padding: 28px 20px;
     }
 
-    /* the footer is hidden on phones to keep the top bar short */
     .sidebar-footer {
         display: none;
     }
@@ -223,7 +211,6 @@
         font-size: 1rem;
     }
 
-    /* buttons go one per row so the text is easy to tap */
     #start,
     #pause,
     #step,
@@ -233,7 +220,6 @@
         flex: 1 1 100%;
     }
 
-    /* very small phones: the text may wrap */
     #non-preemptive {
         white-space: normal;
     }
@@ -244,21 +230,18 @@
         font-size: 0.82rem;
     }
 
-    /* the gantt blocks can be a little smaller */
     #gantt-chart > div,
     #story-timeline > div {
-        min-width: 58px !important; /* !important is needed because platos.js writes min-width inline */
+        min-width: 58px !important;
         padding: 6px !important;
         font-size: 0.85rem;
     }
 
-    /* the algorithm badge gets smaller */
     .sv-badge {
         padding: 5px 10px;
         font-size: 0.78rem;
     }
 
-    /* the small "Click to get help" text is hidden to save space */
     #help-text {
         display: none;
     }
@@ -307,7 +290,6 @@
         width: 110px;
     }
 
-    /* STORY VIEW: cards wrap instead of squeezing */
     .sv-grid {
         flex-wrap: wrap;
     }
@@ -342,7 +324,6 @@
     }
 }
 
-/* Phone turned sideways: keep the bar short */
 @media (max-height: 500px) and (max-width: 768px) {
 
     .logo {
@@ -397,7 +378,6 @@
         height: 110px;
     }
 
-    /* buttons, inputs and selects do not inherit font-size by default, so we set it */
     button,
     input,
     select,

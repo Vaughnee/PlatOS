@@ -41,7 +41,7 @@ function rr_scheduling(process_data, time_quantum) {
         }
     }
 
-    // Earlier arrival first; preserve the original table order for ties.
+    // Earlier arrival first, preserve the original table order for ties.
     ready_processes.sort((a, b) =>
         a["arrival_time"] - b["arrival_time"] ||
         a["original_order"] - b["original_order"]

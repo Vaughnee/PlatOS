@@ -25,20 +25,18 @@
     margin: 0;
 }
 
-/* the algorithm name, on the right side of the header */
 .sv-badge {
-    margin-left: auto; /* pushes the badge to the right side */
+    margin-left: auto;
     padding:12px;
     border-radius:12px;
     background: rgba(224, 140, 72, 0.42);
     border: 1px solid rgba(240, 170, 105, 0.55);
     color: #F1EDE6;
-    font-size: 13.3333px; /* same size as the buttons */
+    font-size: 13.3333px;
     backdrop-filter:blur(20px);
     -webkit-backdrop-filter:blur(20px);
 }
 
-/* small gray text inside card titles */
 .card h3 small,
 .card h4 small {
     font-weight: 400;
@@ -59,7 +57,6 @@
     min-width: 0;
 }
 
-/* a zone holds the batches (queue and completed) */
 .sv-zone {
     display: flex;
     flex-wrap: wrap;
@@ -78,7 +75,6 @@
     text-align: center;
 }
 
-/* name and PID label of a batch */
 .sv-pill {
     padding: 3px 10px;
     border-radius: 10px;
@@ -106,14 +102,12 @@
 }
 
 /* ===== DISHES ===== */
-/* the color of every batch comes from --hue (set by storyview.js) */
 .sv-plate,
 .sv-plate-standing {
     background: hsl(var(--hue, 210) 70% 94%);
     border-color: hsl(var(--hue, 210) 60% 55%);
 }
 
-/* flat plates stacked on top of each other (waiting queue and inside the dishwasher) */
 .sv-stack {
     position: relative;
     width: 72px;
@@ -135,7 +129,6 @@
 .sv-plate:nth-child(4) { bottom: 27px; }
 .sv-plate:nth-child(5) { bottom: 36px; }
 
-/* plates standing in the clean rack (completed batches) */
 .sv-rack-stack {
     position: relative;
     width: 80px;
@@ -205,7 +198,6 @@
     padding-bottom: 18px;
 }
 
-/* three bubbles rise at different places and times */
 .sv-bubble {
     position: absolute;
     bottom: -10px;
@@ -233,7 +225,6 @@
     font-weight: 600;
 }
 
-/* progress bar: the width comes from --percent */
 .sv-progress {
     position: relative;
     height: 16px;
@@ -259,15 +250,12 @@
     font-weight: 600;
 }
 
-/* ===== DISHWASHING TIMELINE (same Gantt blocks as the OS View) ===== */
 .sv-timeline {
     display: flex;
     gap: 4px;
     overflow-x: auto;
 }
 
-/* the width follows the length of the block (--length) */
-/* a block is filled up to --done, the rest is faded (Time Machine) */
 .sv-block {
     flex: var(--length, 1);
     min-width: 70px;
@@ -287,7 +275,6 @@
         rgba(0,0,0,0.05) var(--done, 100%));
 }
 
-/* the block explained in the "Why?" card */
 .sv-block-picked {
     box-shadow: 0 0 0 3px rgba(255,255,255,0.9);
 }
@@ -297,7 +284,6 @@
 }
 
 /* ===== TIME MACHINE ===== */
-/* buttons use the global button style from platos.css */
 .sv-tm-row {
     display: flex;
     justify-content: center;
@@ -317,7 +303,6 @@
     font-weight: 600;
 }
 
-/* the speed dropdown, light mode (dark mode is already in platos.css) */
 body:not(.dark-mode) .sv-tm-row select {
     background-color: #F7F5F0;
     color: #2F3640;
@@ -334,7 +319,6 @@ body:not(.dark-mode) .sv-tm-row option {
     margin: 6px 0;
 }
 
-/* ===== FLOATING STORY BUTTON ===== */
 #js-dual-view {
     position: fixed;
     right: 16px;
