@@ -65,7 +65,7 @@ const platemate_commands = {
     
     "/History": {
         meaning: "Explains the history and purpose of PlatOS.",
-        run: () => "PlateMate> PlatOS began as an educational simulator designed to make Operating System concepts easier to understand through dishwashing. It explores how software manages processes and resources, while demonstrating the potential of applying these concepts to dishwashing machine management. PlatOS was the chosen name because it heavily uses dishwashing as the primary simulation of our system, a relatable activity in many people's lives."
+        run: () => "PlateMate> PlatOS began as an educational simulator designed to make Operating System concepts easier to understand through dishwashing. It demonstrates how processes, scheduling algorithms, and system resources can be represented in a familiar scenario. The name PlatOS combines 'plate' and 'Operating System' to reflect its dishwashing-based simulation."
     },
     
     "/Techstack": {
@@ -85,7 +85,7 @@ const platemate_commands = {
     
     "/PRIORITY": {
         meaning: "Defines Priority Scheduling.",
-        run: () => "PlateMate> Priority Scheduling selects processes according to their assigned priority. In PlatOS, a batch with a more urgent washing requirement gets processed first. A lower priority number represents a higher priority. In the context of dishwashing, an example would be a class cup usually being prioritized to be washed first."
+        run: () => "PlateMate> Priority Scheduling selects processes according to their assigned priority. A lower priority number represents a higher priority. In PlatOS, dish batches are assigned predefined priority values. For example, a glass cup is commonly scheduled before other kitchenware because it is assigned a higher priority within the simulation."
     },
     
     "/ROUND_ROBIN": {
