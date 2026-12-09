@@ -25,19 +25,45 @@ function saveSimulation() {
 // RENDER IN FIRST LOAD
 operatingSystemRenderer();
 
+function showView(view_name) {
+    localStorage.setItem('platos_view', view_name);
+
+    if (view_name === "story") {
+        storyViewRenderer();
+    } else if (view_name === "platemate") {
+        platemateViewRenderer();
+    } else {
+        operatingSystemRenderer();
+    }
+}
+
+function restoreView() {
+    const saved_view = localStorage.getItem('platos_view');
+
+    if (saved_view === "story" || saved_view === "platemate") {
+        showView(saved_view);
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener('DOMContentLoaded', restoreView);
+} else {
+    restoreView();
+}
+
 document.querySelector('.js-button-os-view')
   .addEventListener('click', () => {
-    operatingSystemRenderer();
+    showView("os");
   });
 
 document.querySelector('.js-button-terminal-view')
   .addEventListener('click', () => {
-    storyViewRenderer();
+    showView("story");
   });
 
 document.querySelector('.js-button-platemate-view')
   .addEventListener('click', () => {
-    platemateViewRenderer();
+    showView("platemate");
   });
 
 // THIS IS FOR KEYBOARD SHORTCUTS
@@ -45,17 +71,17 @@ document.body.addEventListener('keydown', (event) => {
     // FOR OS VIEW 
     if (event.altKey && event.key.toLowerCase() === 'a') {
         event.preventDefault();
-        operatingSystemRenderer();
+        showView("os");
 
     // FOR STORY VIEW
     } else if (event.altKey && event.key.toLowerCase() === 's') {
         event.preventDefault();
-        storyViewRenderer();
+        showView("story");
 
     // FOR PLATEMATE
     } else if (event.altKey && event.key.toLowerCase() === 'd') {
         event.preventDefault();
-        platemateViewRenderer();
+        showView("platemate");
 
     // SOUND ON
     } else if (event.altKey && event.key.toLowerCase() === 'q') {
@@ -65,7 +91,7 @@ document.body.addEventListener('keydown', (event) => {
     // LIGHT / DARK MODE
     } else if (event.altKey && event.key.toLowerCase() === 'w') {
         event.preventDefault();
-        applyTheme()
+        toggleTheme();
     }
 });
 
@@ -80,11 +106,15 @@ function applyTheme(is_dark) {
 // DARK MODE'S LOCALSTORAGE
 applyTheme(localStorage.getItem('platos_theme') === 'dark');
 
-theme_button.addEventListener('click', () => {
+function toggleTheme() {
     const is_dark = !document.body.classList.contains('dark-mode');
 
     applyTheme(is_dark);
     localStorage.setItem('platos_theme', is_dark ? 'dark' : 'light');
+}
+
+theme_button.addEventListener('click', () => {
+    toggleTheme();
 });
 
 // OS VIEW RENDERER (GENERATED HTML INSIDE JAVASCRIPT)
