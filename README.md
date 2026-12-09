@@ -38,7 +38,7 @@ Unlike traditional dishwashing software, PlatOS presents system activities throu
 1. Clone the repository.
 
 ```bash
-git clone https://github.com/your-repository/PlatOS.git
+git clone https://github.com/Vaughnee/PlatOS.git
 ```
 
 2. Navigate to the project directory.
