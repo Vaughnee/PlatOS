@@ -57,75 +57,75 @@ const platemate_commands = {
         meaning: "Clears the terminal.",
         run: () => clearChat()
     },
-
+    
     "/help": {
         meaning: "Shows all the commands.",
-        run: () => "PlateMate> Here is the available commands:" + Object.keys(platemate_commands).map((command) => `\n${command} - ${platemate_commands[command]["meaning"]}`).join("")
+        run: () => "PlateMate> Here are the available commands:" + Object.keys(platemate_commands).map((command) => `\n${command} - ${platemate_commands[command]["meaning"]}`).join("")
     },
-
+    
     "/History": {
-        meaning: "Tells the History of PlatOS",
-        run: () => "PlateMate> We always wondered how Operating Systems work. It's complex, it's hidden, it requires complicated workarounds just to understand how it works. So we came up with PlatOS, simulating Operating Systems through the demonstration of dishwashing. Until we realized something, what if we turned this into a practical innovative idea? Turning this mini operating system simulator into a functional remote dishwashing machine software?"
+        meaning: "Explains the history and purpose of PlatOS.",
+        run: () => "PlateMate> PlatOS began as an educational simulator designed to make Operating System concepts easier to understand through dishwashing. It explores how software manages processes and resources, while demonstrating the potential of applying these concepts to dishwashing machine management. PlatOS was the chosen name because it heavily uses dishwashing as the primary simulation of our system, a relatable activity in many people's lives."
     },
-
+    
     "/Techstack": {
-        meaning: "What techstack we use and why?",
-        run: () => "PlateMate> For PlatOS, we resorted into using vanilla HTML, CSS, and JavaScript. We figured it would be coherent with our current technical capabilities, we also used JavaScript in order to utilize a very important feature for our project: LocalStorage. Why LocalStorage? Because our system tracks the batches that are finished."
+        meaning: "Explains the technologies used in PlatOS.",
+        run: () => "PlateMate> PlatOS uses vanilla HTML, CSS, and JavaScript. HTML structures the interface, CSS handles its appearance, and JavaScript manages system behavior and scheduling simulations. LocalStorage stores completed batch records locally."
     },
-
+    
     "/FCFS": {
-        meaning: "Definition of FCFS",
-        run: () => "PlateMate> FCFS in operating system is a queuing process in which it chooses which process should be accomplished first, primarily with the basis of it's arrival time. In our software specifically, FCFS may be compared to washing the first dish that came into the queuing section."
+        meaning: "Defines First Come, First Served scheduling.",
+        run: () => "PlateMate> First Come, First Served (FCFS) executes processes in their order of arrival. In PlatOS, the batch of dishes that enters the queue first gets washed first."
     },
-
+    
     "/SJF": {
-        meaning: "Definition of SJF",
-        run: () => "PlateMate> SJF in operating system refers to selecting the process to be accomplished first based on the least amount of burst time. In our software, it can be compared to washing the dishes that only requires the most minimum effort. Most of the time, it's mugs."
+        meaning: "Defines Shortest Job First scheduling.",
+        run: () => "PlateMate> Shortest Job First (SJF) selects the process with the shortest burst time. In PlatOS, the batch requiring the least washing time gets processed first."
     },
-
+    
     "/PRIORITY": {
-        meaning: "Definition of PRIORITY",
-        run: () => "PlateMate> In Operating Systems, Priority Scheduling is the selection of process based on it's priority numbering, the least number has to be prioritized first, then the system will then choose which has the least burst time. In our software, Priority Scheduling is like washing the dishes that your mother urgently needs. You start washing the spatula first because your mom needs it for cooking."
+        meaning: "Defines Priority Scheduling.",
+        run: () => "PlateMate> Priority Scheduling selects processes according to their assigned priority. In PlatOS, a batch with a more urgent washing requirement gets processed first. A lower priority number represents a higher priority. In the context of dishwashing, an example would be a class cup usually being prioritized to be washed first."
     },
-
+    
     "/ROUND_ROBIN": {
-        meaning: "Definition of ROUND ROBIN",
-        run: () => "PlateMate> Round Robin in our system refers to the fixed amount of time each processes should be accomodated, it repeats back to the first process until all processes are at 0. In our dishwashing analogy: Each batches of dishes, say for example we have a quantum time of 3, will get 3 max amount of time, and then the next batch will be washed with the same amount of time. And it repeats until all the dishes from each batches are clean"
+        meaning: "Defines Round Robin scheduling.",
+        run: () => "PlateMate> Round Robin (RR) assigns each process a fixed time quantum. If a process remains unfinished, it returns to the queue to receive another turn. In PlatOS, each batch receives a limited washing time before the next batch is processed."
     },
-
+    
     "/Non-preemptive": {
-        meaning: "Definiton of Non-Preemptive",
-        run: () => "PlateMate> Nonpreemptive is basically allowing the first process to be completed until the next one can be accomodated. In dishwashing analogy, it's allowing the first batch to be washed clean first before the next dish's turn"
+        meaning: "Defines non-preemptive scheduling.",
+        run: () => "PlateMate> Non-preemptive scheduling allows a process to finish before another process can take over the CPU. In PlatOS, a batch continues washing until it is complete."
     },
-
+    
     "/Preemptive": {
-        meaning: "Definiton of Preemptive",
-        run: () => "PlateMate> Preemptive is allowing another process with the shortest time and higher priority even while the first process is active. The first process pauses to give way to that next process, after that, the first process can comtinue. In dishwashing analogy, it's allowing a spoon to be processed first even though the large spatula is being processed"
+        meaning: "Defines preemptive scheduling.",
+        run: () => "PlateMate> Preemptive scheduling allows an active process to be interrupted so another process can use the CPU. In PlatOS, a batch can temporarily pause to give another batch its turn."
     },
-
+    
     "/arrival_time": {
-        meaning: "Definition of Arrival Time",
-        run: () => "PlateMate> Arrival Time in Operating System concepts is the process' time of arrival in the queue. In simple analogy: What came the earliest among the dishes?"
+        meaning: "Defines Arrival Time.",
+        run: () => "PlateMate> Arrival Time is the moment a process enters the ready queue. In PlatOS, it represents when a batch of dishes arrives for processing."
     },
-
+    
     "/burst_time": {
-        meaning: "Definition of Burst Time",
-        run: () => "PlateMate> Burst time is the time it takes for a process to be processed. In simple analogy: Which mode makes dishwashing the fastest?"
+        meaning: "Defines Burst Time.",
+        run: () => "PlateMate> Burst Time is the amount of CPU time a process requires for execution. In PlatOS, it represents the estimated time needed to wash a batch of dishes."
     },
-
+    
     "/completion_time": {
-        meaning: "Definition of Completion Time",
-        run: () => "PlateMate> Completion time refers to the time a process has accomplished processing. In simple analogy: When did you complete washing a specific dish"
+        meaning: "Defines Completion Time.",
+        run: () => "PlateMate> Completion Time is the moment a process finishes execution. In PlatOS, it represents when a batch of dishes has finished washing."
     },
-
+    
     "/turnaround_time": {
-        meaning: "Definition of Turnaround Time",
-        run: () => "PlateMate> Turnaround time refers to the total amount time a process has spent time in the system. In dishwashing analogy, it refers to how much time a particular kitchenware spent time in the dishwashing machine"
+        meaning: "Defines Turnaround Time.",
+        run: () => "PlateMate> Turnaround Time is the total time between a process's arrival and completion. In PlatOS, it represents the entire time a batch spends in the system."
     },
-
+    
     "/waiting_time": {
-        meaning: "Definition of Waiting Time",
-        run: () => "PlateMate> Waiting time refers to the time a process took time to wait before being processed. In simple analogy: How long did the next dish wait to be washed while the previous one is being washed."
+        meaning: "Defines Waiting Time.",
+        run: () => "PlateMate> Waiting Time is the total time a process spends waiting in the ready queue. In PlatOS, it represents how long a batch waits before receiving CPU processing time."
     }
 };
 
