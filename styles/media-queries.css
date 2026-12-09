@@ -148,6 +148,14 @@
         bottom: 14px;
     }
 
+    /* the algorithm badge takes its own row under the title */
+    .sv-badge {
+        flex: 1 1 100%;
+        margin-left: 0;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+
     /* PLATEMATE VIEW */
     .platemate_card {
         padding: 16px;
@@ -237,10 +245,17 @@
     }
 
     /* the gantt blocks can be a little smaller */
-    #gantt-chart > div {
+    #gantt-chart > div,
+    #story-timeline > div {
         min-width: 58px !important; /* !important is needed because platos.js writes min-width inline */
         padding: 6px !important;
         font-size: 0.85rem;
+    }
+
+    /* the algorithm badge gets smaller */
+    .sv-badge {
+        padding: 5px 10px;
+        font-size: 0.78rem;
     }
 
     /* the small "Click to get help" text is hidden to save space */
@@ -400,6 +415,10 @@
 
     .card {
         padding: 32px;
+    }
+
+    .sv-badge {
+        padding: 8px 18px;
     }
 
     input,

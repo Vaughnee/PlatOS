@@ -252,7 +252,7 @@ function operatingSystemSetup() {
     document.querySelector('#pause')
       .addEventListener('click', () => {
         if (process_data.length === 0) {
-            showPopup("The table is empty.");
+            showPopup("Add at least one process first.");
             return;
         }
         

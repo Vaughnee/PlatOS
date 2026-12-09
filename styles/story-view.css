@@ -1,10 +1,19 @@
-/* STYLES FOR STORY-VIEW */
+/* ====================== STORY VIEW STYLES ======================
+
+/* ===== PAGE LAYOUT ===== */
 .main-content {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
+#story-root {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===== HEADER CARD ===== */
 .story-view-header {
     display: flex;
     align-items: center;
@@ -16,56 +25,33 @@
     margin: 0;
 }
 
-/* STORYVIEW CLAUDE SLOP */
-#story-root { 
-    display:flex; 
-    flex-direction:column;
-    gap:16px;
+/* the algorithm name, on the right side of the header */
+.sv-badge {
+    margin-left: auto; /* pushes the badge to the right side */
+    padding:12px;
+    border-radius:12px;
+    background: rgba(224, 140, 72, 0.42);
+    border: 1px solid rgba(240, 170, 105, 0.55);
+    color: #F1EDE6;
+    font-size: 13.3333px; /* same size as the buttons */
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
 }
 
-.sv-head { 
-    display:flex; 
-    align-items:center; 
-    gap:14px; 
-    flex-wrap:wrap; 
+/* small gray text inside card titles */
+.card h3 small,
+.card h4 small {
+    font-weight: 400;
+    opacity: 0.8;
 }
 
-.sv-head h2 { 
-    margin:0; 
-    font-size:1.4rem; 
-}
-
-.sv-head p { 
-    margin:2px 0 0; 
-    opacity:.85; 
-}
-
-.sv-head-text { 
-    flex:1; 
-    min-width:220px; 
-}
-
-.sv-badge { 
-    background:rgba(150,120,255,.35); 
-    border:1px solid rgba(180,160,255,.8);
-    border-radius:999px; 
-    padding:6px 14px; 
-    font-weight:bold; 
-}
-
-.sv-switch { 
-    border-radius:999px; 
-    padding:8px 14px; 
-    cursor:pointer; 
-    font-weight:bold; 
-}
-
+/* ===== THE THREE CARDS: QUEUE, WASHING STATION, COMPLETED ===== */
 .sv-grid {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: stretch;
-    gap: 16px;
+    gap: 20px;
 }
 
 .sv-grid .card {
@@ -73,264 +59,289 @@
     min-width: 0;
 }
 
-.sv-card { 
-    background:rgba(255,255,255,.92);  
-    border-radius:16px;
-    padding:14px 16px; 
-    box-shadow:0 2px 10px rgba(0,0,0,.25); 
-}
-
-.sv-card h3, .sv-card h4 { 
-    margin:0 0 10px; 
-}
-
-.sv-zone { 
-    display:flex; 
-    flex-wrap:wrap; 
-    gap:14px; 
-    justify-content:center; 
-    min-height:150px; 
-    align-items:flex-end; 
-}
-
-.sv-item { 
-    display:flex; 
-    flex-direction:column; 
-    align-items:center; 
-    gap:6px; max-width:120px; 
-    text-align:center; 
-}
-
-.sv-pill { 
-    background:#fff; 
-    border:1px solid #b8c4e6; 
-    border-radius:10px; 
-    padding:3px 10px; 
-    font-size:.85rem; 
-    font-weight:bold; 
-}
-
-.sv-sub { 
-    text-align:center; 
-    margin:4px 0 0; 
-}
-
-.sv-empty { 
-    align-self:center; 
-}
-
-.sv-coming { 
-    width:100%; 
-    text-align:center; 
-    font-size:.8rem; 
-    margin-top:6px; 
-}
-
-.sv-stack { 
-    position:relative; 
-    width:72px; 
-    height:62px; 
-}
-
-.sv-plate { 
-    position:absolute; 
-    left:4px; 
-    width:64px; 
-    height:18px; 
-    border-radius:50%; 
-    border:2px solid; 
-}
-
-.sv-rack-stack { 
-    position:relative; 
-    width:80px; 
-    height:62px; 
-    border-bottom:4px solid #4a5a7a; 
-}
-
-.sv-plate-standing { 
-    position:absolute; 
-    bottom:4px; 
-    width:12px; 
-    height:52px; 
-    border-radius:50%; 
-    border:2px solid; 
-}
-
-.sv-washer { 
-    width:170px; 
-    margin:0 auto; 
-    background:linear-gradient(#cfd8e6,#aab6c8); 
-    border-radius:14px;
-    padding:8px 10px 12px; 
-    box-shadow:inset 0 0 0 3px #8795ad; 
-}
-
-.sv-washer-top { 
-    display:flex; 
-    gap:6px; 
-    margin-bottom:6px; 
-}
-
-.sv-washer-top span { 
-    width:10px; 
-    height:10px; 
-    border-radius:50%; 
-    background:#6b7a96; 
-}
-
-.sv-washer-door { 
-    background:#e4eaf3; 
-    border-radius:50%; 
-    padding:10px; 
-    width:130px; 
-    height:130px; 
-    margin:0 auto;
-    box-shadow:inset 0 0 0 4px #8795ad; 
-}
-
-.sv-washer-glass { 
-    position:relative; 
-    width:100%; 
-    height:100%; 
-    border-radius:50%; 
-    overflow:hidden;
-    background:radial-gradient(circle at 35% 30%,#bfe4ff,#5aa7e8);
-    display:flex; 
-    align-items:flex-end; 
-    justify-content:center; 
-    padding-bottom:18px; 
-}
-
-.sv-bubble { 
-    position:absolute; 
-    bottom:-10px; 
-    width:14px; 
-    height:14px; 
-    border-radius:50%;
-    background:rgba(255,255,255,.7); 
-    animation:sv-rise 2.1s infinite ease-in; 
-}
-
-@keyframes sv-rise { to 
-    { transform:translateY(-130px); 
-        opacity:0; } 
-    }
-
-.sv-station-title { 
-    text-align:center; 
-    margin:10px 0 6px; 
-    font-weight:bold; 
-}
-
-.sv-progress { 
-    position:relative; 
-    height:16px; 
-    background:#cfd8e6; 
-    border-radius:999px; 
-    overflow:hidden;
-    margin:0 6px; 
-}
-
-.sv-progress-fill { 
-    height:100%; 
-    background:linear-gradient(90deg,#27ae60,#6fdc8c); 
-    transition:width .4s; 
-}
-
-.sv-progress span { 
-    position:absolute; 
-    right:8px; 
-    top:-1px; 
-    font-size:.75rem; 
-    font-weight:bold; 
-}
-
-.sv-timeline { 
-    display:flex; 
-    overflow-x:auto; 
-    padding-bottom:4px; 
-}
-
-.sv-seg { 
-    min-width:84px; 
-    display:flex; 
-    flex-direction:column; 
-}
-
-.sv-block { 
-    padding:10px 6px; 
-    text-align:center; 
-    border:1px solid rgba(31,42,68,.35);
-    cursor:pointer;  
-}
-
-.sv-block:hover { 
-    filter:brightness(1.07); 
-}
-
-.sv-axis { 
-    display:flex; 
-    justify-content:space-between; 
-    font-size:.75rem; 
-    padding:3px 2px 0; 
-}
-
-.sv-tm-row { 
-    display:flex; 
+/* a zone holds the batches (queue and completed) */
+.sv-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
     justify-content: center;
-    align-items:center; 
-    gap:10px; 
-    flex-wrap:wrap; 
+    align-items: flex-end;
+    min-height: 150px;
 }
 
-.sv-tm-row button, .sv-tm-row select { 
-    padding:6px 12px; 
-    border-radius:8px; 
-    cursor:pointer;
-    border:1px solid #8795ad; 
-    background:#eef1f8; 
-    color:#1f2a44; 
-    font-weight:bold; 
+.sv-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 120px;
+    text-align: center;
 }
 
-.sv-tm-row button:hover { 
-    background:#dde4f4; 
+/* name and PID label of a batch */
+.sv-pill {
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #F1EDE6;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
-#story-tm-slider { 
-    flex:1; 
-    min-width:180px;
+.sv-sub {
+    text-align: center;
+    margin: 4px 0 0;
 }
 
-#story-tm-label { 
-    font-weight:bold; 
-    min-width:150px; 
+.sv-empty {
+    align-self: center;
 }
 
-.sv-why p { 
-    margin:6px 0; 
+.sv-coming {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 6px;
 }
 
-.sv-terms { 
-    width:100%; 
-    border-collapse:collapse;
-    margin-top:8px; 
+/* ===== DISHES ===== */
+/* the color of every batch comes from --hue (set by storyview.js) */
+.sv-plate,
+.sv-plate-standing {
+    background: hsl(var(--hue, 210) 70% 94%);
+    border-color: hsl(var(--hue, 210) 60% 55%);
 }
 
-.sv-terms th, .sv-terms td { 
-    text-align:left; 
-    padding:4px 8px; 
-    border-bottom:1px solid rgba(128,128,128,.3); 
+/* flat plates stacked on top of each other (waiting queue and inside the dishwasher) */
+.sv-stack {
+    position: relative;
+    width: 72px;
+    height: 62px;
 }
 
-#js-dual-view { 
-    position:fixed; 
-    right:16px; 
-    bottom:16px; 
-    z-index:50; 
-    padding:10px 16px;
-    border-radius:999px; 
-    cursor:pointer; 
-    font-weight:bold; 
+.sv-plate {
+    position: absolute;
+    left: 4px;
+    width: 64px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid;
+}
+
+.sv-plate:nth-child(1) { bottom: 0; }
+.sv-plate:nth-child(2) { bottom: 9px; }
+.sv-plate:nth-child(3) { bottom: 18px; }
+.sv-plate:nth-child(4) { bottom: 27px; }
+.sv-plate:nth-child(5) { bottom: 36px; }
+
+/* plates standing in the clean rack (completed batches) */
+.sv-rack-stack {
+    position: relative;
+    width: 80px;
+    height: 62px;
+    border-bottom: 4px solid rgba(255,255,255,0.55);
+}
+
+.sv-plate-standing {
+    position: absolute;
+    bottom: 4px;
+    width: 12px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid;
+}
+
+.sv-plate-standing:nth-child(1) { left: 6px; }
+.sv-plate-standing:nth-child(2) { left: 19px; }
+.sv-plate-standing:nth-child(3) { left: 32px; }
+.sv-plate-standing:nth-child(4) { left: 45px; }
+.sv-plate-standing:nth-child(5) { left: 58px; }
+
+/* ===== WASHING STATION ===== */
+.sv-washer {
+    width: 170px;
+    margin: 0 auto;
+    padding: 8px 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.sv-washer-top {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.sv-washer-top span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+}
+
+.sv-washer-door {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 50%;
+    background: rgba(28,31,36,0.35);
+    border: 2px solid rgba(255,255,255,0.35);
+}
+
+.sv-washer-glass {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #CFE3DD, #6F7F96);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+}
+
+/* three bubbles rise at different places and times */
+.sv-bubble {
+    position: absolute;
+    bottom: -10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    animation: sv-rise 2.1s infinite ease-in;
+}
+
+.sv-bubble:nth-child(1) { left: 18%; animation-delay: 0s; }
+.sv-bubble:nth-child(2) { left: 45%; animation-delay: 0.7s; }
+.sv-bubble:nth-child(3) { left: 70%; animation-delay: 1.4s; }
+
+@keyframes sv-rise {
+    to {
+        transform: translateY(-130px);
+        opacity: 0;
+    }
+}
+
+.sv-station-title {
+    text-align: center;
+    margin: 10px 0 6px;
+    font-weight: 600;
+}
+
+/* progress bar: the width comes from --percent */
+.sv-progress {
+    position: relative;
+    height: 16px;
+    margin: 0 6px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(28,31,36,0.35);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.sv-progress-fill {
+    width: var(--percent, 0%);
+    height: 100%;
+    background: linear-gradient(90deg, rgb(72,165,95), rgb(121,220,145));
+    transition: width 0.4s;
+}
+
+.sv-progress span {
+    position: absolute;
+    right: 8px;
+    top: -1px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ===== DISHWASHING TIMELINE (same Gantt blocks as the OS View) ===== */
+.sv-timeline {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+/* the width follows the length of the block (--length) */
+/* a block is filled up to --done, the rest is faded (Time Machine) */
+.sv-block {
+    flex: var(--length, 1);
+    min-width: 70px;
+    padding: 8px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.25) var(--done, 100%),
+        rgba(255,255,255,0.08) var(--done, 100%));
+}
+
+.sv-block-idle {
+    background: linear-gradient(90deg,
+        rgba(0,0,0,0.15) var(--done, 100%),
+        rgba(0,0,0,0.05) var(--done, 100%));
+}
+
+/* the block explained in the "Why?" card */
+.sv-block-picked {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.9);
+}
+
+.sv-block:hover {
+    filter: brightness(1.07);
+}
+
+/* ===== TIME MACHINE ===== */
+/* buttons use the global button style from platos.css */
+.sv-tm-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#story-tm-slider {
+    flex: 1;
+    min-width: 180px;
+    accent-color: #9DB3A0;
+}
+
+#story-tm-label {
+    min-width: 150px;
+    font-weight: 600;
+}
+
+/* the speed dropdown, light mode (dark mode is already in platos.css) */
+body:not(.dark-mode) .sv-tm-row select {
+    background-color: #F7F5F0;
+    color: #2F3640;
+    border-color: rgba(111,127,150,0.35);
+}
+
+body:not(.dark-mode) .sv-tm-row option {
+    background: #F7F5F0;
+    color: #2F3640;
+}
+
+/* ===== WHY? CARD ===== */
+.sv-why p {
+    margin: 6px 0;
+}
+
+/* ===== FLOATING STORY BUTTON ===== */
+#js-dual-view {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
 }
